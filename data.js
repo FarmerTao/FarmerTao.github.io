@@ -1,13 +1,14 @@
 /**
  * Single source of truth for Yuyang Tao's academic homepage.
- * Edit this file to add publications, software projects, email, or CV links.
+ * Edit this file to update publications, figures, software, email, or CV links.
+ * To swap a publication's main figure, place an image in assets/papers/ and update `figure.src`.
  */
 window.SITE_DATA = {
   profile: {
     siteUrl: "https://farmertao.github.io/",
     githubUrl: "https://github.com/FarmerTao",
     scholarUrl: "https://scholar.google.com/citations?hl=en&user=_KxVAq4AAAAJ",
-    // Optional fields: fill in a string when ready to display them on the page.
+    // Optional: fill in a string when ready to display Email or CV buttons on the page.
     // Example: email: "yourname@fudan.edu.cn", cvUrl: "/files/Yuyang_Tao_CV.pdf"
     email: "",
     cvUrl: "",
@@ -17,55 +18,41 @@ window.SITE_DATA = {
     en: {
       pageTitle: "Yuyang Tao — AI for Biology",
       metaDescription:
-        "Yuyang Tao, PhD candidate in Computer Science at Fudan University. Research on AI for biology: biomolecular generative models, protein language models, and scientific agents.",
+        "Yuyang Tao, PhD candidate in Computer Science at Fudan University. Research on AI for biology: agentic antibody design, biomolecular world models, and protein language models.",
       skipToContent: "Skip to content",
       brand: "Yuyang Tao",
       nav: {
-        research: "Research",
         publications: "Publications",
+        research: "Research",
         software: "Software",
+        scholar: "Google Scholar",
         langSwitch: "中文",
         langSwitchAria: "Switch to Chinese"
       },
       hero: {
-        name: "Yuyang Tao",
         affiliation: "PhD candidate in Computer Science, Fudan University",
-        paragraphs: [
-          "I research AI for biology, building generative models and scientific agents that design biomolecular interactions, decode protein language, and reason over experimental data.",
-          "My current work spans agentic antibody design (OpenDDE-Harness, developed during my internship at Aureka Biotechnologies), biomolecular world models (ODesign), protein language models (Evolla), evidence-linked memory for protein-design agents (Protea), and executable protein–antibody binding benchmarks (SPR-Bench). Earlier in my research, I also worked on topological data analysis."
+        name: "Yuyang Tao",
+        statement:
+          "Researching AI for biology—building agentic antibody design harnesses (OpenDDE-Harness, developed during my internship at Aureka Biotechnologies), biomolecular world models (ODesign), protein language models (Evolla), and evidence-linked experimental tooling (Protea, SPR-Bench). Earlier work explored topological data analysis.",
+        primaryAction: "Google Scholar",
+        secondaryAction: "GitHub",
+        emailAction: "Email",
+        cvAction: "Curriculum Vitae",
+        topics: [
+          "Agentic antibody design",
+          "Biomolecular world models",
+          "Protein language models",
+          "Evidence-linked benchmarks"
         ],
-        links: {
-          scholar: "Google Scholar",
-          github: "GitHub",
-          email: "Email",
-          cv: "Curriculum Vitae"
-        },
-        plate: {
-          caption: "Designed binder docked at a target protein interface",
-          toggleContacts: "Contacts",
-          redesign: "Redesign"
+        showcase: {
+          src: "assets/papers/opendde-harness.jpg",
+          alt: "OpenDDE-Harness tracing dashboard showing candidate antibody sequences, docked 3D structure, and property trajectories",
+          title: "OpenDDE-Harness — Agentic Antibody Design Tracing Dashboard"
         }
-      },
-      research: {
-        heading: "Research",
-        lead: "Current research directions across biomolecular modeling and scientific agents.",
-        threads: [
-          {
-            title: "Biomolecular interaction design and world models",
-            body: "Developing generative architectures such as ODesign that unify molecular modalities and provide fine-grained structural control over biomolecular interactions across proteins, ligands, and nucleic acids."
-          },
-          {
-            title: "Protein language and multimodal modeling",
-            body: "Decoding the molecular language of proteins in models such as Evolla by aligning amino acid sequences, 3D structural representations, and natural-language biological reasoning."
-          },
-          {
-            title: "Agentic antibody design and experimental benchmarks",
-            body: "Developing OpenDDE-Harness to couple LLM-guided sequence reasoning with structural evaluation for wet-lab validated antibody design, alongside Protea for local multimodal agent memory and SPR-Bench for deterministic sensorgram evaluation."
-          }
-        ]
       },
       publications: {
         heading: "Publications",
+        lead: "Click any figure to inspect it at full scale.",
         filters: [
           { id: "all", label: "All" },
           { id: "bio", label: "AI for biology" },
@@ -83,14 +70,34 @@ window.SITE_DATA = {
           code: "Code",
           bibtex: "BibTeX",
           copy: "Copy",
-          copied: "Copied"
+          copied: "Copied",
+          inspectFigure: "Inspect figure",
+          closeLightbox: "Close"
         },
         empty: "No publications match the current filter."
       },
+      research: {
+        heading: "Research",
+        lead: "Current AI for biology directions across structural modeling and scientific agents.",
+        threads: [
+          {
+            title: "Agentic antibody design and benchmarks",
+            body: "Developing OpenDDE-Harness to pair LLM-guided CDR sequence reasoning with OpenDDE structural gates and wet-lab validation, alongside Protea for local multimodal memory and SPR-Bench for deterministic sensorgram evaluation."
+          },
+          {
+            title: "Biomolecular world models",
+            body: "Contributing to ODesign, a unified generative world model for fine-grained structural design across protein, nucleic acid, small-molecule ligand, and ion interactions."
+          },
+          {
+            title: "Protein language and multimodal reasoning",
+            body: "Exploring architectures such as Evolla to align amino acid sequences, 3D structures, and natural-language reasoning over protein function."
+          }
+        ]
+      },
       software: {
         heading: "Selected software",
-        lead: "Open-source tools, agent memory systems, and benchmarks maintained on GitHub.",
-        repoLink: "GitHub repository"
+        lead: "Open-source research implementations, agent infrastructure, and experimental benchmarks.",
+        repoLink: "View repository"
       },
       footer: {
         affiliation: "Fudan University",
@@ -100,56 +107,42 @@ window.SITE_DATA = {
     zh: {
       pageTitle: "陶宇阳 (Yuyang Tao) — AI for Bio",
       metaDescription:
-        "陶宇阳（Yuyang Tao），复旦大学计算机科学博士生，主要从事 AI for Bio 研究，涵盖生物分子生成模型、蛋白质语言模型与生物科研智能体。",
+        "陶宇阳（Yuyang Tao），复旦大学计算机科学博士生，主要从事 AI for Bio 研究，涵盖智能体抗体设计、生物分子世界模型与蛋白质语言模型。",
       skipToContent: "跳到正文",
       brand: "Yuyang Tao",
       nav: {
-        research: "研究方向",
         publications: "论文发表",
+        research: "研究方向",
         software: "开源项目",
+        scholar: "Google Scholar",
         langSwitch: "EN",
         langSwitchAria: "Switch to English"
       },
       hero: {
+        affiliation: "复旦大学计算机科学博士生（AI for Bio）",
         name: "陶宇阳",
         latinName: "Yuyang Tao",
-        affiliation: "复旦大学计算机科学博士生（AI for Bio）",
-        paragraphs: [
-          "我的研究聚焦于 AI for Bio，致力于构建面向生物分子相互作用设计的生成式模型、蛋白质语言模型，以及能够结合实验数据进行推理的科研智能体。",
-          "目前工作涵盖智能体驱动的抗体设计框架（OpenDDE-Harness，于 Aureka Biotechnologies 实习期间参与研发）、生物分子相互作用世界模型（ODesign）、蛋白质语言模型（Evolla）、蛋白质设计智能体的实证记忆系统（Protea）以及蛋白/抗体亲和力实验评测基准（SPR-Bench）；早期研究曾涉及拓扑数据分析。"
+        statement:
+          "主要研究 AI for Bio：在 Aureka Biotechnologies 实习期间参与研发智能体抗体设计框架（OpenDDE-Harness），并参与生物分子世界模型（ODesign）、蛋白质语言模型（Evolla）及实验实证智能体工具链（Protea、SPR-Bench）；早期研究曾涉及拓扑数据分析。",
+        primaryAction: "Google Scholar",
+        secondaryAction: "GitHub",
+        emailAction: "邮箱",
+        cvAction: "个人简历",
+        topics: [
+          "智能体抗体设计",
+          "生物分子世界模型",
+          "蛋白质语言模型",
+          "实验实证与基准"
         ],
-        links: {
-          scholar: "Google Scholar",
-          github: "GitHub",
-          email: "邮箱",
-          cv: "个人简历"
-        },
-        plate: {
-          caption: "目标蛋白与设计结合体的分子界面示意",
-          toggleContacts: "界面接触",
-          redesign: "重新设计"
+        showcase: {
+          src: "assets/papers/opendde-harness.jpg",
+          alt: "OpenDDE-Harness 抗体设计追踪看板，展示候选 CDR 序列、对接三维结构与指标轨迹",
+          title: "OpenDDE-Harness — 抗体设计追踪看板"
         }
-      },
-      research: {
-        heading: "研究方向",
-        lead: "当前围绕生物分子建模与生物科研智能体展开的研究方向。",
-        threads: [
-          {
-            title: "生物分子相互作用设计与世界模型",
-            body: "参与研发 ODesign 等通用生物分子相互作用世界模型，统一多模态分子表示并实现对蛋白、配体与核酸相互作用界面的细粒度生成控制。"
-          },
-          {
-            title: "蛋白质语言模型与多模态表征",
-            body: "探索 Evolla 等蛋白质大语言模型架构，将氨基酸序列、三维结构信息与自然语言推理对齐，用于解析蛋白质功能与分子语言。"
-          },
-          {
-            title: "智能体抗体设计、实证记忆与实验基准",
-            body: "参与构建 OpenDDE-Harness，将大模型序列推理与结构评估闭环结合并完成湿实验验证；同时开发面向蛋白质设计智能体的本地记忆系统 Protea 与基于真实 SPR 数据的确定性评测基准 SPR-Bench。"
-          }
-        ]
       },
       publications: {
         heading: "论文发表",
+        lead: "点击每篇论文主图可放大查看细节。",
         filters: [
           { id: "all", label: "全部" },
           { id: "bio", label: "AI for Bio" },
@@ -167,14 +160,34 @@ window.SITE_DATA = {
           code: "代码",
           bibtex: "BibTeX",
           copy: "复制",
-          copied: "已复制"
+          copied: "已复制",
+          inspectFigure: "查看大图",
+          closeLightbox: "关闭"
         },
         empty: "当前筛选条件下暂无论文。"
       },
+      research: {
+        heading: "研究方向",
+        lead: "当前围绕生物分子建模与科研智能体展开的核心方向。",
+        threads: [
+          {
+            title: "智能体抗体设计、实证记忆与基准",
+            body: "参与构建 OpenDDE-Harness，将大模型引导的 CDR 序列推理与 OpenDDE 结构门控及湿实验验证闭环结合；并维护蛋白质智能体本地记忆 Protea 与确定性评测基准 SPR-Bench。"
+          },
+          {
+            title: "生物分子相互作用世界模型",
+            body: "参与构建通用生物分子相互作用设计世界模型 ODesign，在蛋白、核酸、小分子配体与离子等跨模态复合物上实现细粒度结构生成控制。"
+          },
+          {
+            title: "蛋白质语言与多模态推理",
+            body: "探索 Evolla 等蛋白质多模态大模型，将氨基酸序列、三维结构表征与自然语言功能推理解码对齐。"
+          }
+        ]
+      },
       software: {
         heading: "开源项目",
-        lead: "在 GitHub 维护的 AI for Bio 工具、智能体系统与实验评测基准。",
-        repoLink: "GitHub 仓库"
+        lead: "在 GitHub 维护的科研工具、智能体系统与实验分析基准。",
+        repoLink: "访问仓库"
       },
       footer: {
         affiliation: "复旦大学",
@@ -195,6 +208,15 @@ window.SITE_DATA = {
       roleNote: {
         en: "Internship at Aureka Biotechnologies",
         zh: "Aureka 实习工作"
+      },
+      summary: {
+        en: "Couples fixed-parameter LLM sequence reasoning with OpenDDE structural validation and candidate lineage tracking, achieving 38/80 wet-lab SPR/BLI binders across RAGE, TfR1, and CXCR4.",
+        zh: "将大语言模型序列推理与 OpenDDE 结构评估、候选演化追踪闭环结合，在 RAGE、TfR1 与 CXCR4 等靶点湿实验中获得 38/80 有效结合体。"
+      },
+      figure: {
+        src: "assets/papers/opendde-harness.jpg",
+        alt: "OpenDDE-Harness tracing dashboard showing candidate CDR sequences, docked structure, and optimization trajectories",
+        theme: "dark"
       },
       links: {
         paper: "https://www.alphaxiv.org/abs/2611.llm-reasoning-antibody-design-opendde",
@@ -227,8 +249,18 @@ window.SITE_DATA = {
       venue: "arXiv:2510.22304",
       topic: "bio",
       firstAuthor: false,
+      summary: {
+        en: "An all-atom generative world model supporting rigid and flexible conditioning across proteins, RNA, DNA, cyclic peptides, small-molecule ligands, and ions.",
+        zh: "全原子生物分子相互作用生成世界模型，支持在蛋白、RNA、DNA、环肽、小分子配体与离子之间进行多粒度条件设计。"
+      },
+      figure: {
+        src: "assets/papers/odesign-fig1.jpg",
+        alt: "ODesign Figure 1 illustrating cross-modality biomolecular generation, hard and soft template conditioning, and diffusion architecture",
+        theme: "light"
+      },
       links: {
-        arxiv: "https://arxiv.org/abs/2510.22304"
+        arxiv: "https://arxiv.org/abs/2510.22304",
+        code: "https://github.com/OTeam-AI4S/ODesign"
       },
       bibtex: `@article{zhang2025odesign,
   title   = {ODesign: A World Model for Biomolecular Interaction Design},
@@ -254,8 +286,18 @@ window.SITE_DATA = {
       venue: "bioRxiv (preprint)",
       topic: "bio",
       firstAuthor: false,
+      summary: {
+        en: "Aligns protein sequence and structure encoders with LLMs via Sequence Compressor and Sequence Aligner modules, trained on 546M protein–question–answer triplets.",
+        zh: "通过 Sequence Compressor 与 Sequence Aligner 模块将蛋白编码器与大语言模型对齐，并在 5.46 亿条蛋白问答三元组上训练。"
+      },
+      figure: {
+        src: "assets/papers/evolla-overview.jpg",
+        alt: "Evolla overview diagram showing the Sequence Compressor, Sequence Aligner, and Swiss-Prot / TrEMBL50 instruction dataset",
+        theme: "light"
+      },
       links: {
-        paper: "https://doi.org/10.1101/2025.01.05.630192"
+        paper: "https://doi.org/10.1101/2025.01.05.630192",
+        code: "https://github.com/westlake-repl/Evolla"
       },
       bibtex: `@article{zhou2025evolla,
   title   = {Decoding the Molecular Language of Proteins with Evolla},
@@ -274,6 +316,15 @@ window.SITE_DATA = {
       venue: "Journal of Computational Biology, 32(8), 781–796",
       topic: "tda",
       firstAuthor: true,
+      summary: {
+        en: "Replaces fixed Mapper interval thresholds and overlap ratios with a differentiable Gaussian mixture soft cover optimized directly via gradient descent.",
+        zh: "用可微高斯混合软覆盖替代传统 Mapper 的固定区间与重叠比例，通过梯度优化自动学习流形覆盖结构。"
+      },
+      figure: {
+        src: "assets/papers/implicit-mapper.png",
+        alt: "Comparison of topological Mapper graphs reconstructed with implicit Gaussian mixture intervals versus standard Mapper",
+        theme: "light"
+      },
       links: {
         paper: "https://doi.org/10.1089/cmb.2024.0919",
         arxiv: "https://arxiv.org/abs/2412.11631",
@@ -298,6 +349,15 @@ window.SITE_DATA = {
       venue: "BMC Bioinformatics, 26(1), 73",
       topic: "tda",
       firstAuthor: true,
+      summary: {
+        en: "Infers adaptive Mapper covers from a Gaussian mixture model over projected filter values, capturing multi-modal densities without manual interval tuning.",
+        zh: "基于投影函数的高斯混合分布自适应构造 Mapper 覆盖区间，无需人工调参即可刻画多峰数据拓扑。"
+      },
+      figure: {
+        src: "assets/papers/distribution-mapper.png",
+        alt: "Distribution-guided Mapper probability density intervals across multimodal filter distributions",
+        theme: "light"
+      },
       links: {
         paper: "https://doi.org/10.1186/s12859-025-06085-5"
       },
@@ -329,6 +389,15 @@ window.SITE_DATA = {
       venue: "bioRxiv (preprint)",
       topic: "tda",
       firstAuthor: false,
+      summary: {
+        en: "Combines topological branch identification with Lorentzian hyperbolic embedding to characterize high-risk transcriptomic trajectories in Alzheimer's disease.",
+        zh: "结合拓扑分支识别与洛伦兹双曲嵌入可视化，解析阿尔茨海默病高风险转录组演化分支。"
+      },
+      figure: {
+        src: "assets/papers/ad-hyperbolic.svg",
+        alt: "Schematic of Lorentzian hyperbolic Poincaré disk embedding highlighting a high-risk topological branch in Alzheimer's disease",
+        theme: "light"
+      },
       links: {
         paper: "https://doi.org/10.64898/2026.06.13.732037"
       },
@@ -347,7 +416,7 @@ window.SITE_DATA = {
       url: "https://github.com/aurekaresearch/OpenDDE-Harness",
       stack: "Python, LLM Agent, OpenDDE",
       description: {
-        en: "Agentic antibody design harness developed during my internship at Aureka Biotechnologies, coupling LLM-guided CDR optimization with OpenDDE structure prediction and candidate tracing.",
+        en: "Agentic antibody design harness developed during my internship at Aureka Biotechnologies, pairing LLM-guided CDR optimization with OpenDDE folding and candidate tracing.",
         zh: "在 Aureka Biotechnologies 实习期间参与研发的智能体抗体设计框架，将大模型引导的 CDR 序列优化与 OpenDDE 结构预测及候选追踪结合。"
       }
     },
@@ -355,6 +424,7 @@ window.SITE_DATA = {
       name: "Protea",
       url: "https://github.com/FarmerTao/protea",
       stack: "Rust, Python, MCP",
+      logo: "assets/software/protea-logo-dark.png",
       description: {
         en: "Evidence-linked local memory for protein-design agents, unifying sequences, archived structures, and dimer interfaces into canonical AgentCase recall.",
         zh: "面向蛋白质设计智能体的本地实证记忆系统，将序列、结构档案与二聚体界面统一组织为可追溯的 AgentCase 记忆检索。"

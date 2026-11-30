@@ -2,32 +2,34 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Yuyang Tao — AI for Biology</title>
-  <meta name="description" content="Yuyang Tao, PhD candidate in Computer Science at Fudan University. Research on AI for biology: biomolecular generative models, protein language models, and scientific agents.">
+  <meta name="description" content="Yuyang Tao, PhD candidate in Computer Science at Fudan University. Research on AI for biology: agentic antibody design, biomolecular world models, and protein language models.">
+  <meta name="theme-color" content="#131A18">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Yuyang Tao — AI for Biology">
-  <meta property="og:description" content="PhD candidate in Computer Science at Fudan University. Research on biomolecular world/language models, protein-design agents, and experimental benchmarks.">
+  <meta property="og:description" content="PhD candidate in Computer Science at Fudan University. Research on agentic antibody design, biomolecular world models, and protein language models.">
   <meta property="og:url" content="https://farmertao.github.io/">
   <link rel="canonical" href="https://farmertao.github.io/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script defer src="data.js"></script>
-  <script defer src="biomolecule.js"></script>
   <script defer src="main.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand-link" href="#top">Yuyang Tao</a>
+    <div class="wrap header-inner">
+      <a class="skip-link" href="#main-content">Skip to content</a>
+      <a class="brand" href="#top">
+        <img class="brand-mark" src="favicon.svg" alt="" width="24" height="24">
+        <span class="brand-text">Yuyang Tao</span>
+      </a>
       <nav class="site-nav" aria-label="Primary">
-        <a class="nav-link" data-nav="research" href="#research">Research</a>
         <a class="nav-link" data-nav="publications" href="#publications">Publications</a>
+        <a class="nav-link" data-nav="research" href="#research">Research</a>
         <a class="nav-link" data-nav="software" href="#software">Software</a>
         <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch to Chinese">中文</button>
       </nav>
@@ -35,72 +37,44 @@
   </header>
 
   <main id="main-content">
-    <section class="hero" id="top">
-      <div class="container hero-grid">
+    <section class="hero band-dark" id="top">
+      <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1 class="hero-name" id="hero-name">Yuyang Tao</h1>
           <p class="hero-affiliation" id="hero-affiliation">PhD candidate in Computer Science, Fudan University</p>
-          <div class="hero-bio" id="hero-bio">
-            <p>
-              I research AI for biology, building generative models and scientific agents that design biomolecular interactions, decode protein language, and reason over experimental data.
-            </p>
-            <p>
-              My current work spans agentic antibody design (OpenDDE-Harness, developed during my internship at Aureka Biotechnologies), biomolecular world models (ODesign), protein language models (Evolla), evidence-linked memory for protein-design agents (Protea), and executable protein–antibody binding benchmarks (SPR-Bench). Earlier in my research, I also worked on topological data analysis.
-            </p>
+          <h1 class="hero-name" id="hero-name">Yuyang Tao</h1>
+          <p class="hero-statement" id="hero-statement">
+            Researching AI for biology—building agentic antibody design harnesses (OpenDDE-Harness, developed during my internship at Aureka Biotechnologies), biomolecular world models (ODesign), protein language models (Evolla), and evidence-linked experimental tooling (Protea, SPR-Bench). Earlier work explored topological data analysis.
+          </p>
+          <div class="btn-row" id="hero-actions">
+            <a class="btn btn--primary" href="https://scholar.google.com/citations?hl=en&amp;user=_KxVAq4AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+            <a class="btn btn--secondary" href="https://github.com/FarmerTao" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
-          <div class="hero-links" id="hero-links">
-            <a class="hero-link" href="https://scholar.google.com/citations?hl=en&amp;user=_KxVAq4AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-            <a class="hero-link" href="https://github.com/FarmerTao" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <div class="hero-topics" id="hero-topics">
+            <span class="topic-chip">Agentic antibody design</span>
+            <span class="topic-chip">Biomolecular world models</span>
+            <span class="topic-chip">Protein language models</span>
+            <span class="topic-chip">Evidence-linked benchmarks</span>
           </div>
         </div>
 
-        <figure class="hero-plate">
-          <div class="plate-stage">
-            <canvas class="manifold-canvas" id="biomolecule-canvas" aria-label="Interactive biomolecular interaction interface visualization"></canvas>
-          </div>
-          <div class="plate-footer">
-            <figcaption class="plate-caption" id="plate-caption">Designed binder docked at a target protein interface</figcaption>
-            <div class="plate-controls">
-              <button type="button" class="plate-btn" id="toggle-contacts-btn" aria-pressed="true">Contacts</button>
-              <button type="button" class="plate-btn" id="redesign-btn">Redesign</button>
-            </div>
-          </div>
-        </figure>
-      </div>
-    </section>
-
-    <section class="page-section" id="research" aria-labelledby="research-heading">
-      <div class="container section-grid">
-        <div class="section-rail">
-          <h2 class="section-heading" id="research-heading">Research</h2>
-          <p class="section-lead" id="research-lead">Current research directions across biomolecular modeling and scientific agents.</p>
-        </div>
-        <div class="section-body">
-          <div class="thread-list" id="thread-list">
-            <div class="thread-item">
-              <h3 class="thread-title">Biomolecular interaction design and world models</h3>
-              <p class="thread-copy">Developing generative architectures such as ODesign that unify molecular modalities and provide fine-grained structural control over biomolecular interactions across proteins, ligands, and nucleic acids.</p>
-            </div>
-            <div class="thread-item">
-              <h3 class="thread-title">Protein language and multimodal modeling</h3>
-              <p class="thread-copy">Decoding the molecular language of proteins in models such as Evolla by aligning amino acid sequences, 3D structural representations, and natural-language biological reasoning.</p>
-            </div>
-            <div class="thread-item">
-              <h3 class="thread-title">Agentic antibody design and experimental benchmarks</h3>
-              <p class="thread-copy">Developing OpenDDE-Harness to couple LLM-guided sequence reasoning with structural evaluation for wet-lab validated antibody design, alongside Protea for local multimodal agent memory and SPR-Bench for deterministic sensorgram evaluation.</p>
-            </div>
-          </div>
+        <div class="hero-visual">
+          <button type="button" class="showcase-btn" id="hero-showcase-btn" data-lightbox-src="assets/papers/opendde-harness.jpg" data-lightbox-alt="OpenDDE-Harness tracing dashboard showing candidate antibody sequences, docked 3D structure, and property trajectories" data-lightbox-title="OpenDDE-Harness — Agentic Antibody Design Tracing Dashboard" data-lightbox-theme="dark" aria-label="Inspect OpenDDE-Harness tracing dashboard">
+            <img class="showcase-img" id="hero-showcase-img" src="assets/papers/opendde-harness.jpg" alt="OpenDDE-Harness tracing dashboard showing candidate antibody sequences, docked 3D structure, and property trajectories">
+          </button>
         </div>
       </div>
     </section>
 
-    <section class="page-section" id="publications" aria-labelledby="publications-heading">
-      <div class="container section-grid">
-        <div class="section-rail">
-          <h2 class="section-heading" id="publications-heading">Publications</h2>
+    <section class="band-paper" id="publications" aria-labelledby="publications-heading">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <h2 class="section-heading" id="publications-heading">Publications</h2>
+            <p class="section-lead" id="publications-lead">Click any figure to inspect it at full scale.</p>
+          </div>
           <div class="filter-group" id="pub-filters" role="group" aria-label="Publication filters"></div>
         </div>
-        <div class="section-body" id="pub-container">
+        <div id="pub-container">
           <noscript>
             <p class="pub-empty">JavaScript is disabled. View the full publication list on <a href="https://scholar.google.com/citations?hl=en&amp;user=_KxVAq4AAAAJ">Google Scholar</a>.</p>
           </noscript>
@@ -108,33 +82,55 @@
       </div>
     </section>
 
-    <section class="page-section" id="software" aria-labelledby="software-heading">
-      <div class="container section-grid">
-        <div class="section-rail">
-          <h2 class="section-heading" id="software-heading">Selected software</h2>
-          <p class="section-lead" id="software-lead">Open-source tools, agent memory systems, and benchmarks maintained on GitHub.</p>
+    <section class="band-stone" id="research" aria-labelledby="research-heading">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <h2 class="section-heading" id="research-heading">Research</h2>
+            <p class="section-lead" id="research-lead">Current AI for biology directions across structural modeling and scientific agents.</p>
+          </div>
         </div>
-        <div class="section-body">
-          <div class="software-grid" id="software-grid"></div>
+        <div class="thread-grid" id="thread-grid"></div>
+      </div>
+    </section>
+
+    <section class="band-dark band-closing" id="software" aria-labelledby="software-heading">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <h2 class="section-heading" id="software-heading">Selected software</h2>
+            <p class="section-lead" id="software-lead">Open-source research implementations, agent infrastructure, and experimental benchmarks.</p>
+          </div>
         </div>
+        <div class="software-grid" id="software-grid"></div>
+
+        <footer class="site-footer">
+          <div class="footer-inner">
+            <div>
+              <span id="footer-name">Yuyang Tao</span>
+              <span aria-hidden="true"> / </span>
+              <span id="footer-affiliation">Fudan University</span>
+              <span aria-hidden="true"> / </span>
+              <span id="footer-updated">Updated 2026</span>
+            </div>
+            <div class="footer-links">
+              <a id="footer-scholar" href="https://scholar.google.com/citations?hl=en&amp;user=_KxVAq4AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+              <a id="footer-github" href="https://github.com/FarmerTao" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+        </footer>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <span id="footer-name">Yuyang Tao</span>
-        <span aria-hidden="true"> / </span>
-        <span id="footer-affiliation">Fudan University</span>
-        <span aria-hidden="true"> / </span>
-        <span id="footer-updated">Updated 2026</span>
-      </div>
-      <div class="footer-links">
-        <a id="footer-scholar" href="https://scholar.google.com/citations?hl=en&amp;user=_KxVAq4AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-        <a id="footer-github" href="https://github.com/FarmerTao" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
+  <dialog class="figure-lightbox" id="figure-lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-header">
+      <h3 class="lightbox-title" id="lightbox-title"></h3>
+      <button type="button" class="lightbox-close" id="lightbox-close">Close</button>
     </div>
-  </footer>
+    <div class="lightbox-stage" id="lightbox-stage">
+      <img class="lightbox-img" id="lightbox-img" src="" alt="">
+    </div>
+  </dialog>
 </body>
 </html>

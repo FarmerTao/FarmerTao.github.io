@@ -7,11 +7,9 @@
   var state = {
     lang: "en",
     filter: "all",
-    openBibtexId: null,
-    showContacts: true
+    openBibtexId: null
   };
 
-  // Restore persisted language choice or detect URL query (?lang=zh)
   try {
     var params = new URLSearchParams(window.location.search);
     var urlLang = params.get("lang");
@@ -33,6 +31,11 @@
       .replace(/"/g, "&quot;");
   }
 
+  function setText(selector, text) {
+    var el = document.querySelector(selector);
+    if (el) el.textContent = text;
+  }
+
   function renderAuthors(authors) {
     return authors
       .map(function (name) {
@@ -52,19 +55,43 @@
     });
   }
 
-  function setText(selector, text) {
-    var el = document.querySelector(selector);
-    if (el) el.textContent = text;
+  function openLightbox(src, alt, title, theme) {
+    var dialog = document.getElementById("figure-lightbox");
+    if (!dialog) return;
+
+    var img = document.getElementById("lightbox-img");
+    var titleEl = document.getElementById("lightbox-title");
+    var stageEl = document.getElementById("lightbox-stage");
+    var closeBtn = document.getElementById("lightbox-close");
+    var t = data.copy[state.lang].publications.actions;
+
+    if (img) {
+      img.src = src;
+      img.alt = alt || title || "";
+    }
+    if (titleEl) titleEl.textContent = title || "";
+    if (stageEl) {
+      stageEl.classList.toggle("lightbox-stage--dark", theme === "dark");
+    }
+    if (closeBtn) closeBtn.textContent = t.closeLightbox;
+
+    if (typeof dialog.showModal === "function") {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute("open", "");
+    }
   }
 
-  function renderPublicationItems(pubs, t) {
+  function renderPublicationCards(pubs, t) {
     return pubs
       .map(function (pub) {
         var isOpen = state.openBibtexId === pub.id;
+        var primaryUrl = pub.links.paper || pub.links.arxiv || pub.links.code || "#";
         var links = [];
+
         if (pub.links.paper) {
           links.push(
-            '<a class="pub-link" href="' +
+            '<a class="action-chip" href="' +
               escapeHtml(pub.links.paper) +
               '" target="_blank" rel="noopener noreferrer">' +
               escapeHtml(t.actions.paper) +
@@ -73,7 +100,7 @@
         }
         if (pub.links.arxiv) {
           links.push(
-            '<a class="pub-link" href="' +
+            '<a class="action-chip" href="' +
               escapeHtml(pub.links.arxiv) +
               '" target="_blank" rel="noopener noreferrer">' +
               escapeHtml(t.actions.arxiv) +
@@ -82,7 +109,7 @@
         }
         if (pub.links.code) {
           links.push(
-            '<a class="pub-link" href="' +
+            '<a class="action-chip" href="' +
               escapeHtml(pub.links.code) +
               '" target="_blank" rel="noopener noreferrer">' +
               escapeHtml(t.actions.code) +
@@ -92,7 +119,7 @@
 
         var drawerId = "bib-" + pub.id;
         links.push(
-          '<button type="button" class="bibtex-toggle" data-bib-toggle="' +
+          '<button type="button" class="action-chip" data-bib-toggle="' +
             escapeHtml(pub.id) +
             '" aria-expanded="' +
             (isOpen ? "true" : "false") +
@@ -103,28 +130,62 @@
             "</button>"
         );
 
+        var roleText = pub.firstAuthor
+          ? t.firstAuthorLabel
+          : pub.roleNote && pub.roleNote[state.lang]
+          ? pub.roleNote[state.lang]
+          : "";
+
+        var figTheme = pub.figure && pub.figure.theme === "dark" ? "dark" : "light";
+        var figBtnClass =
+          figTheme === "dark"
+            ? "pub-figure-btn pub-figure-btn--dark"
+            : "pub-figure-btn";
+
         return (
-          '<li class="pub-item">' +
-          '<div class="pub-year">' +
-          escapeHtml(pub.year) +
-          "</div>" +
-          '<div class="pub-content">' +
-          '<h3 class="pub-title">' +
+          '<li class="pub-card">' +
+          '<button type="button" class="' +
+          figBtnClass +
+          '" data-lightbox-src="' +
+          escapeHtml(pub.figure.src) +
+          '" data-lightbox-alt="' +
+          escapeHtml(pub.figure.alt) +
+          '" data-lightbox-title="' +
           escapeHtml(pub.title) +
+          '" data-lightbox-theme="' +
+          figTheme +
+          '" aria-label="' +
+          escapeHtml(t.actions.inspectFigure + ": " + pub.title) +
+          '">' +
+          '<img class="pub-figure-img" src="' +
+          escapeHtml(pub.figure.src) +
+          '" alt="' +
+          escapeHtml(pub.figure.alt) +
+          '" loading="lazy">' +
+          "</button>" +
+          '<div class="pub-content">' +
+          '<div class="pub-badges">' +
+          '<span class="pub-year-pill">' +
+          escapeHtml(pub.year) +
+          "</span>" +
+          '<span class="pub-venue-pill">' +
+          escapeHtml(pub.venue) +
+          "</span>" +
+          (roleText ? '<span class="pub-role-pill">' + escapeHtml(roleText) + "</span>" : "") +
+          "</div>" +
+          '<h3 class="pub-title">' +
+          '<a class="pub-title-link" href="' +
+          escapeHtml(primaryUrl) +
+          '" target="_blank" rel="noopener noreferrer">' +
+          escapeHtml(pub.title) +
+          "</a>" +
           "</h3>" +
           '<p class="pub-authors">' +
           renderAuthors(pub.authors) +
           "</p>" +
-          '<div class="pub-meta">' +
-          '<span class="pub-venue">' +
-          escapeHtml(pub.venue) +
-          "</span>" +
-          (pub.firstAuthor
-            ? '<span class="pub-role">' + escapeHtml(t.firstAuthorLabel) + "</span>"
-            : pub.roleNote && pub.roleNote[state.lang]
-            ? '<span class="pub-role">' + escapeHtml(pub.roleNote[state.lang]) + "</span>"
+          (pub.summary && pub.summary[state.lang]
+            ? '<p class="pub-summary">' + escapeHtml(pub.summary[state.lang]) + "</p>"
             : "") +
-          "</div>" +
           '<div class="pub-actions">' +
           links.join("") +
           "</div>" +
@@ -160,9 +221,9 @@
     if (metaDesc) metaDesc.setAttribute("content", t.metaDescription);
 
     setText(".skip-link", t.skipToContent);
-    setText(".brand-link", t.brand);
-    setText('[data-nav="research"]', t.nav.research);
+    setText(".brand-text", t.brand);
     setText('[data-nav="publications"]', t.nav.publications);
+    setText('[data-nav="research"]', t.nav.research);
     setText('[data-nav="software"]', t.nav.software);
 
     var langBtn = document.getElementById("lang-toggle");
@@ -170,6 +231,8 @@
       langBtn.textContent = t.nav.langSwitch;
       langBtn.setAttribute("aria-label", t.nav.langSwitchAria);
     }
+
+    setText("#hero-affiliation", t.hero.affiliation);
 
     var nameEl = document.getElementById("hero-name");
     if (nameEl) {
@@ -184,79 +247,82 @@
       }
     }
 
-    setText("#hero-affiliation", t.hero.affiliation);
+    setText("#hero-statement", t.hero.statement);
 
-    var bioEl = document.getElementById("hero-bio");
-    if (bioEl) {
-      bioEl.innerHTML = t.hero.paragraphs
-        .map(function (p) {
-          return "<p>" + escapeHtml(p) + "</p>";
-        })
-        .join("");
-    }
-
-    var linksEl = document.getElementById("hero-links");
-    if (linksEl) {
-      var linksHtml = [];
-      linksHtml.push(
-        '<a class="hero-link" href="' +
+    var actionsEl = document.getElementById("hero-actions");
+    if (actionsEl) {
+      var btns = [];
+      btns.push(
+        '<a class="btn btn--primary" href="' +
           escapeHtml(data.profile.scholarUrl) +
           '" target="_blank" rel="noopener noreferrer">' +
-          escapeHtml(t.hero.links.scholar) +
+          escapeHtml(t.hero.primaryAction) +
           "</a>"
       );
-      linksHtml.push(
-        '<a class="hero-link" href="' +
+      btns.push(
+        '<a class="btn btn--secondary" href="' +
           escapeHtml(data.profile.githubUrl) +
           '" target="_blank" rel="noopener noreferrer">' +
-          escapeHtml(t.hero.links.github) +
+          escapeHtml(t.hero.secondaryAction) +
           "</a>"
       );
       if (data.profile.email) {
-        linksHtml.push(
-          '<a class="hero-link" href="mailto:' +
+        btns.push(
+          '<a class="btn btn--secondary" href="mailto:' +
             escapeHtml(data.profile.email) +
             '">' +
-            escapeHtml(t.hero.links.email) +
+            escapeHtml(t.hero.emailAction) +
             "</a>"
         );
       }
       if (data.profile.cvUrl) {
-        linksHtml.push(
-          '<a class="hero-link" href="' +
+        btns.push(
+          '<a class="btn btn--secondary" href="' +
             escapeHtml(data.profile.cvUrl) +
             '" target="_blank" rel="noopener noreferrer">' +
-            escapeHtml(t.hero.links.cv) +
+            escapeHtml(t.hero.cvAction) +
             "</a>"
         );
       }
-      linksEl.innerHTML = linksHtml.join("");
+      actionsEl.innerHTML = btns.join("");
     }
 
-    setText("#plate-caption", t.hero.plate.caption);
-    var contactsBtn = document.getElementById("toggle-contacts-btn");
-    if (contactsBtn) {
-      contactsBtn.textContent = t.hero.plate.toggleContacts;
-      contactsBtn.setAttribute("aria-pressed", state.showContacts ? "true" : "false");
+    var topicsEl = document.getElementById("hero-topics");
+    if (topicsEl) {
+      topicsEl.innerHTML = t.hero.topics
+        .map(function (topic) {
+          return '<span class="topic-chip">' + escapeHtml(topic) + "</span>";
+        })
+        .join("");
     }
-    setText("#redesign-btn", t.hero.plate.redesign);
+
+    var showcaseBtn = document.getElementById("hero-showcase-btn");
+    var showcaseImg = document.getElementById("hero-showcase-img");
+    if (showcaseBtn && showcaseImg) {
+      showcaseImg.src = t.hero.showcase.src;
+      showcaseImg.alt = t.hero.showcase.alt;
+      showcaseBtn.setAttribute("data-lightbox-src", t.hero.showcase.src);
+      showcaseBtn.setAttribute("data-lightbox-alt", t.hero.showcase.alt);
+      showcaseBtn.setAttribute("data-lightbox-title", t.hero.showcase.title);
+      showcaseBtn.setAttribute("data-lightbox-theme", "dark");
+    }
 
     // Research section
     setText("#research-heading", t.research.heading);
     setText("#research-lead", t.research.lead);
-    var threadList = document.getElementById("thread-list");
-    if (threadList) {
-      threadList.innerHTML = t.research.threads
+    var threadGrid = document.getElementById("thread-grid");
+    if (threadGrid) {
+      threadGrid.innerHTML = t.research.threads
         .map(function (item) {
           return (
-            '<div class="thread-item">' +
+            '<article class="thread-card">' +
             '<h3 class="thread-title">' +
             escapeHtml(item.title) +
             "</h3>" +
             '<p class="thread-copy">' +
             escapeHtml(item.body) +
             "</p>" +
-            "</div>"
+            "</article>"
           );
         })
         .join("");
@@ -270,8 +336,15 @@
       swGrid.innerHTML = data.software
         .map(function (sw) {
           return (
-            '<article class="software-item">' +
-            '<div class="software-header">' +
+            '<article class="software-card">' +
+            (sw.logo
+              ? '<img class="software-logo" src="' +
+                escapeHtml(sw.logo) +
+                '" alt="' +
+                escapeHtml(sw.name) +
+                ' logo" loading="lazy">'
+              : "") +
+            '<div class="software-top">' +
             '<h3 class="software-name"><a href="' +
             escapeHtml(sw.url) +
             '" target="_blank" rel="noopener noreferrer">' +
@@ -299,13 +372,14 @@
     setText("#footer-name", t.brand);
     setText("#footer-affiliation", t.footer.affiliation);
     setText("#footer-updated", t.footer.updated);
-    setText("#footer-github", t.hero.links.github);
-    setText("#footer-scholar", t.hero.links.scholar);
+    setText("#footer-github", t.hero.secondaryAction);
+    setText("#footer-scholar", t.hero.primaryAction);
   }
 
   function renderPublications() {
     var t = data.copy[state.lang].publications;
     setText("#publications-heading", t.heading);
+    setText("#publications-lead", t.lead);
 
     var filterEl = document.getElementById("pub-filters");
     if (filterEl) {
@@ -350,7 +424,7 @@
             escapeHtml(t.groups.bio) +
             "</h3>" +
             '<ul class="pub-list">' +
-            renderPublicationItems(bioPubs, t) +
+            renderPublicationCards(bioPubs, t) +
             "</ul>" +
             "</div>"
         );
@@ -362,7 +436,7 @@
             escapeHtml(t.groups.tda) +
             "</h3>" +
             '<ul class="pub-list">' +
-            renderPublicationItems(tdaPubs, t) +
+            renderPublicationCards(tdaPubs, t) +
             "</ul>" +
             "</div>"
         );
@@ -372,7 +446,7 @@
     }
 
     containerEl.innerHTML =
-      '<ul class="pub-list">' + renderPublicationItems(pubs, t) + "</ul>";
+      '<ul class="pub-list">' + renderPublicationCards(pubs, t) + "</ul>";
   }
 
   function renderAll() {
@@ -382,11 +456,6 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     renderAll();
-
-    var canvas = document.getElementById("biomolecule-canvas");
-    var plateCtrl = window.initBiomoleculePlate
-      ? window.initBiomoleculePlate(canvas, { showContacts: state.showContacts })
-      : null;
 
     var langBtn = document.getElementById("lang-toggle");
     if (langBtn) {
@@ -401,22 +470,6 @@
       });
     }
 
-    var contactsBtn = document.getElementById("toggle-contacts-btn");
-    if (contactsBtn) {
-      contactsBtn.addEventListener("click", function () {
-        state.showContacts = !state.showContacts;
-        contactsBtn.setAttribute("aria-pressed", state.showContacts ? "true" : "false");
-        if (plateCtrl) plateCtrl.setShowContacts(state.showContacts);
-      });
-    }
-
-    var redesignBtn = document.getElementById("redesign-btn");
-    if (redesignBtn) {
-      redesignBtn.addEventListener("click", function () {
-        if (plateCtrl) plateCtrl.redesign();
-      });
-    }
-
     var pubFilters = document.getElementById("pub-filters");
     if (pubFilters) {
       pubFilters.addEventListener("click", function (event) {
@@ -427,51 +480,75 @@
       });
     }
 
-    var pubContainer = document.getElementById("pub-container");
-    if (pubContainer) {
-      pubContainer.addEventListener("click", function (event) {
-        var toggleBtn = event.target.closest("[data-bib-toggle]");
-        if (toggleBtn) {
-          var id = toggleBtn.getAttribute("data-bib-toggle");
-          state.openBibtexId = state.openBibtexId === id ? null : id;
-          renderPublications();
-          return;
-        }
+    document.addEventListener("click", function (event) {
+      var lbBtn = event.target.closest("[data-lightbox-src]");
+      if (lbBtn) {
+        openLightbox(
+          lbBtn.getAttribute("data-lightbox-src"),
+          lbBtn.getAttribute("data-lightbox-alt"),
+          lbBtn.getAttribute("data-lightbox-title"),
+          lbBtn.getAttribute("data-lightbox-theme")
+        );
+        return;
+      }
 
-        var copyBtn = event.target.closest("[data-copy-bib]");
-        if (copyBtn) {
-          var bibId = copyBtn.getAttribute("data-copy-bib");
-          var pub = data.publications.find(function (p) {
-            return p.id === bibId;
-          });
-          if (!pub) return;
+      var toggleBtn = event.target.closest("[data-bib-toggle]");
+      if (toggleBtn) {
+        var id = toggleBtn.getAttribute("data-bib-toggle");
+        state.openBibtexId = state.openBibtexId === id ? null : id;
+        renderPublications();
+        return;
+      }
 
-          var t = data.copy[state.lang].publications.actions;
-          var confirmCopy = function () {
-            copyBtn.textContent = t.copied;
-            copyBtn.setAttribute("data-copied", "true");
-            window.setTimeout(function () {
-              copyBtn.textContent = t.copy;
-              copyBtn.removeAttribute("data-copied");
-            }, 1800);
-          };
+      var copyBtn = event.target.closest("[data-copy-bib]");
+      if (copyBtn) {
+        var bibId = copyBtn.getAttribute("data-copy-bib");
+        var pub = data.publications.find(function (p) {
+          return p.id === bibId;
+        });
+        if (!pub) return;
 
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(pub.bibtex).then(confirmCopy).catch(function () {});
-          } else {
-            var ta = document.createElement("textarea");
-            ta.value = pub.bibtex;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.select();
-            try {
-              document.execCommand("copy");
-              confirmCopy();
-            } finally {
-              document.body.removeChild(ta);
-            }
+        var t = data.copy[state.lang].publications.actions;
+        var confirmCopy = function () {
+          copyBtn.textContent = t.copied;
+          copyBtn.setAttribute("data-copied", "true");
+          window.setTimeout(function () {
+            copyBtn.textContent = t.copy;
+            copyBtn.removeAttribute("data-copied");
+          }, 1800);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(pub.bibtex).then(confirmCopy).catch(function () {});
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = pub.bibtex;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            confirmCopy();
+          } finally {
+            document.body.removeChild(ta);
           }
+        }
+      }
+    });
+
+    var dialog = document.getElementById("figure-lightbox");
+    var closeBtn = document.getElementById("lightbox-close");
+    if (dialog && closeBtn) {
+      closeBtn.addEventListener("click", function () {
+        if (typeof dialog.close === "function") dialog.close();
+        else dialog.removeAttribute("open");
+      });
+
+      dialog.addEventListener("click", function (event) {
+        if (event.target === dialog) {
+          if (typeof dialog.close === "function") dialog.close();
+          else dialog.removeAttribute("open");
         }
       });
     }
