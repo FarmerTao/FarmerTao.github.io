@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Yuyang Tao monogram">
-  <rect width="64" height="64" rx="14" fill="#131A18"/>
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="rgba(159,199,184,0.28)" stroke-width="2"/>
-  <path d="M16 20 L32 36 L48 20 M32 36 L32 49" fill="none" stroke="#F1F3F1" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="48" cy="20" r="4.5" fill="#9FC7B8"/>
+  <rect width="64" height="64" rx="14" fill="#F4F7F6"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#D6DFDB" stroke-width="2"/>
+  <path d="M16 20 L32 36 L48 20 M32 36 L32 49" fill="none" stroke="#141917" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="20" r="4.5" fill="#185A4B"/>
 </svg>

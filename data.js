@@ -426,7 +426,7 @@ window.SITE_DATA = {
       name: "Protea",
       url: "https://github.com/FarmerTao/protea",
       stack: "Rust, Python, MCP",
-      logo: "assets/software/protea-logo-dark.png",
+      logo: "assets/software/protea-logo.png",
       description: {
         en: "Evidence-linked local memory for protein-design agents, unifying sequences, archived structures, and dimer interfaces into canonical AgentCase recall.",
         zh: "面向蛋白质设计智能体的本地实证记忆系统，将序列、结构档案与二聚体界面统一组织为可追溯的 AgentCase 记忆检索。"
