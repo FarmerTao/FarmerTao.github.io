@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Method overview for A Distribution-Guided Mapper Algorithm">
+  <defs>
+    <marker id="dm-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9 z" fill="#141917"/>
+    </marker>
+    <marker id="dm-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9 z" fill="#185A4B"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="500" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="28" y="36" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#141917">Distribution-Guided Mapper (D-Mapper)</text>
+  <text x="28" y="56" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#55615D">Constructs adaptive overlapping intervals from a fitted Gaussian Mixture density over projected data</text>
+
+  <!-- Top comparison strip: Standard vs D-Mapper -->
+  <g transform="translate(28, 76)">
+    <!-- Left: Standard Mapper -->
+    <rect width="362" height="142" rx="10" fill="#F8F9FA" stroke="#D5DDD9" stroke-width="1.2"/>
+    <text x="16" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#55615D">Standard Mapper: rigid equal-width intervals</text>
+    <!-- Density curve -->
+    <path d="M24 102 Q 52 102, 72 44 Q 92 102, 130 96 Q 170 62, 200 94 Q 240 50, 278 96 Q 310 102, 338 102" fill="none" stroke="#94A3B8" stroke-width="2"/>
+    <!-- Fixed equal bars -->
+    <line x1="28" y1="114" x2="128" y2="114" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+    <line x1="112" y1="122" x2="212" y2="122" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+    <line x1="196" y1="114" x2="296" y2="114" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+    <line x1="264" y1="122" x2="340" y2="122" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+    <text x="181" y="135" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#55615D">Fixed length &amp; fixed overlap ignore multimodal density</text>
+
+    <!-- Right: D-Mapper -->
+    <g transform="translate(382, 0)">
+      <rect width="362" height="142" rx="10" fill="#E4F0EC" fill-opacity="0.52" stroke="#185A4B" stroke-width="1.5"/>
+      <text x="16" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#185A4B">D-Mapper: density-adaptive GMM intervals</text>
+      <!-- Three distinct Gaussian peaks -->
+      <path d="M24 102 C 42 102, 48 40, 68 40 C 88 40, 94 102, 118 102" fill="#2563EB" fill-opacity="0.14" stroke="#2563EB" stroke-width="2"/>
+      <path d="M108 102 C 134 102, 146 56, 174 56 C 202 56, 214 102, 240 102" fill="#185A4B" fill-opacity="0.16" stroke="#185A4B" stroke-width="2"/>
+      <path d="M214 102 C 242 102, 258 64, 286 64 C 314 64, 326 102, 344 102" fill="#C2593F" fill-opacity="0.14" stroke="#C2593F" stroke-width="2"/>
+      <!-- Adaptive confidence intervals -->
+      <line x1="40" y1="114" x2="96" y2="114" stroke="#2563EB" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="122" y1="122" x2="226" y2="122" stroke="#185A4B" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="224" y1="114" x2="338" y2="114" stroke="#C2593F" stroke-width="4.5" stroke-linecap="round"/>
+      <text x="181" y="135" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#185A4B">Interval widths &amp; overlaps adapt to peak variance</text>
+    </g>
+  </g>
+
+  <!-- Bottom 3-stage D-Mapper workflow -->
+  <g transform="translate(28, 240)">
+    <!-- Stage 1 -->
+    <rect width="228" height="232" rx="10" fill="#F7F8F7" stroke="#D5DDD9" stroke-width="1.3"/>
+    <text x="16" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#141917">1. Fit GMM on Filter f(X)</text>
+    <text x="16" y="45" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#55615D">Model projected data density via EM</text>
+    <g transform="translate(16, 62)">
+      <rect width="196" height="108" rx="7" fill="#FFFFFF" stroke="#DCE3E0"/>
+      <line x1="16" y1="90" x2="180" y2="90" stroke="#CBD5E1" stroke-width="1.2"/>
+      <!-- Mixture dashed curve -->
+      <path d="M18 90 C 38 90, 46 24, 66 24 C 86 24, 96 68, 114 68 C 132 68, 144 36, 162 36 C 174 36, 178 90, 182 90" fill="none" stroke="#185A4B" stroke-width="2" stroke-dasharray="4 3"/>
+      <path d="M22 90 C 42 90, 48 28, 66 28 C 84 28, 90 90, 110 90" fill="none" stroke="#2563EB" stroke-width="2"/>
+      <path d="M112 90 C 132 90, 142 40, 160 40 C 174 40, 178 90, 182 90" fill="none" stroke="#2563EB" stroke-width="2"/>
+      <text x="98" y="102" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.6" fill="#55615D">p(y) = sum_k pi_k N(y | mu_k, sigma_k^2)</text>
+    </g>
+    <text x="114" y="196" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#141917">Choose K components</text>
+    <text x="114" y="213" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#55615D">via BIC / data distribution</text>
+
+    <!-- Arrow 1 -> 2 -->
+    <line x1="234" y1="116" x2="254" y2="116" stroke="#141917" stroke-width="1.8" marker-end="url(#dm-dark)"/>
+
+    <!-- Stage 2 -->
+    <g transform="translate(260, 0)">
+      <rect width="224" height="232" rx="10" fill="#F7F8F7" stroke="#D5DDD9" stroke-width="1.3"/>
+      <text x="16" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#141917">2. Confidence Intervals</text>
+      <text x="16" y="45" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#55615D">Quantile-based cover at level alpha</text>
+      <g transform="translate(16, 62)">
+        <rect width="192" height="108" rx="7" fill="#FFFFFF" stroke="#DCE3E0"/>
+        <path d="M20 84 C 46 84, 62 20, 96 20 C 130 20, 146 84, 172 84" fill="#185A4B" fill-opacity="0.14" stroke="#185A4B" stroke-width="2"/>
+        <!-- Confidence cutoffs -->
+        <line x1="56" y1="42" x2="56" y2="88" stroke="#C2593F" stroke-width="1.6" stroke-dasharray="3 3"/>
+        <line x1="136" y1="42" x2="136" y2="88" stroke="#C2593F" stroke-width="1.6" stroke-dasharray="3 3"/>
+        <line x1="56" y1="88" x2="136" y2="88" stroke="#C2593F" stroke-width="3.2"/>
+        <text x="96" y="66" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#185A4B">1 - alpha</text>
+        <text x="96" y="102" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.2" fill="#55615D">I_k = [mu_k ± z_alpha * sigma_k]</text>
+      </g>
+      <text x="112" y="196" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#141917">Single intuitive parameter alpha</text>
+      <text x="112" y="213" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#55615D">controls natural interval overlap</text>
+    </g>
+
+    <!-- Arrow 2 -> 3 -->
+    <line x1="490" y1="116" x2="510" y2="116" stroke="#185A4B" stroke-width="1.8" marker-end="url(#dm-teal)"/>
+
+    <!-- Stage 3 -->
+    <g transform="translate(516, 0)">
+      <rect width="228" height="232" rx="10" fill="#F7F8F7" stroke="#D5DDD9" stroke-width="1.3"/>
+      <text x="16" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#141917">3. Graph &amp; Stability</text>
+      <text x="16" y="45" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#55615D">Cluster pullbacks f^-1(I_k) into nerve</text>
+      <g transform="translate(16, 62)">
+        <rect width="196" height="108" rx="7" fill="#FFFFFF" stroke="#DCE3E0"/>
+        <!-- Clean topological nerve + stem -->
+        <line x1="34" y1="78" x2="68" y2="62" stroke="#141917" stroke-width="2"/>
+        <line x1="68" y1="62" x2="104" y2="30" stroke="#141917" stroke-width="2"/>
+        <line x1="104" y1="30" x2="146" y2="38" stroke="#141917" stroke-width="2"/>
+        <line x1="146" y1="38" x2="152" y2="76" stroke="#141917" stroke-width="2"/>
+        <line x1="152" y1="76" x2="110" y2="86" stroke="#141917" stroke-width="2"/>
+        <line x1="110" y1="86" x2="68" y2="62" stroke="#141917" stroke-width="2"/>
+        <circle cx="34" cy="78" r="6" fill="#2E9D78" stroke="#FFFFFF" stroke-width="1.5"/>
+        <circle cx="68" cy="62" r="7" fill="#185A4B" stroke="#FFFFFF" stroke-width="1.5"/>
+        <circle cx="104" cy="30" r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+        <circle cx="146" cy="38" r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+        <circle cx="152" cy="76" r="6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.5"/>
+        <circle cx="110" cy="86" r="6" fill="#185A4B" stroke="#FFFFFF" stroke-width="1.5"/>
+      </g>
+      <text x="114" y="196" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#185A4B">Higher topological fidelity</text>
+      <text x="114" y="213" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#55615D">verified via extended persistence</text>
+    </g>
+  </g>
+</svg>

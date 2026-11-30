@@ -301,10 +301,13 @@
     if (showcaseBtn && showcaseImg) {
       showcaseImg.src = t.hero.showcase.src;
       showcaseImg.alt = t.hero.showcase.alt;
-      showcaseBtn.setAttribute("data-lightbox-src", t.hero.showcase.src);
+      showcaseBtn.setAttribute(
+        "data-lightbox-src",
+        t.hero.showcase.lightboxSrc || t.hero.showcase.src
+      );
       showcaseBtn.setAttribute("data-lightbox-alt", t.hero.showcase.alt);
       showcaseBtn.setAttribute("data-lightbox-title", t.hero.showcase.title);
-      showcaseBtn.setAttribute("data-lightbox-theme", "dark");
+      showcaseBtn.setAttribute("data-lightbox-theme", "light");
     }
 
     // Research section

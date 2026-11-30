@@ -321,10 +321,10 @@ button:focus-visible {
   appearance: none;
   display: block;
   width: 100%;
-  padding: 0;
+  padding: 12px;
   border: 1px solid var(--border-dark);
   border-radius: var(--r-lg);
-  background-color: #0D1117;
+  background-color: #FFFFFF;
   overflow: hidden;
   cursor: zoom-in;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
@@ -333,15 +333,14 @@ button:focus-visible {
 
 .showcase-btn:hover {
   transform: translateY(-2px);
-  border-color: var(--border-dark-hover);
+  border-color: var(--sage);
 }
 
 .showcase-img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9.4;
-  object-fit: cover;
-  object-position: top center;
+  aspect-ratio: 16 / 9.3;
+  object-fit: contain;
   transition: transform 520ms var(--ease-enter);
 }
 

@@ -45,9 +45,10 @@ window.SITE_DATA = {
           "Evidence-linked benchmarks"
         ],
         showcase: {
-          src: "assets/papers/opendde-harness.jpg",
-          alt: "OpenDDE-Harness tracing dashboard showing candidate antibody sequences, docked 3D structure, and property trajectories",
-          title: "OpenDDE-Harness — Agentic Antibody Design Tracing Dashboard"
+          src: "assets/papers/opendde-method-hero.jpg",
+          lightboxSrc: "assets/papers/opendde-method-full.jpg",
+          alt: "OpenDDE-Harness method overview showing the Design-Oracle-Reflection loop, CDR interaction analysis, evolutionary tree, and developability assessment",
+          title: "OpenDDE-Harness — Method Overview (Figure 2)"
         }
       },
       publications: {
@@ -135,9 +136,10 @@ window.SITE_DATA = {
           "实验实证与基准"
         ],
         showcase: {
-          src: "assets/papers/opendde-harness.jpg",
-          alt: "OpenDDE-Harness 抗体设计追踪看板，展示候选 CDR 序列、对接三维结构与指标轨迹",
-          title: "OpenDDE-Harness — 抗体设计追踪看板"
+          src: "assets/papers/opendde-method-hero.jpg",
+          lightboxSrc: "assets/papers/opendde-method-full.jpg",
+          alt: "OpenDDE-Harness 方法总览图：展示 Design-Oracle-Reflection 闭环、相互作用分析、演化树与成药性评估",
+          title: "OpenDDE-Harness — 方法总览图（Figure 2）"
         }
       },
       publications: {
@@ -214,9 +216,9 @@ window.SITE_DATA = {
         zh: "将大语言模型序列推理与 OpenDDE 结构评估、候选演化追踪闭环结合，在 RAGE、TfR1 与 CXCR4 等靶点湿实验中获得 38/80 有效结合体。"
       },
       figure: {
-        src: "assets/papers/opendde-harness.jpg",
-        alt: "OpenDDE-Harness tracing dashboard showing candidate CDR sequences, docked structure, and optimization trajectories",
-        theme: "dark"
+        src: "assets/papers/opendde-method-full.jpg",
+        alt: "OpenDDE-Harness Figure 2 method overview: Design-Oracle-Reflection loop, self-evolving population search, trajectory plots, and wet-lab validated binders",
+        theme: "light"
       },
       links: {
         paper: "https://www.alphaxiv.org/abs/2611.llm-reasoning-antibody-design-opendde",
@@ -321,8 +323,8 @@ window.SITE_DATA = {
         zh: "用可微高斯混合软覆盖替代传统 Mapper 的固定区间与重叠比例，通过梯度优化自动学习流形覆盖结构。"
       },
       figure: {
-        src: "assets/papers/implicit-mapper.png",
-        alt: "Comparison of topological Mapper graphs reconstructed with implicit Gaussian mixture intervals versus standard Mapper",
+        src: "assets/papers/implicit-mapper-method.svg",
+        alt: "Method overview of Implicit-Interval Soft Mapper: filter projection, GMM soft cover, implicit assignment matrix Q, Mapper graph mode, and end-to-end SGD topological optimization",
         theme: "light"
       },
       links: {
@@ -354,8 +356,8 @@ window.SITE_DATA = {
         zh: "基于投影函数的高斯混合分布自适应构造 Mapper 覆盖区间，无需人工调参即可刻画多峰数据拓扑。"
       },
       figure: {
-        src: "assets/papers/distribution-mapper.png",
-        alt: "Distribution-guided Mapper probability density intervals across multimodal filter distributions",
+        src: "assets/papers/distribution-mapper-method.svg",
+        alt: "Method overview of Distribution-Guided Mapper (D-Mapper): comparing rigid intervals against GMM density-adaptive confidence intervals and pullback graph stability",
         theme: "light"
       },
       links: {
