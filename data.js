@@ -32,7 +32,7 @@ window.SITE_DATA = {
         affiliation: "PhD candidate in Computer Science, Fudan University",
         paragraphs: [
           "I research AI for biology, building generative models and scientific agents that design biomolecular interactions, decode protein language, and reason over experimental data.",
-          "My current work spans biomolecular world models (ODesign), protein language models (Evolla), evidence-linked memory for protein-design agents (Protea), and executable protein–antibody binding benchmarks (SPR-Bench). Earlier in my research, I also worked on topological data analysis."
+          "My current work spans agentic antibody design (OpenDDE-Harness, developed during my internship at Aureka Biotechnologies), biomolecular world models (ODesign), protein language models (Evolla), evidence-linked memory for protein-design agents (Protea), and executable protein–antibody binding benchmarks (SPR-Bench). Earlier in my research, I also worked on topological data analysis."
         ],
         links: {
           scholar: "Google Scholar",
@@ -59,8 +59,8 @@ window.SITE_DATA = {
             body: "Decoding the molecular language of proteins in models such as Evolla by aligning amino acid sequences, 3D structural representations, and natural-language biological reasoning."
           },
           {
-            title: "Evidence-grounded agents and experimental benchmarks",
-            body: "Building Protea for local multimodal memory in protein-design agents and SPR-Bench for deterministic evaluation of protein and antibody binding kinetics against measured sensorgrams."
+            title: "Agentic antibody design and experimental benchmarks",
+            body: "Developing OpenDDE-Harness to couple LLM-guided sequence reasoning with structural evaluation for wet-lab validated antibody design, alongside Protea for local multimodal agent memory and SPR-Bench for deterministic sensorgram evaluation."
           }
         ]
       },
@@ -116,7 +116,7 @@ window.SITE_DATA = {
         affiliation: "复旦大学计算机科学博士生（AI for Bio）",
         paragraphs: [
           "我的研究聚焦于 AI for Bio，致力于构建面向生物分子相互作用设计的生成式模型、蛋白质语言模型，以及能够结合实验数据进行推理的科研智能体。",
-          "目前工作涵盖生物分子相互作用世界模型（ODesign）、蛋白质语言模型（Evolla）、蛋白质设计智能体的实证记忆系统（Protea）以及蛋白/抗体亲和力实验评测基准（SPR-Bench）；早期研究曾涉及拓扑数据分析。"
+          "目前工作涵盖智能体驱动的抗体设计框架（OpenDDE-Harness，于 Aureka Biotechnologies 实习期间参与研发）、生物分子相互作用世界模型（ODesign）、蛋白质语言模型（Evolla）、蛋白质设计智能体的实证记忆系统（Protea）以及蛋白/抗体亲和力实验评测基准（SPR-Bench）；早期研究曾涉及拓扑数据分析。"
         ],
         links: {
           scholar: "Google Scholar",
@@ -143,8 +143,8 @@ window.SITE_DATA = {
             body: "探索 Evolla 等蛋白质大语言模型架构，将氨基酸序列、三维结构信息与自然语言推理对齐，用于解析蛋白质功能与分子语言。"
           },
           {
-            title: "基于实证记忆的生物智能体与实验基准",
-            body: "构建面向蛋白质设计智能体的本地多模态记忆系统 Protea，以及基于真实 SPR 传感器图的确定性实验数据分析基准 SPR-Bench。"
+            title: "智能体抗体设计、实证记忆与实验基准",
+            body: "参与构建 OpenDDE-Harness，将大模型序列推理与结构评估闭环结合并完成湿实验验证；同时开发面向蛋白质设计智能体的本地记忆系统 Protea 与基于真实 SPR 数据的确定性评测基准 SPR-Bench。"
           }
         ]
       },
@@ -184,6 +184,30 @@ window.SITE_DATA = {
   },
   publications: [
     // Current AI for Bio publications (shown first)
+    {
+      id: "opendde-harness-2026",
+      year: "2026",
+      title: "Unlocking the Power of LLM Reasoning in Antibody Design with OpenDDE-Harness",
+      authors: ["Aureka AI Research"],
+      venue: "alphaXiv (technical report)",
+      topic: "bio",
+      firstAuthor: false,
+      roleNote: {
+        en: "Internship at Aureka Biotechnologies",
+        zh: "Aureka 实习工作"
+      },
+      links: {
+        paper: "https://www.alphaxiv.org/abs/2611.llm-reasoning-antibody-design-opendde",
+        code: "https://github.com/aurekaresearch/OpenDDE-Harness"
+      },
+      bibtex: `@misc{aureka2026openddeharness,
+  title     = {Unlocking the Power of LLM Reasoning in Antibody Design with OpenDDE-Harness},
+  author    = {Aureka AI Research},
+  year      = {2026},
+  publisher = {alphaXiv},
+  url       = {https://www.alphaxiv.org/abs/2611.llm-reasoning-antibody-design-opendde}
+}`
+    },
     {
       id: "odesign-2025",
       year: "2025",
@@ -318,6 +342,15 @@ window.SITE_DATA = {
     }
   ],
   software: [
+    {
+      name: "OpenDDE-Harness",
+      url: "https://github.com/aurekaresearch/OpenDDE-Harness",
+      stack: "Python, LLM Agent, OpenDDE",
+      description: {
+        en: "Agentic antibody design harness developed during my internship at Aureka Biotechnologies, coupling LLM-guided CDR optimization with OpenDDE structure prediction and candidate tracing.",
+        zh: "在 Aureka Biotechnologies 实习期间参与研发的智能体抗体设计框架，将大模型引导的 CDR 序列优化与 OpenDDE 结构预测及候选追踪结合。"
+      }
+    },
     {
       name: "Protea",
       url: "https://github.com/FarmerTao/protea",

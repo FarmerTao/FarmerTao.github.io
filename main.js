@@ -121,6 +121,8 @@
           "</span>" +
           (pub.firstAuthor
             ? '<span class="pub-role">' + escapeHtml(t.firstAuthorLabel) + "</span>"
+            : pub.roleNote && pub.roleNote[state.lang]
+            ? '<span class="pub-role">' + escapeHtml(pub.roleNote[state.lang]) + "</span>"
             : "") +
           "</div>" +
           '<div class="pub-actions">' +
