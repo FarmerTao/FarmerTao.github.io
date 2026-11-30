@@ -1,24 +1,24 @@
 # FarmerTao.github.io
 
-Personal academic homepage for **Yuyang Tao** (`https://farmertao.github.io/`), PhD candidate in Computer Science at Fudan University.
+Personal academic homepage for **Yuyang Tao** (`https://farmertao.github.io/`), PhD candidate in Computer Science at Fudan University focusing on AI for Biology.
 
 ## Local Preview
 
 ```bash
-python3 -m http.server 8765
+python3 -m http.server 18766
 ```
 
-Open `http://127.0.0.1:8765/` in your browser.
+Open `http://127.0.0.1:18766/` in your browser.
 
 ## Updating Content
 
 Edit [`data.js`](data.js) to update:
 - `profile.email` and `profile.cvUrl` (currently optional and empty)
-- `copy.en` / `copy.zh` (biography and research threads)
-- `publications` (papers, venues, DOIs, BibTeX)
+- `copy.en` / `copy.zh` (biography and AI for Biology research threads)
+- `publications` (`bio` and earlier `tda` papers, venues, DOIs, BibTeX)
 - `software` (open-source repositories)
 
-No build step or static site generator is required. `.nojekyll` tells GitHub Pages to serve the files directly from the `master` branch root.
+The interactive hero figure is implemented in [`biomolecule.js`](biomolecule.js). No build step or static site generator is required—`.nojekyll` tells GitHub Pages to serve the files directly from the `master` branch root.
 
 ## Publishing to GitHub Pages
 

@@ -15,9 +15,9 @@ window.SITE_DATA = {
   },
   copy: {
     en: {
-      pageTitle: "Yuyang Tao — AI for Science & Topological Data Analysis",
+      pageTitle: "Yuyang Tao — AI for Biology",
       metaDescription:
-        "Yuyang Tao, PhD candidate in Computer Science at Fudan University. Research on biomolecular generative models, scientific LLM agents, and topological data analysis.",
+        "Yuyang Tao, PhD candidate in Computer Science at Fudan University. Research on AI for biology: biomolecular generative models, protein language models, and scientific agents.",
       skipToContent: "Skip to content",
       brand: "Yuyang Tao",
       nav: {
@@ -31,8 +31,8 @@ window.SITE_DATA = {
         name: "Yuyang Tao",
         affiliation: "PhD candidate in Computer Science, Fudan University",
         paragraphs: [
-          "I work at the intersection of AI for Science, generative models, and topological data analysis—studying how foundation models reason over molecular structure and how geometric methods make high-dimensional biological data interpretable.",
-          "Recently, my research has focused on biomolecular interaction design, protein language modeling, evidence-grounded LLM agents for experimental workflows, and optimization-based Mapper algorithms."
+          "I research AI for biology, building generative models and scientific agents that design biomolecular interactions, decode protein language, and reason over experimental data.",
+          "My current work spans biomolecular world models (ODesign), protein language models (Evolla), evidence-linked memory for protein-design agents (Protea), and executable protein–antibody binding benchmarks (SPR-Bench). Earlier in my research, I also worked on topological data analysis."
         ],
         links: {
           scholar: "Google Scholar",
@@ -41,26 +41,26 @@ window.SITE_DATA = {
           cv: "Curriculum Vitae"
         },
         plate: {
-          caption: "Soft-interval Mapper nerve on a bifurcating manifold",
-          toggleCover: "Implicit cover",
-          resample: "Resample"
+          caption: "Designed binder docked at a target protein interface",
+          toggleContacts: "Contacts",
+          redesign: "Redesign"
         }
       },
       research: {
         heading: "Research",
-        lead: "Three connected threads across molecular modeling, scientific agents, and topological inference.",
+        lead: "Current research directions across biomolecular modeling and scientific agents.",
         threads: [
           {
-            title: "Biomolecular world and language models",
-            body: "Developing generative and multimodal architectures—including ODesign and Evolla—that connect protein sequences, 3D structures, and fine-grained biomolecular interaction design."
+            title: "Biomolecular interaction design and world models",
+            body: "Developing generative architectures such as ODesign that unify molecular modalities and provide fine-grained structural control over biomolecular interactions across proteins, ligands, and nucleic acids."
           },
           {
-            title: "Evidence-grounded agents for biology",
-            body: "Building verifiable agent infrastructure and experimental benchmarks such as Protea and SPR-Bench, tying agent memory and scoring directly to measured sensorgrams, structures, and primary sources."
+            title: "Protein language and multimodal modeling",
+            body: "Decoding the molecular language of proteins in models such as Evolla by aligning amino acid sequences, 3D structural representations, and natural-language biological reasoning."
           },
           {
-            title: "Topological data analysis and Mapper",
-            body: "Formulating distribution-guided and implicit-interval Mapper algorithms that replace rigid parameter tuning with probabilistic optimization, alongside hyperbolic visualizations for disease transcriptomics."
+            title: "Evidence-grounded agents and experimental benchmarks",
+            body: "Building Protea for local multimodal memory in protein-design agents and SPR-Bench for deterministic evaluation of protein and antibody binding kinetics against measured sensorgrams."
           }
         ]
       },
@@ -68,10 +68,14 @@ window.SITE_DATA = {
         heading: "Publications",
         filters: [
           { id: "all", label: "All" },
-          { id: "first", label: "First author" },
-          { id: "biomolecular", label: "Biomolecular AI" },
-          { id: "topology", label: "Topology" }
+          { id: "bio", label: "AI for biology" },
+          { id: "tda", label: "Earlier TDA" },
+          { id: "first", label: "First author" }
         ],
+        groups: {
+          bio: "AI for biology",
+          tda: "Earlier work in topological data analysis"
+        },
         firstAuthorLabel: "First author",
         actions: {
           paper: "Paper",
@@ -85,7 +89,7 @@ window.SITE_DATA = {
       },
       software: {
         heading: "Selected software",
-        lead: "Open-source research implementations, agent infrastructure, and benchmarks maintained on GitHub.",
+        lead: "Open-source tools, agent memory systems, and benchmarks maintained on GitHub.",
         repoLink: "GitHub repository"
       },
       footer: {
@@ -94,9 +98,9 @@ window.SITE_DATA = {
       }
     },
     zh: {
-      pageTitle: "陶宇阳 (Yuyang Tao) — AI for Science 与拓扑数据分析",
+      pageTitle: "陶宇阳 (Yuyang Tao) — AI for Bio",
       metaDescription:
-        "陶宇阳（Yuyang Tao），复旦大学计算机科学博士生，研究方向为 AI for Science、生成模型、大模型智能体与拓扑数据分析。",
+        "陶宇阳（Yuyang Tao），复旦大学计算机科学博士生，主要从事 AI for Bio 研究，涵盖生物分子生成模型、蛋白质语言模型与生物科研智能体。",
       skipToContent: "跳到正文",
       brand: "Yuyang Tao",
       nav: {
@@ -109,10 +113,10 @@ window.SITE_DATA = {
       hero: {
         name: "陶宇阳",
         latinName: "Yuyang Tao",
-        affiliation: "复旦大学计算机科学博士生（AI for Science）",
+        affiliation: "复旦大学计算机科学博士生（AI for Bio）",
         paragraphs: [
-          "我的研究聚焦于 AI for Science、生成模型、大模型智能体（LLM Agent）以及拓扑数据分析，关注基础模型如何理解与设计生物分子结构，以及几何拓扑方法如何刻画高维生物数据的宏观形态。",
-          "近期工作涵盖生物分子相互作用世界模型、蛋白质语言模型、面向生物实验与分子设计的可验证智能体系统，以及基于概率优化的隐式区间 Mapper 算法。"
+          "我的研究聚焦于 AI for Bio，致力于构建面向生物分子相互作用设计的生成式模型、蛋白质语言模型，以及能够结合实验数据进行推理的科研智能体。",
+          "目前工作涵盖生物分子相互作用世界模型（ODesign）、蛋白质语言模型（Evolla）、蛋白质设计智能体的实证记忆系统（Protea）以及蛋白/抗体亲和力实验评测基准（SPR-Bench）；早期研究曾涉及拓扑数据分析。"
         ],
         links: {
           scholar: "Google Scholar",
@@ -121,26 +125,26 @@ window.SITE_DATA = {
           cv: "个人简历"
         },
         plate: {
-          caption: "分叉流形上的隐式区间 Mapper 神经图示意",
-          toggleCover: "隐式覆盖",
-          resample: "重新采样"
+          caption: "目标蛋白与设计结合体的分子界面示意",
+          toggleContacts: "界面接触",
+          redesign: "重新设计"
         }
       },
       research: {
         heading: "研究方向",
-        lead: "围绕生物分子模型、科学智能体与拓扑推断展开的三条研究主线。",
+        lead: "当前围绕生物分子建模与生物科研智能体展开的研究方向。",
         threads: [
           {
-            title: "生物分子世界模型与语言模型",
-            body: "参与构建 ODesign、Evolla 等面向生物分子相互作用设计与蛋白质语言理解的生成式与多模态模型，打通序列、三维结构与细粒度相互作用控制。"
+            title: "生物分子相互作用设计与世界模型",
+            body: "参与研发 ODesign 等通用生物分子相互作用世界模型，统一多模态分子表示并实现对蛋白、配体与核酸相互作用界面的细粒度生成控制。"
           },
           {
-            title: "基于实证记忆与可验证评测的科学智能体",
-            body: "构建 Protea 本地实证记忆系统与 SPR-Bench 蛋白/抗体表面等离子体共振分析基准，将智能体记忆与评分严格锚定在原始实验数据与分子结构之上。"
+            title: "蛋白质语言模型与多模态表征",
+            body: "探索 Evolla 等蛋白质大语言模型架构，将氨基酸序列、三维结构信息与自然语言推理对齐，用于解析蛋白质功能与分子语言。"
           },
           {
-            title: "拓扑数据分析（TDA）与 Mapper 优化",
-            body: "提出分布引导与隐式区间（Implicit-Interval）Mapper 算法，用连续概率优化替代人工硬划分阈值，并将其应用于阿尔茨海默病转录组高风险拓扑分支与双曲可视化。"
+            title: "基于实证记忆的生物智能体与实验基准",
+            body: "构建面向蛋白质设计智能体的本地多模态记忆系统 Protea，以及基于真实 SPR 传感器图的确定性实验数据分析基准 SPR-Bench。"
           }
         ]
       },
@@ -148,10 +152,14 @@ window.SITE_DATA = {
         heading: "论文发表",
         filters: [
           { id: "all", label: "全部" },
-          { id: "first", label: "第一作者" },
-          { id: "biomolecular", label: "生物分子 AI" },
-          { id: "topology", label: "拓扑数据分析" }
+          { id: "bio", label: "AI for Bio" },
+          { id: "tda", label: "早期拓扑研究" },
+          { id: "first", label: "第一作者" }
         ],
+        groups: {
+          bio: "AI for Bio",
+          tda: "早期工作：拓扑数据分析"
+        },
         firstAuthorLabel: "第一作者",
         actions: {
           paper: "论文链接",
@@ -165,7 +173,7 @@ window.SITE_DATA = {
       },
       software: {
         heading: "开源项目",
-        lead: "在 GitHub 维护的研究实现、智能体工具与实验分析基准。",
+        lead: "在 GitHub 维护的 AI for Bio 工具、智能体系统与实验评测基准。",
         repoLink: "GitHub 仓库"
       },
       footer: {
@@ -175,34 +183,7 @@ window.SITE_DATA = {
     }
   },
   publications: [
-    {
-      id: "ad-hyperbolic-2026",
-      year: "2026",
-      title:
-        "An Integrated Framework for Transcriptomic Characterization and Lorentzian Hyperbolic Visualization of a High-Risk Topological Branch in Alzheimer’s Disease",
-      authors: [
-        "Chenhao Zeng",
-        "Zhibin Pu",
-        "Yuyang Tao",
-        "Wenshi Wei",
-        "Jian Zhao",
-        "Mingliang Cai",
-        "Shufei Ge"
-      ],
-      venue: "bioRxiv (preprint)",
-      topic: "topology",
-      firstAuthor: false,
-      links: {
-        paper: "https://doi.org/10.64898/2026.06.13.732037"
-      },
-      bibtex: `@article{zeng2026integrated,
-  title   = {An Integrated Framework for Transcriptomic Characterization and Lorentzian Hyperbolic Visualization of a High-Risk Topological Branch in Alzheimer's Disease},
-  author  = {Zeng, Chenhao and Pu, Zhibin and Tao, Yuyang and Wei, Wenshi and Zhao, Jian and Cai, Mingliang and Ge, Shufei},
-  journal = {bioRxiv},
-  year    = {2026},
-  doi     = {10.64898/2026.06.13.732037}
-}`
-    },
+    // Current AI for Bio publications (shown first)
     {
       id: "odesign-2025",
       year: "2025",
@@ -220,7 +201,7 @@ window.SITE_DATA = {
         "Shuangjia Zheng"
       ],
       venue: "arXiv:2510.22304",
-      topic: "biomolecular",
+      topic: "bio",
       firstAuthor: false,
       links: {
         arxiv: "https://arxiv.org/abs/2510.22304"
@@ -247,7 +228,7 @@ window.SITE_DATA = {
         "et al."
       ],
       venue: "bioRxiv (preprint)",
-      topic: "biomolecular",
+      topic: "bio",
       firstAuthor: false,
       links: {
         paper: "https://doi.org/10.1101/2025.01.05.630192"
@@ -260,13 +241,14 @@ window.SITE_DATA = {
   doi     = {10.1101/2025.01.05.630192}
 }`
     },
+    // Earlier TDA publications (placed after current AI for Bio work)
     {
       id: "implicit-mapper-2025",
       year: "2025",
       title: "A Mapper Algorithm with Implicit Intervals and Its Optimization",
       authors: ["Yuyang Tao", "Shufei Ge"],
       venue: "Journal of Computational Biology, 32(8), 781–796",
-      topic: "topology",
+      topic: "tda",
       firstAuthor: true,
       links: {
         paper: "https://doi.org/10.1089/cmb.2024.0919",
@@ -290,7 +272,7 @@ window.SITE_DATA = {
       title: "A Distribution-Guided Mapper Algorithm",
       authors: ["Yuyang Tao", "Shufei Ge"],
       venue: "BMC Bioinformatics, 26(1), 73",
-      topic: "topology",
+      topic: "tda",
       firstAuthor: true,
       links: {
         paper: "https://doi.org/10.1186/s12859-025-06085-5"
@@ -304,6 +286,34 @@ window.SITE_DATA = {
   pages   = {73},
   year    = {2025},
   doi     = {10.1186/s12859-025-06085-5}
+}`
+    },
+    {
+      id: "ad-hyperbolic-2026",
+      year: "2026",
+      title:
+        "An Integrated Framework for Transcriptomic Characterization and Lorentzian Hyperbolic Visualization of a High-Risk Topological Branch in Alzheimer’s Disease",
+      authors: [
+        "Chenhao Zeng",
+        "Zhibin Pu",
+        "Yuyang Tao",
+        "Wenshi Wei",
+        "Jian Zhao",
+        "Mingliang Cai",
+        "Shufei Ge"
+      ],
+      venue: "bioRxiv (preprint)",
+      topic: "tda",
+      firstAuthor: false,
+      links: {
+        paper: "https://doi.org/10.64898/2026.06.13.732037"
+      },
+      bibtex: `@article{zeng2026integrated,
+  title   = {An Integrated Framework for Transcriptomic Characterization and Lorentzian Hyperbolic Visualization of a High-Risk Topological Branch in Alzheimer's Disease},
+  author  = {Zeng, Chenhao and Pu, Zhibin and Tao, Yuyang and Wei, Wenshi and Zhao, Jian and Cai, Mingliang and Ge, Shufei},
+  journal = {bioRxiv},
+  year    = {2026},
+  doi     = {10.64898/2026.06.13.732037}
 }`
     }
   ],
@@ -327,15 +337,6 @@ window.SITE_DATA = {
       }
     },
     {
-      name: "Implicit-interval-Mapper",
-      url: "https://github.com/FarmerTao/Implicit-interval-Mapper",
-      stack: "Python, Jupyter",
-      description: {
-        en: "Reference implementation of Opt_GMM_Mapper and reproducible simulation notebooks for optimizing soft Mapper covers.",
-        zh: "隐式区间软 Mapper（Opt_GMM_Mapper）参考实现与论文仿真实验 Notebook。"
-      }
-    },
-    {
       name: "VeriRx + RxForge",
       url: "https://github.com/FarmerTao/verirx",
       stack: "SwiftUI, Node.js, SQLite",
@@ -351,6 +352,15 @@ window.SITE_DATA = {
       description: {
         en: "Self-contained agent skill for guiding macOS-to-iPhone USB setup, Developer Mode verification, location simulation, and clean restoration.",
         zh: "用于 macOS 与 iPhone USB 连接、开发者模式引导、定位模拟及状态恢复的开源 Agent Skill 与辅助脚本。"
+      }
+    },
+    {
+      name: "Implicit-interval-Mapper",
+      url: "https://github.com/FarmerTao/Implicit-interval-Mapper",
+      stack: "Python, Jupyter",
+      description: {
+        en: "Earlier TDA work: reference implementation of Opt_GMM_Mapper and reproducible simulation notebooks for optimizing soft Mapper covers.",
+        zh: "早期拓扑数据分析工作：隐式区间软 Mapper（Opt_GMM_Mapper）参考实现与论文仿真实验 Notebook。"
       }
     }
   ]

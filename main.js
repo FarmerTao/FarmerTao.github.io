@@ -8,7 +8,7 @@
     lang: "en",
     filter: "all",
     openBibtexId: null,
-    showCover: true
+    showContacts: true
   };
 
   // Restore persisted language choice or detect URL query (?lang=zh)
@@ -57,190 +57,8 @@
     if (el) el.textContent = text;
   }
 
-  function renderHeroAndStaticCopy() {
-    var t = data.copy[state.lang];
-    document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
-    document.title = t.pageTitle;
-
-    var metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute("content", t.metaDescription);
-
-    setText(".skip-link", t.skipToContent);
-    setText(".brand-link", t.brand);
-    setText('[data-nav="research"]', t.nav.research);
-    setText('[data-nav="publications"]', t.nav.publications);
-    setText('[data-nav="software"]', t.nav.software);
-
-    var langBtn = document.getElementById("lang-toggle");
-    if (langBtn) {
-      langBtn.textContent = t.nav.langSwitch;
-      langBtn.setAttribute("aria-label", t.nav.langSwitchAria);
-    }
-
-    var nameEl = document.getElementById("hero-name");
-    if (nameEl) {
-      if (t.hero.latinName) {
-        nameEl.innerHTML =
-          escapeHtml(t.hero.name) +
-          ' <span class="hero-latin-sub">' +
-          escapeHtml(t.hero.latinName) +
-          "</span>";
-      } else {
-        nameEl.textContent = t.hero.name;
-      }
-    }
-
-    setText("#hero-affiliation", t.hero.affiliation);
-
-    var bioEl = document.getElementById("hero-bio");
-    if (bioEl) {
-      bioEl.innerHTML = t.hero.paragraphs
-        .map(function (p) {
-          return "<p>" + escapeHtml(p) + "</p>";
-        })
-        .join("");
-    }
-
-    var linksEl = document.getElementById("hero-links");
-    if (linksEl) {
-      var linksHtml = [];
-      linksHtml.push(
-        '<a class="hero-link" href="' +
-          escapeHtml(data.profile.scholarUrl) +
-          '" target="_blank" rel="noopener noreferrer">' +
-          escapeHtml(t.hero.links.scholar) +
-          "</a>"
-      );
-      linksHtml.push(
-        '<a class="hero-link" href="' +
-          escapeHtml(data.profile.githubUrl) +
-          '" target="_blank" rel="noopener noreferrer">' +
-          escapeHtml(t.hero.links.github) +
-          "</a>"
-      );
-      if (data.profile.email) {
-        linksHtml.push(
-          '<a class="hero-link" href="mailto:' +
-            escapeHtml(data.profile.email) +
-            '">' +
-            escapeHtml(t.hero.links.email) +
-            "</a>"
-        );
-      }
-      if (data.profile.cvUrl) {
-        linksHtml.push(
-          '<a class="hero-link" href="' +
-            escapeHtml(data.profile.cvUrl) +
-            '" target="_blank" rel="noopener noreferrer">' +
-            escapeHtml(t.hero.links.cv) +
-            "</a>"
-        );
-      }
-      linksEl.innerHTML = linksHtml.join("");
-    }
-
-    setText("#plate-caption", t.hero.plate.caption);
-    var coverBtn = document.getElementById("toggle-cover-btn");
-    if (coverBtn) {
-      coverBtn.textContent = t.hero.plate.toggleCover;
-      coverBtn.setAttribute("aria-pressed", state.showCover ? "true" : "false");
-    }
-    setText("#resample-btn", t.hero.plate.resample);
-
-    // Research section
-    setText("#research-heading", t.research.heading);
-    setText("#research-lead", t.research.lead);
-    var threadList = document.getElementById("thread-list");
-    if (threadList) {
-      threadList.innerHTML = t.research.threads
-        .map(function (item) {
-          return (
-            '<div class="thread-item">' +
-            '<h3 class="thread-title">' +
-            escapeHtml(item.title) +
-            "</h3>" +
-            '<p class="thread-copy">' +
-            escapeHtml(item.body) +
-            "</p>" +
-            "</div>"
-          );
-        })
-        .join("");
-    }
-
-    // Software section
-    setText("#software-heading", t.software.heading);
-    setText("#software-lead", t.software.lead);
-    var swGrid = document.getElementById("software-grid");
-    if (swGrid) {
-      swGrid.innerHTML = data.software
-        .map(function (sw) {
-          return (
-            '<article class="software-item">' +
-            '<div class="software-header">' +
-            '<h3 class="software-name"><a href="' +
-            escapeHtml(sw.url) +
-            '" target="_blank" rel="noopener noreferrer">' +
-            escapeHtml(sw.name) +
-            "</a></h3>" +
-            '<span class="software-stack">' +
-            escapeHtml(sw.stack) +
-            "</span>" +
-            "</div>" +
-            '<p class="software-desc">' +
-            escapeHtml(sw.description[state.lang]) +
-            "</p>" +
-            '<a class="software-link" href="' +
-            escapeHtml(sw.url) +
-            '" target="_blank" rel="noopener noreferrer">' +
-            escapeHtml(t.software.repoLink) +
-            "</a>" +
-            "</article>"
-          );
-        })
-        .join("");
-    }
-
-    // Footer
-    setText("#footer-name", t.brand);
-    setText("#footer-affiliation", t.footer.affiliation);
-    setText("#footer-updated", t.footer.updated);
-    setText("#footer-github", t.hero.links.github);
-    setText("#footer-scholar", t.hero.links.scholar);
-  }
-
-  function renderPublications() {
-    var t = data.copy[state.lang].publications;
-    setText("#publications-heading", t.heading);
-
-    var filterEl = document.getElementById("pub-filters");
-    if (filterEl) {
-      filterEl.innerHTML = t.filters
-        .map(function (f) {
-          var active = state.filter === f.id;
-          return (
-            '<button type="button" class="filter-btn" data-filter="' +
-            escapeHtml(f.id) +
-            '" aria-pressed="' +
-            (active ? "true" : "false") +
-            '">' +
-            escapeHtml(f.label) +
-            "</button>"
-          );
-        })
-        .join("");
-    }
-
-    var listEl = document.getElementById("pub-list");
-    if (!listEl) return;
-
-    var pubs = getFilteredPublications();
-    if (!pubs.length) {
-      listEl.innerHTML = '<li class="pub-empty">' + escapeHtml(t.empty) + "</li>";
-      return;
-    }
-
-    listEl.innerHTML = pubs
+  function renderPublicationItems(pubs, t) {
+    return pubs
       .map(function (pub) {
         var isOpen = state.openBibtexId === pub.id;
         var links = [];
@@ -331,6 +149,230 @@
       .join("");
   }
 
+  function renderHeroAndStaticCopy() {
+    var t = data.copy[state.lang];
+    document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
+    document.title = t.pageTitle;
+
+    var metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", t.metaDescription);
+
+    setText(".skip-link", t.skipToContent);
+    setText(".brand-link", t.brand);
+    setText('[data-nav="research"]', t.nav.research);
+    setText('[data-nav="publications"]', t.nav.publications);
+    setText('[data-nav="software"]', t.nav.software);
+
+    var langBtn = document.getElementById("lang-toggle");
+    if (langBtn) {
+      langBtn.textContent = t.nav.langSwitch;
+      langBtn.setAttribute("aria-label", t.nav.langSwitchAria);
+    }
+
+    var nameEl = document.getElementById("hero-name");
+    if (nameEl) {
+      if (t.hero.latinName) {
+        nameEl.innerHTML =
+          escapeHtml(t.hero.name) +
+          ' <span class="hero-latin-sub">' +
+          escapeHtml(t.hero.latinName) +
+          "</span>";
+      } else {
+        nameEl.textContent = t.hero.name;
+      }
+    }
+
+    setText("#hero-affiliation", t.hero.affiliation);
+
+    var bioEl = document.getElementById("hero-bio");
+    if (bioEl) {
+      bioEl.innerHTML = t.hero.paragraphs
+        .map(function (p) {
+          return "<p>" + escapeHtml(p) + "</p>";
+        })
+        .join("");
+    }
+
+    var linksEl = document.getElementById("hero-links");
+    if (linksEl) {
+      var linksHtml = [];
+      linksHtml.push(
+        '<a class="hero-link" href="' +
+          escapeHtml(data.profile.scholarUrl) +
+          '" target="_blank" rel="noopener noreferrer">' +
+          escapeHtml(t.hero.links.scholar) +
+          "</a>"
+      );
+      linksHtml.push(
+        '<a class="hero-link" href="' +
+          escapeHtml(data.profile.githubUrl) +
+          '" target="_blank" rel="noopener noreferrer">' +
+          escapeHtml(t.hero.links.github) +
+          "</a>"
+      );
+      if (data.profile.email) {
+        linksHtml.push(
+          '<a class="hero-link" href="mailto:' +
+            escapeHtml(data.profile.email) +
+            '">' +
+            escapeHtml(t.hero.links.email) +
+            "</a>"
+        );
+      }
+      if (data.profile.cvUrl) {
+        linksHtml.push(
+          '<a class="hero-link" href="' +
+            escapeHtml(data.profile.cvUrl) +
+            '" target="_blank" rel="noopener noreferrer">' +
+            escapeHtml(t.hero.links.cv) +
+            "</a>"
+        );
+      }
+      linksEl.innerHTML = linksHtml.join("");
+    }
+
+    setText("#plate-caption", t.hero.plate.caption);
+    var contactsBtn = document.getElementById("toggle-contacts-btn");
+    if (contactsBtn) {
+      contactsBtn.textContent = t.hero.plate.toggleContacts;
+      contactsBtn.setAttribute("aria-pressed", state.showContacts ? "true" : "false");
+    }
+    setText("#redesign-btn", t.hero.plate.redesign);
+
+    // Research section
+    setText("#research-heading", t.research.heading);
+    setText("#research-lead", t.research.lead);
+    var threadList = document.getElementById("thread-list");
+    if (threadList) {
+      threadList.innerHTML = t.research.threads
+        .map(function (item) {
+          return (
+            '<div class="thread-item">' +
+            '<h3 class="thread-title">' +
+            escapeHtml(item.title) +
+            "</h3>" +
+            '<p class="thread-copy">' +
+            escapeHtml(item.body) +
+            "</p>" +
+            "</div>"
+          );
+        })
+        .join("");
+    }
+
+    // Software section
+    setText("#software-heading", t.software.heading);
+    setText("#software-lead", t.software.lead);
+    var swGrid = document.getElementById("software-grid");
+    if (swGrid) {
+      swGrid.innerHTML = data.software
+        .map(function (sw) {
+          return (
+            '<article class="software-item">' +
+            '<div class="software-header">' +
+            '<h3 class="software-name"><a href="' +
+            escapeHtml(sw.url) +
+            '" target="_blank" rel="noopener noreferrer">' +
+            escapeHtml(sw.name) +
+            "</a></h3>" +
+            '<span class="software-stack">' +
+            escapeHtml(sw.stack) +
+            "</span>" +
+            "</div>" +
+            '<p class="software-desc">' +
+            escapeHtml(sw.description[state.lang]) +
+            "</p>" +
+            '<a class="software-link" href="' +
+            escapeHtml(sw.url) +
+            '" target="_blank" rel="noopener noreferrer">' +
+            escapeHtml(t.software.repoLink) +
+            "</a>" +
+            "</article>"
+          );
+        })
+        .join("");
+    }
+
+    // Footer
+    setText("#footer-name", t.brand);
+    setText("#footer-affiliation", t.footer.affiliation);
+    setText("#footer-updated", t.footer.updated);
+    setText("#footer-github", t.hero.links.github);
+    setText("#footer-scholar", t.hero.links.scholar);
+  }
+
+  function renderPublications() {
+    var t = data.copy[state.lang].publications;
+    setText("#publications-heading", t.heading);
+
+    var filterEl = document.getElementById("pub-filters");
+    if (filterEl) {
+      filterEl.innerHTML = t.filters
+        .map(function (f) {
+          var active = state.filter === f.id;
+          return (
+            '<button type="button" class="filter-btn" data-filter="' +
+            escapeHtml(f.id) +
+            '" aria-pressed="' +
+            (active ? "true" : "false") +
+            '">' +
+            escapeHtml(f.label) +
+            "</button>"
+          );
+        })
+        .join("");
+    }
+
+    var containerEl = document.getElementById("pub-container");
+    if (!containerEl) return;
+
+    var pubs = getFilteredPublications();
+    if (!pubs.length) {
+      containerEl.innerHTML = '<p class="pub-empty">' + escapeHtml(t.empty) + "</p>";
+      return;
+    }
+
+    if (state.filter === "all") {
+      var bioPubs = pubs.filter(function (p) {
+        return p.topic === "bio";
+      });
+      var tdaPubs = pubs.filter(function (p) {
+        return p.topic === "tda";
+      });
+
+      var groupsHtml = [];
+      if (bioPubs.length) {
+        groupsHtml.push(
+          '<div class="pub-group">' +
+            '<h3 class="pub-group-heading">' +
+            escapeHtml(t.groups.bio) +
+            "</h3>" +
+            '<ul class="pub-list">' +
+            renderPublicationItems(bioPubs, t) +
+            "</ul>" +
+            "</div>"
+        );
+      }
+      if (tdaPubs.length) {
+        groupsHtml.push(
+          '<div class="pub-group pub-group-earlier">' +
+            '<h3 class="pub-group-heading pub-group-heading-earlier">' +
+            escapeHtml(t.groups.tda) +
+            "</h3>" +
+            '<ul class="pub-list">' +
+            renderPublicationItems(tdaPubs, t) +
+            "</ul>" +
+            "</div>"
+        );
+      }
+      containerEl.innerHTML = groupsHtml.join("");
+      return;
+    }
+
+    containerEl.innerHTML =
+      '<ul class="pub-list">' + renderPublicationItems(pubs, t) + "</ul>";
+  }
+
   function renderAll() {
     renderHeroAndStaticCopy();
     renderPublications();
@@ -339,9 +381,9 @@
   document.addEventListener("DOMContentLoaded", function () {
     renderAll();
 
-    var canvas = document.getElementById("manifold-canvas");
-    var plateCtrl = window.initManifoldPlate
-      ? window.initManifoldPlate(canvas, { showCover: state.showCover })
+    var canvas = document.getElementById("biomolecule-canvas");
+    var plateCtrl = window.initBiomoleculePlate
+      ? window.initBiomoleculePlate(canvas, { showContacts: state.showContacts })
       : null;
 
     var langBtn = document.getElementById("lang-toggle");
@@ -357,19 +399,19 @@
       });
     }
 
-    var coverBtn = document.getElementById("toggle-cover-btn");
-    if (coverBtn) {
-      coverBtn.addEventListener("click", function () {
-        state.showCover = !state.showCover;
-        coverBtn.setAttribute("aria-pressed", state.showCover ? "true" : "false");
-        if (plateCtrl) plateCtrl.setShowCover(state.showCover);
+    var contactsBtn = document.getElementById("toggle-contacts-btn");
+    if (contactsBtn) {
+      contactsBtn.addEventListener("click", function () {
+        state.showContacts = !state.showContacts;
+        contactsBtn.setAttribute("aria-pressed", state.showContacts ? "true" : "false");
+        if (plateCtrl) plateCtrl.setShowContacts(state.showContacts);
       });
     }
 
-    var resampleBtn = document.getElementById("resample-btn");
-    if (resampleBtn) {
-      resampleBtn.addEventListener("click", function () {
-        if (plateCtrl) plateCtrl.resample();
+    var redesignBtn = document.getElementById("redesign-btn");
+    if (redesignBtn) {
+      redesignBtn.addEventListener("click", function () {
+        if (plateCtrl) plateCtrl.redesign();
       });
     }
 
@@ -383,9 +425,9 @@
       });
     }
 
-    var pubList = document.getElementById("pub-list");
-    if (pubList) {
-      pubList.addEventListener("click", function (event) {
+    var pubContainer = document.getElementById("pub-container");
+    if (pubContainer) {
+      pubContainer.addEventListener("click", function (event) {
         var toggleBtn = event.target.closest("[data-bib-toggle]");
         if (toggleBtn) {
           var id = toggleBtn.getAttribute("data-bib-toggle");

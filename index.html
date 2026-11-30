@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yuyang Tao — AI for Science &amp; Topological Data Analysis</title>
-  <meta name="description" content="Yuyang Tao, PhD candidate in Computer Science at Fudan University. Research on biomolecular generative models, scientific LLM agents, and topological data analysis.">
+  <title>Yuyang Tao — AI for Biology</title>
+  <meta name="description" content="Yuyang Tao, PhD candidate in Computer Science at Fudan University. Research on AI for biology: biomolecular generative models, protein language models, and scientific agents.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Yuyang Tao — AI for Science &amp; Topological Data Analysis">
-  <meta property="og:description" content="PhD candidate in Computer Science at Fudan University. Research on biomolecular world/language models, scientific agents, and Mapper algorithms.">
+  <meta property="og:title" content="Yuyang Tao — AI for Biology">
+  <meta property="og:description" content="PhD candidate in Computer Science at Fudan University. Research on biomolecular world/language models, protein-design agents, and experimental benchmarks.">
   <meta property="og:url" content="https://farmertao.github.io/">
   <link rel="canonical" href="https://farmertao.github.io/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script defer src="data.js"></script>
-  <script defer src="manifold.js"></script>
+  <script defer src="biomolecule.js"></script>
   <script defer src="main.js"></script>
 </head>
 <body>
@@ -42,10 +42,10 @@
           <p class="hero-affiliation" id="hero-affiliation">PhD candidate in Computer Science, Fudan University</p>
           <div class="hero-bio" id="hero-bio">
             <p>
-              I work at the intersection of AI for Science, generative models, and topological data analysis—studying how foundation models reason over molecular structure and how geometric methods make high-dimensional biological data interpretable.
+              I research AI for biology, building generative models and scientific agents that design biomolecular interactions, decode protein language, and reason over experimental data.
             </p>
             <p>
-              Recently, my research has focused on biomolecular interaction design, protein language modeling, evidence-grounded LLM agents for experimental workflows, and optimization-based Mapper algorithms.
+              My current work spans biomolecular world models (ODesign), protein language models (Evolla), evidence-linked memory for protein-design agents (Protea), and executable protein–antibody binding benchmarks (SPR-Bench). Earlier in my research, I also worked on topological data analysis.
             </p>
           </div>
           <div class="hero-links" id="hero-links">
@@ -56,13 +56,13 @@
 
         <figure class="hero-plate">
           <div class="plate-stage">
-            <canvas class="manifold-canvas" id="manifold-canvas" aria-label="Interactive soft-interval Mapper graph visualization"></canvas>
+            <canvas class="manifold-canvas" id="biomolecule-canvas" aria-label="Interactive biomolecular interaction interface visualization"></canvas>
           </div>
           <div class="plate-footer">
-            <figcaption class="plate-caption" id="plate-caption">Soft-interval Mapper nerve on a bifurcating manifold</figcaption>
+            <figcaption class="plate-caption" id="plate-caption">Designed binder docked at a target protein interface</figcaption>
             <div class="plate-controls">
-              <button type="button" class="plate-btn" id="toggle-cover-btn" aria-pressed="true">Implicit cover</button>
-              <button type="button" class="plate-btn" id="resample-btn">Resample</button>
+              <button type="button" class="plate-btn" id="toggle-contacts-btn" aria-pressed="true">Contacts</button>
+              <button type="button" class="plate-btn" id="redesign-btn">Redesign</button>
             </div>
           </div>
         </figure>
@@ -73,21 +73,21 @@
       <div class="container section-grid">
         <div class="section-rail">
           <h2 class="section-heading" id="research-heading">Research</h2>
-          <p class="section-lead" id="research-lead">Three connected threads across molecular modeling, scientific agents, and topological inference.</p>
+          <p class="section-lead" id="research-lead">Current research directions across biomolecular modeling and scientific agents.</p>
         </div>
         <div class="section-body">
           <div class="thread-list" id="thread-list">
             <div class="thread-item">
-              <h3 class="thread-title">Biomolecular world and language models</h3>
-              <p class="thread-copy">Developing generative and multimodal architectures—including ODesign and Evolla—that connect protein sequences, 3D structures, and fine-grained biomolecular interaction design.</p>
+              <h3 class="thread-title">Biomolecular interaction design and world models</h3>
+              <p class="thread-copy">Developing generative architectures such as ODesign that unify molecular modalities and provide fine-grained structural control over biomolecular interactions across proteins, ligands, and nucleic acids.</p>
             </div>
             <div class="thread-item">
-              <h3 class="thread-title">Evidence-grounded agents for biology</h3>
-              <p class="thread-copy">Building verifiable agent infrastructure and experimental benchmarks such as Protea and SPR-Bench, tying agent memory and scoring directly to measured sensorgrams, structures, and primary sources.</p>
+              <h3 class="thread-title">Protein language and multimodal modeling</h3>
+              <p class="thread-copy">Decoding the molecular language of proteins in models such as Evolla by aligning amino acid sequences, 3D structural representations, and natural-language biological reasoning.</p>
             </div>
             <div class="thread-item">
-              <h3 class="thread-title">Topological data analysis and Mapper</h3>
-              <p class="thread-copy">Formulating distribution-guided and implicit-interval Mapper algorithms that replace rigid parameter tuning with probabilistic optimization, alongside hyperbolic visualizations for disease transcriptomics.</p>
+              <h3 class="thread-title">Evidence-grounded agents and experimental benchmarks</h3>
+              <p class="thread-copy">Building Protea for local multimodal memory in protein-design agents and SPR-Bench for deterministic evaluation of protein and antibody binding kinetics against measured sensorgrams.</p>
             </div>
           </div>
         </div>
@@ -100,8 +100,7 @@
           <h2 class="section-heading" id="publications-heading">Publications</h2>
           <div class="filter-group" id="pub-filters" role="group" aria-label="Publication filters"></div>
         </div>
-        <div class="section-body">
-          <ul class="pub-list" id="pub-list"></ul>
+        <div class="section-body" id="pub-container">
           <noscript>
             <p class="pub-empty">JavaScript is disabled. View the full publication list on <a href="https://scholar.google.com/citations?hl=en&amp;user=_KxVAq4AAAAJ">Google Scholar</a>.</p>
           </noscript>
@@ -113,7 +112,7 @@
       <div class="container section-grid">
         <div class="section-rail">
           <h2 class="section-heading" id="software-heading">Selected software</h2>
-          <p class="section-lead" id="software-lead">Open-source research implementations, agent infrastructure, and benchmarks maintained on GitHub.</p>
+          <p class="section-lead" id="software-lead">Open-source tools, agent memory systems, and benchmarks maintained on GitHub.</p>
         </div>
         <div class="section-body">
           <div class="software-grid" id="software-grid"></div>
