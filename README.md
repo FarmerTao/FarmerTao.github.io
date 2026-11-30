@@ -1,6 +1,6 @@
 # FarmerTao.github.io
 
-Personal academic homepage for **Yuyang Tao** (`https://farmertao.github.io/`), PhD candidate in Computer Science at Fudan University focusing on AI for Biology.
+Personal academic homepage for **Yuyang Tao** (`https://farmertao.github.io/`), PhD candidate in Complex System Science at Fudan University focusing on AI for Biology.
 
 ## Local Preview
 

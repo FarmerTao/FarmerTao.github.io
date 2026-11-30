@@ -18,7 +18,7 @@ window.SITE_DATA = {
     en: {
       pageTitle: "Yuyang Tao — AI for Biology",
       metaDescription:
-        "Yuyang Tao, PhD candidate in Computer Science at Fudan University. Research on AI for biology: agentic antibody design, biomolecular world models, and protein language models.",
+        "Yuyang Tao, PhD candidate in Complex System Science at Fudan University. Research on AI for biology: agentic antibody design, biomolecular world models, and protein language models.",
       skipToContent: "Skip to content",
       brand: "Yuyang Tao",
       nav: {
@@ -30,7 +30,7 @@ window.SITE_DATA = {
         langSwitchAria: "Switch to Chinese"
       },
       hero: {
-        affiliation: "PhD candidate in Computer Science, Fudan University",
+        affiliation: "PhD candidate in Complex System Science, Fudan University",
         name: "Yuyang Tao",
         statement:
           "Researching AI for biology—building agentic antibody design harnesses (OpenDDE-Harness, developed during my internship at Aureka Biotechnologies), biomolecular world models (ODesign), protein language models (Evolla), and evidence-linked experimental tooling (Protea, SPR-Bench). Earlier work explored topological data analysis.",
@@ -108,7 +108,7 @@ window.SITE_DATA = {
     zh: {
       pageTitle: "陶宇阳 (Yuyang Tao) — AI for Bio",
       metaDescription:
-        "陶宇阳（Yuyang Tao），复旦大学计算机科学博士生，主要从事 AI for Bio 研究，涵盖智能体抗体设计、生物分子世界模型与蛋白质语言模型。",
+        "陶宇阳（Yuyang Tao），复旦大学复杂系统科学博士生，主要从事 AI for Bio 研究，涵盖智能体抗体设计、生物分子世界模型与蛋白质语言模型。",
       skipToContent: "跳到正文",
       brand: "Yuyang Tao",
       nav: {
@@ -120,7 +120,7 @@ window.SITE_DATA = {
         langSwitchAria: "Switch to English"
       },
       hero: {
-        affiliation: "复旦大学计算机科学博士生（AI for Bio）",
+        affiliation: "复旦大学复杂系统科学博士生（AI for Bio）",
         name: "陶宇阳",
         latinName: "Yuyang Tao",
         statement:
