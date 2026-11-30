@@ -24,7 +24,7 @@ window.SITE_DATA = {
       nav: {
         publications: "Publications",
         research: "Research",
-        software: "Software",
+        software: "Projects",
         scholar: "Google Scholar",
         langSwitch: "中文",
         langSwitchAria: "Switch to Chinese"
@@ -96,8 +96,8 @@ window.SITE_DATA = {
         ]
       },
       software: {
-        heading: "Selected software",
-        lead: "Open-source research implementations, agent infrastructure, and experimental benchmarks.",
+        heading: "Other projects",
+        lead: "Open-source tools, benchmarks, and independent projects beyond published papers.",
         repoLink: "View repository"
       },
       footer: {
@@ -114,7 +114,7 @@ window.SITE_DATA = {
       nav: {
         publications: "论文发表",
         research: "研究方向",
-        software: "开源项目",
+        software: "其他项目",
         scholar: "Google Scholar",
         langSwitch: "EN",
         langSwitchAria: "Switch to English"
@@ -187,8 +187,8 @@ window.SITE_DATA = {
         ]
       },
       software: {
-        heading: "开源项目",
-        lead: "在 GitHub 维护的科研工具、智能体系统与实验分析基准。",
+        heading: "其他项目",
+        lead: "论文之外独立维护的开源工具、评测基准与其他项目。",
         repoLink: "访问仓库"
       },
       footer: {
@@ -414,15 +414,6 @@ window.SITE_DATA = {
   ],
   software: [
     {
-      name: "OpenDDE-Harness",
-      url: "https://github.com/aurekaresearch/OpenDDE-Harness",
-      stack: "Python, LLM Agent, OpenDDE",
-      description: {
-        en: "Agentic antibody design harness developed during my internship at Aureka Biotechnologies, pairing LLM-guided CDR optimization with OpenDDE folding and candidate tracing.",
-        zh: "在 Aureka Biotechnologies 实习期间参与研发的智能体抗体设计框架，将大模型引导的 CDR 序列优化与 OpenDDE 结构预测及候选追踪结合。"
-      }
-    },
-    {
       name: "Protea",
       url: "https://github.com/FarmerTao/protea",
       stack: "Rust, Python, MCP",
@@ -457,15 +448,6 @@ window.SITE_DATA = {
       description: {
         en: "Self-contained agent skill for guiding macOS-to-iPhone USB setup, Developer Mode verification, location simulation, and clean restoration.",
         zh: "用于 macOS 与 iPhone USB 连接、开发者模式引导、定位模拟及状态恢复的开源 Agent Skill 与辅助脚本。"
-      }
-    },
-    {
-      name: "Implicit-interval-Mapper",
-      url: "https://github.com/FarmerTao/Implicit-interval-Mapper",
-      stack: "Python, Jupyter",
-      description: {
-        en: "Earlier topological data analysis work: reference implementation of Opt_GMM_Mapper and reproducible simulation notebooks for optimizing soft Mapper covers.",
-        zh: "早期拓扑数据分析工作：隐式区间软 Mapper（Opt_GMM_Mapper）参考实现与论文仿真实验 Notebook。"
       }
     }
   ]
