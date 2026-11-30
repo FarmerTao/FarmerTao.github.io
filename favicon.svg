@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Yuyang Tao monogram">
+  <rect width="64" height="64" rx="14" fill="#F6F8FA"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#DCE4EC" stroke-width="2"/>
+  <path d="M16 42 L28 24 L42 20 M28 24 L44 42" fill="none" stroke="#1B4F72" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="16" cy="42" r="5" fill="#1B4F72"/>
+  <circle cx="28" cy="24" r="6" fill="#2E6F5E"/>
+  <circle cx="42" cy="20" r="4.5" fill="#1B4F72"/>
+  <circle cx="44" cy="42" r="4.5" fill="#1B4F72"/>
+</svg>
