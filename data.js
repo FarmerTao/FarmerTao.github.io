@@ -106,9 +106,9 @@ window.SITE_DATA = {
       }
     },
     zh: {
-      pageTitle: "陶宇阳 (Yuyang Tao) — AI for Bio",
+      pageTitle: "陶宇洋 (Yuyang Tao) — AI for Bio",
       metaDescription:
-        "陶宇阳（Yuyang Tao），复旦大学复杂系统科学博士生，主要从事 AI for Bio 研究，涵盖智能体抗体设计、生物分子世界模型与蛋白质语言模型。",
+        "陶宇洋（Yuyang Tao），复旦大学复杂系统科学博士生，主要从事 AI for Bio 研究，涵盖智能体抗体设计、生物分子世界模型与蛋白质语言模型。",
       skipToContent: "跳到正文",
       brand: "Yuyang Tao",
       nav: {
@@ -121,7 +121,7 @@ window.SITE_DATA = {
       },
       hero: {
         affiliation: "复旦大学复杂系统科学博士生（AI for Bio）",
-        name: "陶宇阳",
+        name: "陶宇洋",
         latinName: "Yuyang Tao",
         statement:
           "主要研究 AI for Bio：在 Aureka Biotechnologies 实习期间参与研发智能体抗体设计框架（OpenDDE-Harness），并参与生物分子世界模型（ODesign）、蛋白质语言模型（Evolla）及实验实证智能体工具链（Protea、SPR-Bench）；早期研究曾涉及拓扑数据分析。",
