@@ -33,16 +33,16 @@ window.SITE_DATA = {
         affiliation: "PhD candidate in Complex System Science, Fudan University",
         name: "Yuyang Tao",
         statement:
-          "Researching AI for biology—building agentic antibody design harnesses (OpenDDE-Harness, developed during my internship at Aureka Biotechnologies), biomolecular world models (ODesign), protein language models (Evolla), and evidence-linked experimental tooling (Protea, SPR-Bench). Earlier work explored topological data analysis.",
+          "My research interest lies in AI for biology, with a current focus on leveraging large language models for protein design. I am particularly interested in how LLMs and agentic systems can reason over biological sequences, 3D structures, and experimental feedback to iteratively generate, optimize, and evaluate functional proteins and antibodies.",
         primaryAction: "Google Scholar",
         secondaryAction: "GitHub",
         emailAction: "Email",
         cvAction: "Curriculum Vitae",
         topics: [
-          "Agentic antibody design",
-          "Biomolecular world models",
-          "Protein language models",
-          "Evidence-linked benchmarks"
+          "AI for biology",
+          "LLM-driven protein design",
+          "Biomolecular generative models",
+          "Scientific LLM agents"
         ],
         showcase: {
           src: "assets/papers/opendde-method-hero.jpg",
@@ -57,7 +57,7 @@ window.SITE_DATA = {
         filters: [
           { id: "all", label: "All" },
           { id: "bio", label: "AI for biology" },
-          { id: "tda", label: "Earlier TDA" },
+          { id: "tda", label: "Topological data analysis" },
           { id: "first", label: "First author" }
         ],
         groups: {
@@ -124,16 +124,16 @@ window.SITE_DATA = {
         name: "陶宇洋",
         latinName: "Yuyang Tao",
         statement:
-          "主要研究 AI for Bio：在 Aureka Biotechnologies 实习期间参与研发智能体抗体设计框架（OpenDDE-Harness），并参与生物分子世界模型（ODesign）、蛋白质语言模型（Evolla）及实验实证智能体工具链（Protea、SPR-Bench）；早期研究曾涉及拓扑数据分析。",
+          "我的研究兴趣聚焦于 AI for Biology，目前尤其关注如何利用大语言模型（LLM）进行蛋白质设计。我特别感兴趣的方向是探索大语言模型与智能体系统如何结合生物序列、三维结构信息以及实验反馈，实现对功能蛋白质与抗体的推理引导式生成、迭代优化与评估。",
         primaryAction: "Google Scholar",
         secondaryAction: "GitHub",
         emailAction: "邮箱",
         cvAction: "个人简历",
         topics: [
-          "智能体抗体设计",
-          "生物分子世界模型",
-          "蛋白质语言模型",
-          "实验实证与基准"
+          "AI for Biology",
+          "大语言模型蛋白质设计",
+          "生物分子生成模型",
+          "科研智能体"
         ],
         showcase: {
           src: "assets/papers/opendde-method-hero.jpg",
@@ -148,7 +148,7 @@ window.SITE_DATA = {
         filters: [
           { id: "all", label: "全部" },
           { id: "bio", label: "AI for Bio" },
-          { id: "tda", label: "早期拓扑研究" },
+          { id: "tda", label: "拓扑数据分析" },
           { id: "first", label: "第一作者" }
         ],
         groups: {
@@ -309,7 +309,7 @@ window.SITE_DATA = {
   doi     = {10.1101/2025.01.05.630192}
 }`
     },
-    // Earlier TDA publications (placed after current AI for Bio work)
+    // Earlier topological data analysis publications (placed after current AI for Bio work)
     {
       id: "implicit-mapper-2025",
       year: "2025",
@@ -464,7 +464,7 @@ window.SITE_DATA = {
       url: "https://github.com/FarmerTao/Implicit-interval-Mapper",
       stack: "Python, Jupyter",
       description: {
-        en: "Earlier TDA work: reference implementation of Opt_GMM_Mapper and reproducible simulation notebooks for optimizing soft Mapper covers.",
+        en: "Earlier topological data analysis work: reference implementation of Opt_GMM_Mapper and reproducible simulation notebooks for optimizing soft Mapper covers.",
         zh: "早期拓扑数据分析工作：隐式区间软 Mapper（Opt_GMM_Mapper）参考实现与论文仿真实验 Notebook。"
       }
     }

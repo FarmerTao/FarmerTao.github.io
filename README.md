@@ -15,7 +15,7 @@ Open `http://127.0.0.1:18768/` in your browser.
 Edit [`data.js`](data.js) to update:
 - `profile.email` and `profile.cvUrl` (optional)
 - `copy.en` / `copy.zh` (biography, hero showcase, research threads)
-- `publications` (`bio` and earlier `tda` papers, `figure.src`, `summary`, DOIs, BibTeX)
+- `publications` (`bio` and earlier topological data analysis papers, `figure.src`, `summary`, DOIs, BibTeX)
 - `software` (open-source repositories)
 
 Paper main figures live under [`assets/papers/`](assets/papers/). No build step or static site generator is required—`.nojekyll` tells GitHub Pages to serve the files directly from the `master` branch root.
