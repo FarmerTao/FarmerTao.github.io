@@ -65,8 +65,7 @@ window.SITE_DATA = {
         filters: [
           { id: "all", label: "All" },
           { id: "bio", label: "AI for biology" },
-          { id: "tda", label: "Topological data analysis" },
-          { id: "first", label: "First author" }
+          { id: "tda", label: "Topological data analysis" }
         ],
         groups: {
           bio: "AI for biology",
@@ -164,8 +163,7 @@ window.SITE_DATA = {
         filters: [
           { id: "all", label: "全部" },
           { id: "bio", label: "AI for Bio" },
-          { id: "tda", label: "拓扑数据分析" },
-          { id: "first", label: "第一作者" }
+          { id: "tda", label: "拓扑数据分析" }
         ],
         groups: {
           bio: "AI for Bio",

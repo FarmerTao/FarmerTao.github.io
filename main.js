@@ -61,7 +61,6 @@
   function getFilteredPublications() {
     return data.publications.filter(function (pub) {
       if (state.filter === "all") return true;
-      if (state.filter === "first") return Boolean(pub.firstAuthor);
       return pub.topic === state.filter;
     });
   }
