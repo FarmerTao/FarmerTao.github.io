@@ -356,7 +356,7 @@ window.SITE_DATA = {
         zh: "用可微高斯混合软覆盖替代传统 Mapper 的固定区间与重叠比例，通过梯度优化自动学习流形覆盖结构。"
       },
       figure: {
-        src: "assets/papers/implicit-mapper-method.svg",
+        src: "assets/papers/implicit-mapper-method.jpg",
         alt: "Method overview of Implicit-Interval Soft Mapper: filter projection, GMM soft cover, implicit assignment matrix Q, Mapper graph mode, and end-to-end SGD topological optimization",
         theme: "light"
       },
@@ -393,7 +393,7 @@ window.SITE_DATA = {
         zh: "基于投影函数的高斯混合分布自适应构造 Mapper 覆盖区间，无需人工调参即可刻画多峰数据拓扑。"
       },
       figure: {
-        src: "assets/papers/distribution-mapper-method.svg",
+        src: "assets/papers/distribution-mapper-method.jpg",
         alt: "Method overview of Distribution-Guided Mapper (D-Mapper): comparing rigid intervals against GMM density-adaptive confidence intervals and pullback graph stability",
         theme: "light"
       },
@@ -437,8 +437,8 @@ window.SITE_DATA = {
         zh: "结合拓扑分支识别与洛伦兹双曲嵌入可视化，解析阿尔茨海默病高风险转录组演化分支。"
       },
       figure: {
-        src: "assets/papers/ad-hyperbolic.svg",
-        alt: "Schematic of Lorentzian hyperbolic Poincaré disk embedding highlighting a high-risk topological branch in Alzheimer's disease",
+        src: "assets/papers/ad-hyperbolic-method.jpg",
+        alt: "Pipeline for transcriptomic characterization and Lorentzian hyperbolic visualization of a high-risk topological branch in Alzheimer's disease",
         theme: "light"
       },
       links: {
