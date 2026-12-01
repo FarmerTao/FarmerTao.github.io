@@ -49,6 +49,14 @@ window.SITE_DATA = {
           lightboxSrc: "assets/papers/opendde-method-full.jpg",
           alt: "OpenDDE-Harness method overview showing the Design-Oracle-Reflection loop, CDR interaction analysis, evolutionary tree, and developability assessment",
           title: "OpenDDE-Harness — Method Overview (Figure 2)"
+        },
+        carousel: {
+          regionLabel: "Featured paper figures",
+          prev: "Previous figure",
+          next: "Next figure",
+          pause: "Pause auto-slide",
+          play: "Play auto-slide",
+          goToSlide: "Show figure"
         }
       },
       publications: {
@@ -140,6 +148,14 @@ window.SITE_DATA = {
           lightboxSrc: "assets/papers/opendde-method-full.jpg",
           alt: "OpenDDE-Harness 方法总览图：展示 Design-Oracle-Reflection 闭环、相互作用分析、演化树与成药性评估",
           title: "OpenDDE-Harness — 方法总览图（Figure 2）"
+        },
+        carousel: {
+          regionLabel: "论文主图轮播",
+          prev: "上一张",
+          next: "下一张",
+          pause: "暂停自动轮播",
+          play: "恢复自动轮播",
+          goToSlide: "切换到第"
         }
       },
       publications: {
@@ -201,6 +217,10 @@ window.SITE_DATA = {
     // Current AI for Bio publications (shown first)
     {
       id: "opendde-harness-2026",
+      shortTitle: {
+        en: "OpenDDE-Harness (2026)",
+        zh: "OpenDDE-Harness (2026)"
+      },
       year: "2026",
       title: "Unlocking the Power of LLM Reasoning in Antibody Design with OpenDDE-Harness",
       authors: ["Aureka AI Research"],
@@ -217,6 +237,7 @@ window.SITE_DATA = {
       },
       figure: {
         src: "assets/papers/opendde-method-full.jpg",
+        heroSrc: "assets/papers/opendde-method-hero.jpg",
         alt: "OpenDDE-Harness Figure 2 method overview: Design-Oracle-Reflection loop, self-evolving population search, trajectory plots, and wet-lab validated binders",
         theme: "light"
       },
@@ -234,6 +255,10 @@ window.SITE_DATA = {
     },
     {
       id: "odesign-2025",
+      shortTitle: {
+        en: "ODesign (2025)",
+        zh: "ODesign (2025)"
+      },
       year: "2025",
       title: "ODesign: A World Model for Biomolecular Interaction Design",
       authors: [
@@ -274,6 +299,10 @@ window.SITE_DATA = {
     },
     {
       id: "evolla-2025",
+      shortTitle: {
+        en: "Evolla (2025)",
+        zh: "Evolla (2025)"
+      },
       year: "2025",
       title: "Decoding the Molecular Language of Proteins with Evolla",
       authors: [
@@ -312,6 +341,10 @@ window.SITE_DATA = {
     // Earlier topological data analysis publications (placed after current AI for Bio work)
     {
       id: "implicit-mapper-2025",
+      shortTitle: {
+        en: "Implicit-Interval Mapper (2025)",
+        zh: "隐式区间 Mapper (2025)"
+      },
       year: "2025",
       title: "A Mapper Algorithm with Implicit Intervals and Its Optimization",
       authors: ["Yuyang Tao", "Shufei Ge"],
@@ -345,6 +378,10 @@ window.SITE_DATA = {
     },
     {
       id: "distribution-mapper-2025",
+      shortTitle: {
+        en: "Distribution-Guided Mapper (2025)",
+        zh: "分布引导 Mapper (2025)"
+      },
       year: "2025",
       title: "A Distribution-Guided Mapper Algorithm",
       authors: ["Yuyang Tao", "Shufei Ge"],
@@ -376,6 +413,10 @@ window.SITE_DATA = {
     },
     {
       id: "ad-hyperbolic-2026",
+      shortTitle: {
+        en: "Hyperbolic AD Branch (2026)",
+        zh: "双曲拓扑 AD 分支 (2026)"
+      },
       year: "2026",
       title:
         "An Integrated Framework for Transcriptomic Characterization and Lorentzian Hyperbolic Visualization of a High-Risk Topological Branch in Alzheimer’s Disease",

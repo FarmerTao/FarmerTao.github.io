@@ -305,41 +305,177 @@ button:focus-visible {
   border-radius: 999px;
 }
 
-/* Hero Visual Showcase */
+/* Hero Visual Carousel */
 .hero-visual {
   min-width: 0;
 }
 
-.showcase-btn {
-  appearance: none;
-  display: block;
+.showcase-carousel {
   width: 100%;
-  padding: 12px;
   border: 1px solid rgba(31, 29, 26, 0.12);
   border-radius: var(--r-lg);
   background-color: var(--surface);
   overflow: hidden;
-  cursor: zoom-in;
   box-shadow: 0 18px 44px rgba(31, 29, 26, 0.08);
-  transition: transform 220ms var(--ease-enter), border-color 180ms var(--ease-ui), box-shadow 220ms var(--ease-ui);
+  transition: border-color 180ms var(--ease-ui), box-shadow 220ms var(--ease-ui);
 }
 
-.showcase-btn:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
-  box-shadow: 0 22px 52px rgba(31, 29, 26, 0.12);
+.showcase-carousel:hover {
+  border-color: var(--border-light-hover);
+  box-shadow: 0 22px 52px rgba(31, 29, 26, 0.11);
+}
+
+.showcase-viewport {
+  overflow: hidden;
+  width: 100%;
+  touch-action: pan-y;
+}
+
+.showcase-track {
+  display: flex;
+  transition: transform 560ms var(--ease-enter);
+  will-change: transform;
+}
+
+.showcase-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  padding: 12px 12px 8px;
+}
+
+.showcase-slide-btn {
+  appearance: none;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+  overflow: hidden;
+  border-radius: var(--r-sm);
 }
 
 .showcase-img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9.3;
+  aspect-ratio: 16 / 10;
   object-fit: contain;
-  transition: transform 520ms var(--ease-enter);
+  transition: transform 420ms var(--ease-enter);
 }
 
-.showcase-btn:hover .showcase-img {
-  transform: scale(1.025);
+.showcase-slide-btn:hover .showcase-img {
+  transform: scale(1.02);
+}
+
+.showcase-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background-color: #FCFBF8;
+  border-top: 1px solid rgba(31, 29, 26, 0.07);
+}
+
+.showcase-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.showcase-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.showcase-count {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.showcase-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.showcase-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.showcase-dot {
+  appearance: none;
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background-color: rgba(31, 29, 26, 0.18);
+  cursor: pointer;
+  transition: width 220ms var(--ease-ui), background-color 180ms var(--ease-ui);
+}
+
+.showcase-dot:hover {
+  background-color: rgba(31, 29, 26, 0.42);
+}
+
+.showcase-dot[aria-current="true"] {
+  width: 18px;
+  background-color: var(--accent);
+}
+
+.showcase-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.carousel-ctrl-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  background-color: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 140ms var(--ease-ui), background-color 140ms var(--ease-ui), color 140ms var(--ease-ui), transform 90ms var(--ease-ui);
+}
+
+.carousel-ctrl-btn:hover {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.carousel-ctrl-btn:active {
+  transform: scale(0.96);
+}
+
+.carousel-ctrl-btn .icon-play {
+  display: none;
+}
+
+.carousel-ctrl-btn[aria-pressed="true"] .icon-pause {
+  display: none;
+}
+
+.carousel-ctrl-btn[aria-pressed="true"] .icon-play {
+  display: block;
 }
 
 /* Single once-on-load hero entrance */
@@ -387,8 +523,10 @@ button:focus-visible {
   .pub-card,
   .pub-figure-img,
   .software-card,
-  .showcase-btn,
+  .showcase-carousel,
+  .showcase-track,
   .showcase-img,
+  .showcase-dot,
   .btn {
     transition: none;
   }
@@ -1010,5 +1148,15 @@ button:focus-visible {
   .topic-chip {
     font-size: 0.78rem;
     padding: 4px 10px;
+  }
+
+  .showcase-bar {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .showcase-nav {
+    width: 100%;
+    justify-content: space-between;
   }
 }

@@ -58,9 +58,38 @@
         </div>
 
         <div class="hero-visual">
-          <button type="button" class="showcase-btn" id="hero-showcase-btn" data-lightbox-src="assets/papers/opendde-method-full.jpg" data-lightbox-alt="OpenDDE-Harness method overview showing the Design-Oracle-Reflection loop, CDR interaction analysis, evolutionary tree, and developability assessment" data-lightbox-title="OpenDDE-Harness — Method Overview (Figure 2)" data-lightbox-theme="light" aria-label="Inspect OpenDDE-Harness method overview figure">
-            <img class="showcase-img" id="hero-showcase-img" src="assets/papers/opendde-method-hero.jpg" alt="OpenDDE-Harness method overview showing the Design-Oracle-Reflection loop, CDR interaction analysis, evolutionary tree, and developability assessment">
-          </button>
+          <div class="showcase-carousel" id="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Featured paper figures">
+            <div class="showcase-viewport" id="carousel-viewport">
+              <div class="showcase-track" id="carousel-track">
+                <div class="showcase-slide">
+                  <button type="button" class="showcase-slide-btn" data-lightbox-src="assets/papers/opendde-method-full.jpg" data-lightbox-alt="OpenDDE-Harness method overview showing the Design-Oracle-Reflection loop, CDR interaction analysis, evolutionary tree, and developability assessment" data-lightbox-title="Unlocking the Power of LLM Reasoning in Antibody Design with OpenDDE-Harness" data-lightbox-theme="light" aria-label="Inspect OpenDDE-Harness method overview figure">
+                    <img class="showcase-img" src="assets/papers/opendde-method-hero.jpg" alt="OpenDDE-Harness method overview showing the Design-Oracle-Reflection loop, CDR interaction analysis, evolutionary tree, and developability assessment">
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="showcase-bar">
+              <div class="showcase-meta">
+                <span class="showcase-label" id="carousel-label">OpenDDE-Harness (2026)</span>
+                <span class="showcase-count" id="carousel-count">1 / 6</span>
+              </div>
+              <div class="showcase-nav">
+                <div class="showcase-dots" id="carousel-dots"></div>
+                <div class="showcase-controls">
+                  <button type="button" class="carousel-ctrl-btn" id="carousel-prev" aria-label="Previous figure">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button type="button" class="carousel-ctrl-btn" id="carousel-toggle" aria-label="Pause auto-slide" aria-pressed="false">
+                    <svg class="icon-pause" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="2.8" height="9" rx="0.8" fill="currentColor"/><rect x="9.2" y="3.5" width="2.8" height="9" rx="0.8" fill="currentColor"/></svg>
+                    <svg class="icon-play" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 3.5L12.5 8L5 12.5V3.5Z" fill="currentColor"/></svg>
+                  </button>
+                  <button type="button" class="carousel-ctrl-btn" id="carousel-next" aria-label="Next figure">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
