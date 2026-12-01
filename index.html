@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="data.js"></script>
   <script defer src="main.js"></script>
+  <script defer src="https://events.vercount.one/js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -132,6 +133,34 @@
           </div>
         </div>
         <div class="software-grid" id="software-grid"></div>
+
+        <div class="visitor-panel" aria-labelledby="visitor-heading">
+          <div class="visitor-info">
+            <h3 class="visitor-heading" id="visitor-heading">Visitor statistics</h3>
+            <p class="visitor-desc" id="visitor-desc">
+              Live pageviews, unique visitors, and geographic distribution across countries and regions. Click the world map to inspect it at full scale.
+            </p>
+            <div class="visitor-metrics">
+              <div class="visitor-stat">
+                <span class="visitor-stat-label" id="visitor-pv-label">Total visits</span>
+                <span class="visitor-stat-value" id="vercount_value_site_pv">—</span>
+              </div>
+              <div class="visitor-stat">
+                <span class="visitor-stat-label" id="visitor-uv-label">Unique visitors</span>
+                <span class="visitor-stat-value" id="vercount_value_site_uv">—</span>
+              </div>
+            </div>
+            <div class="visitor-flags-box">
+              <span class="visitor-flags-label" id="visitor-flags-label">Visitors by country / region</span>
+              <img class="visitor-flags-img" id="visitor-flags-img" src="https://s01.flagcounter.com/count2/yt26fl/bg_FAF8F2/txt_1F1D1A/border_FAF8F2/columns_3/maxflags_12/viewers_3/labels_1/pageviews_0/flags_0/percent_0/" alt="Visitor counts by country and region" decoding="async">
+            </div>
+          </div>
+          <div class="visitor-map-wrap">
+            <button type="button" class="visitor-map-btn" id="visitor-map-btn" data-lightbox-src="https://s01.flagcounter.com/map/yt26mp/size_l/txt_1F1D1A/border_E6DFCE/pageviews_1/viewers_3/flags_0/" data-lightbox-alt="World map showing visitor locations across countries and regions" data-lightbox-title="Global visitor locations" data-lightbox-theme="light" aria-label="Enlarge global visitor map">
+              <img class="visitor-map-img" id="visitor-map-img" src="https://s01.flagcounter.com/map/yt26mp/size_m/txt_1F1D1A/border_E6DFCE/pageviews_0/viewers_3/flags_0/" alt="World map showing visitor locations across countries and regions" width="600" height="291" decoding="async">
+            </button>
+          </div>
+        </div>
 
         <footer class="site-footer">
           <div class="footer-inner">

@@ -107,6 +107,17 @@ window.SITE_DATA = {
         lead: "Open-source tools, benchmarks, and independent projects beyond published papers.",
         repoLink: "View repository"
       },
+      visitors: {
+        heading: "Visitor statistics",
+        desc: "Live pageviews, unique visitors, and geographic distribution across countries and regions. Click the world map to inspect it at full scale.",
+        pvLabel: "Total visits",
+        uvLabel: "Unique visitors",
+        flagsLabel: "Visitors by country / region",
+        flagsAlt: "Visitor counts by country and region",
+        mapAria: "Enlarge global visitor map",
+        mapAlt: "World map showing visitor locations across countries and regions",
+        mapTitle: "Global visitor locations"
+      },
       footer: {
         affiliation: "Fudan University",
         updated: "Updated 2026"
@@ -204,6 +215,17 @@ window.SITE_DATA = {
         heading: "其他项目",
         lead: "论文之外独立维护的开源工具、评测基准与其他项目。",
         repoLink: "访问仓库"
+      },
+      visitors: {
+        heading: "访客统计与来源分布",
+        desc: "实时记录主页总访问量、独立访客数及访客所在国家与地区分布；点击右侧世界地图可放大查看。",
+        pvLabel: "总访问量",
+        uvLabel: "独立访客",
+        flagsLabel: "国家 / 地区访客统计",
+        flagsAlt: "按国家与地区统计的访客数量",
+        mapAria: "放大查看全球访客分布地图",
+        mapAlt: "展示全球访客所在国家与地区分布的世界地图",
+        mapTitle: "全球访客来源分布"
       },
       footer: {
         affiliation: "复旦大学",

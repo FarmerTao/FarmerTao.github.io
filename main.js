@@ -538,6 +538,25 @@
         .join("");
     }
 
+    // Visitor statistics panel (never overwrite live Vercount values)
+    if (t.visitors) {
+      setText("#visitor-heading", t.visitors.heading);
+      setText("#visitor-desc", t.visitors.desc);
+      setText("#visitor-pv-label", t.visitors.pvLabel);
+      setText("#visitor-uv-label", t.visitors.uvLabel);
+      setText("#visitor-flags-label", t.visitors.flagsLabel);
+      var flagsImg = document.getElementById("visitor-flags-img");
+      if (flagsImg) flagsImg.setAttribute("alt", t.visitors.flagsAlt);
+      var mapBtn = document.getElementById("visitor-map-btn");
+      if (mapBtn) {
+        mapBtn.setAttribute("aria-label", t.visitors.mapAria);
+        mapBtn.setAttribute("data-lightbox-alt", t.visitors.mapAlt);
+        mapBtn.setAttribute("data-lightbox-title", t.visitors.mapTitle);
+      }
+      var mapImg = document.getElementById("visitor-map-img");
+      if (mapImg) mapImg.setAttribute("alt", t.visitors.mapAlt);
+    }
+
     // Footer
     setText("#footer-name", t.brand);
     setText("#footer-affiliation", t.footer.affiliation);
