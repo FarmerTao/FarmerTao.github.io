@@ -69,7 +69,7 @@ window.SITE_DATA = {
         ],
         groups: {
           bio: "AI for biology",
-          tda: "Earlier work in topological data analysis"
+          tda: "Topological data analysis"
         },
         firstAuthorLabel: "First author",
         actions: {
@@ -167,7 +167,7 @@ window.SITE_DATA = {
         ],
         groups: {
           bio: "AI for Bio",
-          tda: "早期工作：拓扑数据分析"
+          tda: "拓扑数据分析"
         },
         firstAuthorLabel: "第一作者",
         actions: {
