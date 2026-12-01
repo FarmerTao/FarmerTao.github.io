@@ -17,6 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script defer src="data.js"></script>
+  <script defer src="world-map-data.js"></script>
   <script defer src="main.js"></script>
   <script defer src="https://events.vercount.one/js"></script>
 </head>
@@ -136,29 +137,67 @@
 
         <div class="visitor-panel" aria-labelledby="visitor-heading">
           <div class="visitor-info">
-            <h3 class="visitor-heading" id="visitor-heading">Visitor statistics</h3>
+            <div class="visitor-title-row">
+              <span class="visitor-icon-badge" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M3.6 9h16.8M3.6 15h16.8"></path>
+                  <path d="M12 3a14.5 14.5 0 0 0 0 18 14.5 14.5 0 0 0 0-18Z"></path>
+                </svg>
+              </span>
+              <h3 class="visitor-heading" id="visitor-heading">Visitor statistics</h3>
+            </div>
             <p class="visitor-desc" id="visitor-desc">
-              Live pageviews, unique visitors, and geographic distribution across countries and regions. Click the world map to inspect it at full scale.
+              Live visitor count and geographic distribution across regions. Hover over a beacon to view its location, or expand the map.
             </p>
             <div class="visitor-metrics">
               <div class="visitor-stat">
-                <span class="visitor-stat-label" id="visitor-pv-label">Total visits</span>
+                <svg class="visitor-stat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span class="visitor-stat-label" id="visitor-pv-label">Total visitors</span>
                 <span class="visitor-stat-value" id="vercount_value_site_pv">—</span>
               </div>
-              <div class="visitor-stat">
-                <span class="visitor-stat-label" id="visitor-uv-label">Unique visitors</span>
-                <span class="visitor-stat-value" id="vercount_value_site_uv">—</span>
-              </div>
             </div>
-            <div class="visitor-flags-box">
-              <span class="visitor-flags-label" id="visitor-flags-label">Visitors by country / region</span>
-              <img class="visitor-flags-img" id="visitor-flags-img" src="https://s01.flagcounter.com/count2/yt26fl/bg_FAF8F2/txt_1F1D1A/border_FAF8F2/columns_3/maxflags_12/viewers_3/labels_1/pageviews_0/flags_0/percent_0/" alt="Visitor counts by country and region" decoding="async">
+            <div class="visitor-locations">
+              <div class="visitor-loc-header">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span class="visitor-loc-label" id="visitor-loc-label">Visitor locations</span>
+              </div>
+              <ul class="visitor-loc-list" id="visitor-loc-list"></ul>
             </div>
           </div>
           <div class="visitor-map-wrap">
-            <button type="button" class="visitor-map-btn" id="visitor-map-btn" data-lightbox-src="https://s01.flagcounter.com/map/yt26mp/size_l/txt_1F1D1A/border_E6DFCE/pageviews_1/viewers_3/flags_0/" data-lightbox-alt="World map showing visitor locations across countries and regions" data-lightbox-title="Global visitor locations" data-lightbox-theme="light" aria-label="Enlarge global visitor map">
-              <img class="visitor-map-img" id="visitor-map-img" src="https://s01.flagcounter.com/map/yt26mp/size_m/txt_1F1D1A/border_E6DFCE/pageviews_0/viewers_3/flags_0/" alt="World map showing visitor locations across countries and regions" width="600" height="291" decoding="async">
-            </button>
+            <div class="visitor-map-stage" id="visitor-map-stage">
+              <svg class="visitor-world-svg" id="visitor-world-svg" viewBox="0 0 800 400" role="img" aria-label="Custom vector world map showing visitor locations">
+                <defs>
+                  <radialGradient id="visitor-ocean-grad" cx="50%" cy="48%" r="65%">
+                    <stop offset="0%" stop-color="#FCFBF7"></stop>
+                    <stop offset="100%" stop-color="#F2EDE0"></stop>
+                  </radialGradient>
+                </defs>
+                <rect width="800" height="400" rx="8" fill="url(#visitor-ocean-grad)"></rect>
+                <path id="visitor-map-graticule" fill="none" stroke="#E5DEC9" stroke-width="0.65" stroke-dasharray="2.5 3.5"></path>
+                <path id="visitor-map-equator" fill="none" stroke="#DDD3BC" stroke-width="0.85"></path>
+                <path id="visitor-map-land" fill="#E6DEC9" stroke="#C5BBA2" stroke-width="0.8" stroke-linejoin="round"></path>
+                <g id="visitor-map-pins"></g>
+              </svg>
+              <button type="button" class="visitor-map-expand" id="visitor-map-expand" aria-label="Enlarge global visitor map">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </button>
+              <div class="visitor-map-tooltip" id="visitor-map-tooltip" hidden></div>
+            </div>
           </div>
         </div>
 

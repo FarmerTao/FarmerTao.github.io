@@ -21,6 +21,384 @@
 
   var autoTimer = null;
 
+  var visitorState = {
+    counts: {},
+    liveVisitor: null,
+    mapPathsLoaded: false
+  };
+
+  function millerY(latDeg) {
+    var lat = Math.max(-56, Math.min(80, latDeg)) * (Math.PI / 180);
+    return 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * lat));
+  }
+
+  var MILLER_MAX = millerY(80);
+  var MILLER_MIN = millerY(-56);
+
+  function projectMiller(lat, lon) {
+    var x = 14 + ((lon + 180) / 360) * (786 - 14);
+    var y = 14 + ((MILLER_MAX - millerY(lat)) / (MILLER_MAX - MILLER_MIN)) * (386 - 14);
+    return {
+      x: Math.round(x * 10) / 10,
+      y: Math.round(y * 10) / 10
+    };
+  }
+
+  function mapGeoToHubKey(geo) {
+    var code = String(geo.code || "").toUpperCase();
+    var lat = Number(geo.lat);
+    var lon = Number(geo.lon);
+
+    if (code === "TW") return "loc_taipei";
+    if (code === "HK" || code === "MO") return "loc_cn_south";
+    if (code === "CN") {
+      if (lat >= 35) return "loc_cn_north";
+      if (lat < 26.5 || lon < 110) return "loc_cn_south";
+      return "loc_cn_east";
+    }
+    if (code === "JP" || code === "KR") return "loc_jp_kr";
+    if (code === "SG" || code === "MY" || code === "TH" || code === "VN" || code === "ID" || code === "PH") {
+      return "loc_sea";
+    }
+    if (code === "IN" || code === "PK" || code === "BD" || code === "LK") return "loc_south_asia";
+    if (code === "US" || code === "CA") return lon < -98 ? "loc_us_west" : "loc_us_east";
+    if (code === "GB" || code === "IE") return "loc_uk_ie";
+    if (code === "AU" || code === "NZ") return "loc_oceania";
+    if (code === "BR" || code === "MX" || code === "AR" || code === "CL" || code === "CO" || code === "PE") {
+      return "loc_latam";
+    }
+    var euCodes = {
+      DE: 1, FR: 1, CH: 1, NL: 1, BE: 1, ES: 1, IT: 1, AT: 1,
+      SE: 1, NO: 1, DK: 1, FI: 1, PL: 1, CZ: 1, PT: 1, GR: 1
+    };
+    if (euCodes[code] || (isFinite(lat) && isFinite(lon) && lat >= 35 && lon >= -12 && lon <= 40)) {
+      return "loc_eu_west";
+    }
+
+    var hubs = data.visitorHubs || [];
+    var bestKey = hubs.length ? hubs[0].key : "loc_cn_east";
+    var bestDist = Infinity;
+    if (isFinite(lat) && isFinite(lon)) {
+      hubs.forEach(function (h) {
+        var dLat = h.lat - lat;
+        var dLon = h.lon - lon;
+        var dist = dLat * dLat + dLon * dLon;
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestKey = h.key;
+        }
+      });
+    }
+    return bestKey;
+  }
+
+  function ensureBaseWorldPaths() {
+    if (visitorState.mapPathsLoaded) return;
+    var mapData = window.WORLD_MAP_DATA;
+    if (!mapData) return;
+
+    var gratEl = document.getElementById("visitor-map-graticule");
+    var eqEl = document.getElementById("visitor-map-equator");
+    var landEl = document.getElementById("visitor-map-land");
+    if (gratEl && mapData.graticulePath) gratEl.setAttribute("d", mapData.graticulePath);
+    if (eqEl && mapData.equatorPath) eqEl.setAttribute("d", mapData.equatorPath);
+    if (landEl && mapData.landPath) landEl.setAttribute("d", mapData.landPath);
+    visitorState.mapPathsLoaded = true;
+  }
+
+  function renderVisitorMapAndLocations() {
+    ensureBaseWorldPaths();
+
+    var hubs = data.visitorHubs || [];
+    var t = data.copy[state.lang].visitors;
+    var active = [];
+
+    hubs.forEach(function (hub) {
+      var cnt = Number(visitorState.counts[hub.key] || 0);
+      if (cnt > 0) {
+        var isLive = Boolean(visitorState.liveVisitor && visitorState.liveVisitor.hubKey === hub.key);
+        var lat = isLive && isFinite(visitorState.liveVisitor.lat) ? visitorState.liveVisitor.lat : hub.lat;
+        var lon = isLive && isFinite(visitorState.liveVisitor.lon) ? visitorState.liveVisitor.lon : hub.lon;
+        var label = (hub.label && hub.label[state.lang]) || hub.key;
+        if (isLive && visitorState.liveVisitor.city && state.lang === "en") {
+          label = visitorState.liveVisitor.city;
+        }
+        active.push({
+          key: hub.key,
+          label: label,
+          count: cnt,
+          lat: lat,
+          lon: lon,
+          isLive: isLive
+        });
+      }
+    });
+
+    active.sort(function (a, b) {
+      return b.count - a.count;
+    });
+
+    var listEl = document.getElementById("visitor-loc-list");
+    if (listEl) {
+      if (!active.length) {
+        listEl.innerHTML =
+          '<li class="visitor-loc-empty">' + escapeHtml((t && t.locEmpty) || "Detecting visitor locations…") + "</li>";
+      } else {
+        listEl.innerHTML = active
+          .slice(0, 8)
+          .map(function (item) {
+            return (
+              '<li class="visitor-loc-chip">' +
+              '<span class="visitor-loc-dot" aria-hidden="true"></span>' +
+              '<span class="visitor-loc-name">' +
+              escapeHtml(item.label) +
+              "</span>" +
+              '<span class="visitor-loc-count">' +
+              escapeHtml(String(item.count)) +
+              "</span>" +
+              "</li>"
+            );
+          })
+          .join("");
+      }
+    }
+
+    var pinsEl = document.getElementById("visitor-map-pins");
+    if (pinsEl) {
+      var svgNS = "http://www.w3.org/2000/svg";
+      while (pinsEl.firstChild) pinsEl.removeChild(pinsEl.firstChild);
+
+      active.forEach(function (item) {
+        var pt = projectMiller(item.lat, item.lon);
+        var coreR = Math.min(7, 3.8 + Math.log(item.count + 1) * 0.9);
+        var haloR = coreR + 6;
+
+        var g = document.createElementNS(svgNS, "g");
+        g.setAttribute("class", "map-pin");
+        g.setAttribute("tabindex", "0");
+        g.setAttribute("role", "button");
+        g.setAttribute("aria-label", item.label + ": " + item.count);
+        g.setAttribute("data-pin-label", item.label);
+        g.setAttribute("data-pin-count", String(item.count));
+        g.setAttribute("data-pin-x", String(pt.x));
+        g.setAttribute("data-pin-y", String(pt.y));
+
+        var halo = document.createElementNS(svgNS, "circle");
+        halo.setAttribute("cx", String(pt.x));
+        halo.setAttribute("cy", String(pt.y));
+        halo.setAttribute("r", String(Math.round(haloR * 10) / 10));
+        halo.setAttribute("fill", "#B85636");
+        halo.setAttribute("fill-opacity", "0.18");
+        g.appendChild(halo);
+
+        if (item.isLive) {
+          var pulse = document.createElementNS(svgNS, "circle");
+          pulse.setAttribute("class", "map-pin-pulse");
+          pulse.setAttribute("cx", String(pt.x));
+          pulse.setAttribute("cy", String(pt.y));
+          pulse.setAttribute("r", String(Math.round((coreR + 5.5) * 10) / 10));
+          pulse.setAttribute("fill", "none");
+          pulse.setAttribute("stroke", "#B85636");
+          pulse.setAttribute("stroke-width", "1.4");
+          pulse.setAttribute("stroke-opacity", "0.55");
+          g.appendChild(pulse);
+        }
+
+        var core = document.createElementNS(svgNS, "circle");
+        core.setAttribute("class", "map-pin-core");
+        core.setAttribute("cx", String(pt.x));
+        core.setAttribute("cy", String(pt.y));
+        core.setAttribute("r", String(Math.round(coreR * 10) / 10));
+        core.setAttribute("fill", "#B85636");
+        core.setAttribute("stroke", "#FAF8F2");
+        core.setAttribute("stroke-width", "1.6");
+        g.appendChild(core);
+
+        pinsEl.appendChild(g);
+      });
+    }
+  }
+
+  function fetchJsonWithTimeout(url, timeoutMs) {
+    var controller = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = controller
+      ? window.setTimeout(function () {
+          controller.abort();
+        }, timeoutMs || 4500)
+      : null;
+    var opts = { cache: "no-store" };
+    if (controller) opts.signal = controller.signal;
+    return fetch(url, opts)
+      .then(function (resp) {
+        if (timer !== null) window.clearTimeout(timer);
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        return resp.json();
+      })
+      .catch(function (err) {
+        if (timer !== null) window.clearTimeout(timer);
+        throw err;
+      });
+  }
+
+  function detectVisitorGeo() {
+    return fetchJsonWithTimeout("https://get.geojs.io/v1/ip/geo.json", 4500)
+      .then(function (g) {
+        if (!g || !isFinite(Number(g.latitude)) || !isFinite(Number(g.longitude))) {
+          throw new Error("Invalid geojs response");
+        }
+        return {
+          code: g.country_code || "",
+          city: String(g.city || "").trim().slice(0, 40),
+          region: String(g.region || "").trim().slice(0, 40),
+          lat: Number(g.latitude),
+          lon: Number(g.longitude)
+        };
+      })
+      .catch(function () {
+        return fetchJsonWithTimeout("https://ipwho.is/", 4500).then(function (g) {
+          if (!g || g.success === false || !isFinite(Number(g.latitude)) || !isFinite(Number(g.longitude))) {
+            throw new Error("Invalid ipwho response");
+          }
+          return {
+            code: g.country_code || "",
+            city: String(g.city || "").trim().slice(0, 40),
+            region: String(g.region || "").trim().slice(0, 40),
+            lat: Number(g.latitude),
+            lon: Number(g.longitude)
+          };
+        });
+      });
+  }
+
+  function initVisitorGeoTracking() {
+    ensureBaseWorldPaths();
+
+    var hubs = data.visitorHubs || [];
+    var ns = data.abacusNamespace || "farmertao.github.io";
+    if (!hubs.length) return;
+
+    try {
+      var cachedRaw = window.localStorage.getItem("farmertao_hub_counts_v1");
+      if (cachedRaw) {
+        var parsed = JSON.parse(cachedRaw);
+        if (parsed && typeof parsed === "object") {
+          hubs.forEach(function (h) {
+            var v = parseInt(parsed[h.key], 10);
+            if (isFinite(v) && v > 0) visitorState.counts[h.key] = v;
+          });
+        }
+      }
+    } catch (err) {
+      // Ignore storage errors
+    }
+
+    renderVisitorMapAndLocations();
+
+    var alreadyHitKey = null;
+    var cacheFresh = false;
+    try {
+      alreadyHitKey = window.sessionStorage.getItem("farmertao_hub_hit_v1");
+      var ts = parseInt(window.sessionStorage.getItem("farmertao_hub_cache_ts_v1") || "0", 10);
+      cacheFresh = Boolean(ts && Date.now() - ts < 60000 && Object.keys(visitorState.counts).length > 0);
+    } catch (err) {
+      // Ignore storage errors
+    }
+
+    detectVisitorGeo()
+      .then(function (geo) {
+        var hubKey = mapGeoToHubKey(geo);
+        visitorState.liveVisitor = {
+          hubKey: hubKey,
+          city: geo.city,
+          lat: geo.lat,
+          lon: geo.lon
+        };
+        visitorState.counts[hubKey] = Math.max(1, Number(visitorState.counts[hubKey] || 0));
+        renderVisitorMapAndLocations();
+        return hubKey;
+      })
+      .catch(function () {
+        return null;
+      })
+      .then(function (detectedHubKey) {
+        var hitPromise = Promise.resolve();
+        if (detectedHubKey && !alreadyHitKey) {
+          hitPromise = fetchJsonWithTimeout(
+            "https://abacus.jasoncameron.dev/hit/" + encodeURIComponent(ns) + "/" + encodeURIComponent(detectedHubKey),
+            5000
+          )
+            .then(function (res) {
+              var val = parseInt(res && res.value, 10);
+              if (isFinite(val) && val > 0) {
+                visitorState.counts[detectedHubKey] = val;
+              }
+              try {
+                window.sessionStorage.setItem("farmertao_hub_hit_v1", detectedHubKey);
+              } catch (err) {
+                // Ignore storage errors
+              }
+            })
+            .catch(function () {
+              // Keep optimistic local count
+            });
+        }
+
+        return hitPromise.then(function () {
+          if (cacheFresh) {
+            renderVisitorMapAndLocations();
+            return;
+          }
+
+          var remaining = hubs.filter(function (h) {
+            return !(detectedHubKey && !alreadyHitKey && h.key === detectedHubKey);
+          });
+
+          return Promise.all(
+            remaining.map(function (h) {
+              return fetchJsonWithTimeout(
+                "https://abacus.jasoncameron.dev/get/" + encodeURIComponent(ns) + "/" + encodeURIComponent(h.key),
+                5000
+              )
+                .then(function (res) {
+                  var val = parseInt(res && res.value, 10);
+                  if (isFinite(val) && val >= 0) {
+                    visitorState.counts[h.key] = val;
+                  }
+                })
+                .catch(function () {
+                  // Ignore per-hub fetch failure
+                });
+            })
+          ).then(function () {
+            if (visitorState.liveVisitor && visitorState.liveVisitor.hubKey) {
+              var lk = visitorState.liveVisitor.hubKey;
+              visitorState.counts[lk] = Math.max(1, Number(visitorState.counts[lk] || 0));
+            }
+            try {
+              window.localStorage.setItem("farmertao_hub_counts_v1", JSON.stringify(visitorState.counts));
+              window.sessionStorage.setItem("farmertao_hub_cache_ts_v1", String(Date.now()));
+            } catch (err) {
+              // Ignore storage errors
+            }
+            renderVisitorMapAndLocations();
+          });
+        });
+      });
+  }
+
+  function openVisitorMapLightbox() {
+    var svgEl = document.getElementById("visitor-world-svg");
+    if (!svgEl) return;
+    var clone = svgEl.cloneNode(true);
+    clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    clone.setAttribute("width", "1200");
+    clone.setAttribute("height", "600");
+    var xml = new XMLSerializer().serializeToString(clone);
+    var dataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml);
+    var v = data.copy[state.lang].visitors || {};
+    openLightbox(dataUrl, v.mapAlt || "Global visitor map", v.mapTitle || "Global visitor locations", "light");
+  }
+
   try {
     var params = new URLSearchParams(window.location.search);
     var urlLang = params.get("lang");
@@ -543,18 +921,12 @@
       setText("#visitor-heading", t.visitors.heading);
       setText("#visitor-desc", t.visitors.desc);
       setText("#visitor-pv-label", t.visitors.pvLabel);
-      setText("#visitor-uv-label", t.visitors.uvLabel);
-      setText("#visitor-flags-label", t.visitors.flagsLabel);
-      var flagsImg = document.getElementById("visitor-flags-img");
-      if (flagsImg) flagsImg.setAttribute("alt", t.visitors.flagsAlt);
-      var mapBtn = document.getElementById("visitor-map-btn");
-      if (mapBtn) {
-        mapBtn.setAttribute("aria-label", t.visitors.mapAria);
-        mapBtn.setAttribute("data-lightbox-alt", t.visitors.mapAlt);
-        mapBtn.setAttribute("data-lightbox-title", t.visitors.mapTitle);
-      }
-      var mapImg = document.getElementById("visitor-map-img");
-      if (mapImg) mapImg.setAttribute("alt", t.visitors.mapAlt);
+      setText("#visitor-loc-label", t.visitors.locLabel);
+      var expandBtn = document.getElementById("visitor-map-expand");
+      if (expandBtn) expandBtn.setAttribute("aria-label", t.visitors.mapAria);
+      var worldSvg = document.getElementById("visitor-world-svg");
+      if (worldSvg) worldSvg.setAttribute("aria-label", t.visitors.mapAlt);
+      renderVisitorMapAndLocations();
     }
 
     // Footer
@@ -646,6 +1018,68 @@
   document.addEventListener("DOMContentLoaded", function () {
     renderAll();
     syncAutoSlide();
+    initVisitorGeoTracking();
+
+    var mapStage = document.getElementById("visitor-map-stage");
+    var mapTooltip = document.getElementById("visitor-map-tooltip");
+    var mapExpandBtn = document.getElementById("visitor-map-expand");
+
+    if (mapExpandBtn) {
+      mapExpandBtn.addEventListener("click", function (event) {
+        event.stopPropagation();
+        openVisitorMapLightbox();
+      });
+    }
+
+    if (mapStage && mapTooltip) {
+      var showPinTooltip = function (pin) {
+        var label = pin.getAttribute("data-pin-label") || "";
+        var count = pin.getAttribute("data-pin-count") || "";
+        var px = parseFloat(pin.getAttribute("data-pin-x") || "0");
+        var py = parseFloat(pin.getAttribute("data-pin-y") || "0");
+        if (!label) return;
+        mapTooltip.textContent = label + " · " + count;
+        mapTooltip.style.left = (px / 800) * 100 + "%";
+        mapTooltip.style.top = (py / 400) * 100 + "%";
+        mapTooltip.hidden = false;
+      };
+
+      var hidePinTooltip = function () {
+        mapTooltip.hidden = true;
+      };
+
+      mapStage.addEventListener("pointerover", function (event) {
+        var pin = event.target.closest(".map-pin");
+        if (pin) showPinTooltip(pin);
+      });
+
+      mapStage.addEventListener("pointerout", function (event) {
+        var pin = event.target.closest(".map-pin");
+        if (pin && (!event.relatedTarget || !pin.contains(event.relatedTarget))) {
+          hidePinTooltip();
+        }
+      });
+
+      mapStage.addEventListener("focusin", function (event) {
+        var pin = event.target.closest(".map-pin");
+        if (pin) showPinTooltip(pin);
+      });
+
+      mapStage.addEventListener("focusout", function (event) {
+        var pin = event.target.closest(".map-pin");
+        if (pin) hidePinTooltip();
+      });
+
+      mapStage.addEventListener("click", function (event) {
+        if (event.target.closest("#visitor-map-expand")) return;
+        var pin = event.target.closest(".map-pin");
+        if (pin) {
+          showPinTooltip(pin);
+          return;
+        }
+        openVisitorMapLightbox();
+      });
+    }
 
     var langBtn = document.getElementById("lang-toggle");
     if (langBtn) {

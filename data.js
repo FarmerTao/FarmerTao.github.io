@@ -4,6 +4,23 @@
  * To swap a publication's main figure, place an image in assets/papers/ and update `figure.src`.
  */
 window.SITE_DATA = {
+  abacusNamespace: "farmertao.github.io",
+  visitorHubs: [
+    { key: "loc_cn_east", lat: 31.23, lon: 121.47, label: { en: "Shanghai / East China", zh: "上海 / 华东" } },
+    { key: "loc_cn_north", lat: 39.90, lon: 116.41, label: { en: "Beijing / North China", zh: "北京 / 华北" } },
+    { key: "loc_cn_south", lat: 22.45, lon: 114.11, label: { en: "Shenzhen / Hong Kong", zh: "深圳 / 粤港澳" } },
+    { key: "loc_taipei", lat: 25.05, lon: 121.53, label: { en: "Taipei", zh: "台北" } },
+    { key: "loc_jp_kr", lat: 35.68, lon: 139.69, label: { en: "Tokyo / Seoul", zh: "东京 / 首尔" } },
+    { key: "loc_sea", lat: 1.35, lon: 103.82, label: { en: "Singapore / SE Asia", zh: "新加坡 / 东南亚" } },
+    { key: "loc_south_asia", lat: 12.97, lon: 77.59, label: { en: "South Asia", zh: "南亚" } },
+    { key: "loc_us_east", lat: 42.36, lon: -71.06, label: { en: "Boston / New York", zh: "美东 (Boston / NY)" } },
+    { key: "loc_us_west", lat: 37.77, lon: -122.42, label: { en: "San Francisco / US West", zh: "美西 (Bay Area)" } },
+    { key: "loc_uk_ie", lat: 51.51, lon: -0.13, label: { en: "London / UK", zh: "伦敦 / 英国" } },
+    { key: "loc_eu_west", lat: 47.37, lon: 8.54, label: { en: "Europe (Zurich / DE)", zh: "欧洲大陆" } },
+    { key: "loc_oceania", lat: -33.87, lon: 151.21, label: { en: "Sydney / Oceania", zh: "悉尼 / 大洋洲" } },
+    { key: "loc_latam", lat: -23.55, lon: -46.63, label: { en: "Latin America", zh: "拉丁美洲" } },
+    { key: "loc_mena_af", lat: 30.04, lon: 31.24, label: { en: "Middle East & Africa", zh: "中东与非洲" } }
+  ],
   profile: {
     siteUrl: "https://farmertao.github.io/",
     githubUrl: "https://github.com/FarmerTao",
@@ -109,13 +126,12 @@ window.SITE_DATA = {
       },
       visitors: {
         heading: "Visitor statistics",
-        desc: "Live pageviews, unique visitors, and geographic distribution across countries and regions. Click the world map to inspect it at full scale.",
-        pvLabel: "Total visits",
-        uvLabel: "Unique visitors",
-        flagsLabel: "Visitors by country / region",
-        flagsAlt: "Visitor counts by country and region",
+        desc: "Live visitor count and geographic distribution across regions. Hover over a beacon to view its location, or expand the map.",
+        pvLabel: "Total visitors",
+        locLabel: "Visitor locations",
+        locEmpty: "Detecting visitor locations…",
         mapAria: "Enlarge global visitor map",
-        mapAlt: "World map showing visitor locations across countries and regions",
+        mapAlt: "Custom vector world map showing visitor locations",
         mapTitle: "Global visitor locations"
       },
       footer: {
@@ -218,13 +234,12 @@ window.SITE_DATA = {
       },
       visitors: {
         heading: "访客统计与来源分布",
-        desc: "实时记录主页总访问量、独立访客数及访客所在国家与地区分布；点击右侧世界地图可放大查看。",
-        pvLabel: "总访问量",
-        uvLabel: "独立访客",
-        flagsLabel: "国家 / 地区访客统计",
-        flagsAlt: "按国家与地区统计的访客数量",
+        desc: "实时记录主页访问人数及访客所在城市与地区分布；悬停地图光点可查看位置，点击右上角可放大浏览。",
+        pvLabel: "总访客数",
+        locLabel: "访客来源地区",
+        locEmpty: "正在定位访问来源…",
         mapAria: "放大查看全球访客分布地图",
-        mapAlt: "展示全球访客所在国家与地区分布的世界地图",
+        mapAlt: "展示全球访客所在城市与地区分布的定制矢量地图",
         mapTitle: "全球访客来源分布"
       },
       footer: {
