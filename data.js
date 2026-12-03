@@ -27,7 +27,7 @@ window.SITE_DATA = {
     scholarUrl: "https://scholar.google.com/citations?hl=en&user=_KxVAq4AAAAJ",
     // Optional: fill in a string when ready to display Email or CV buttons on the page.
     // Example: email: "yourname@fudan.edu.cn", cvUrl: "/files/Yuyang_Tao_CV.pdf"
-    email: "",
+    email: "26110890018@m.fudan.edu.cn",
     cvUrl: "",
     updatedYear: "2026"
   },
@@ -271,6 +271,42 @@ window.SITE_DATA = {
   publications: [
     // Current AI for Bio publications (shown first)
     {
+      id: "opendde-v2-2026",
+      shortTitle: {
+        en: "OpenDDE-v2 (2026)",
+        zh: "OpenDDE-v2 (2026)"
+      },
+      year: "2026",
+      title: "OpenDDE-v2: Closing the Loop for Recursive Learning on Biologics at Scale",
+      authors: ["Aureka AI Research"],
+      venue: "Technical report (OpenDDE v2)",
+      topic: "bio",
+      firstAuthor: false,
+      roleNote: {
+        en: "Internship at Aureka Biotechnologies",
+        zh: "Aureka 实习工作"
+      },
+      summary: {
+        en: "A 1B-parameter all-atom biomolecular foundation model for structure prediction, native distance-constraint conditioning, and de novo binder design, closing the loop with continuous yeast evolution and microdroplet screening.",
+        zh: "10 亿参数全原子生物分子基础模型，统一结构预测、原生距离约束条件建模与从头结合体设计，并结合酵母连续演化与微液滴高通量筛选构建闭环递归学习。"
+      },
+      figure: {
+        src: "assets/papers/opendde-v2-overview.jpg",
+        alt: "OpenDDE-v2 Figure 1 illustrating closed-loop training at scale across binding data, data distillation, model training, binder design, and wet-lab experiments",
+        theme: "light"
+      },
+      links: {
+        paper: "https://github.com/aurekaresearch/OpenDDE/blob/main/assets/OpenDDE_v2.pdf",
+        code: "https://github.com/aurekaresearch/OpenDDE"
+      },
+      bibtex: `@misc{aureka2026openddev2,
+  title     = {OpenDDE-v2: Closing the Loop for Recursive Learning on Biologics at Scale},
+  author    = {{Aureka AI Research}},
+  year      = {2026},
+  url       = {https://github.com/aurekaresearch/OpenDDE/blob/main/assets/OpenDDE_v2.pdf}
+}`
+    },
+    {
       id: "opendde-harness-2026",
       shortTitle: {
         en: "OpenDDE-Harness (2026)",
@@ -306,6 +342,43 @@ window.SITE_DATA = {
   year      = {2026},
   publisher = {alphaXiv},
   url       = {https://www.alphaxiv.org/abs/2611.llm-reasoning-antibody-design-opendde}
+}`
+    },
+    {
+      id: "opendde-v1-2026",
+      shortTitle: {
+        en: "OpenDDE v1 (2026)",
+        zh: "OpenDDE v1 (2026)"
+      },
+      year: "2026",
+      title: "Folding, Reasoning, and Scaling with Open-source Drug Discovery Engine",
+      authors: ["Aureka AI OpenDDE Project"],
+      venue: "arXiv:2607.03787",
+      topic: "bio",
+      firstAuthor: false,
+      roleNote: {
+        en: "Internship at Aureka Biotechnologies",
+        zh: "Aureka 实习工作"
+      },
+      summary: {
+        en: "An open-source all-atom biomolecular co-folding foundation model combining atomic latent reasoning, inference optimization, and scaling-law analyses across proteins, nucleic acids, ligands, and antibody–antigen complexes.",
+        zh: "开源全原子生物分子协同折叠基础模型，融合原子级潜在推理、推理优化与规模扩展规律，覆盖蛋白、核酸、小分子配体与抗体–抗原复合物建模。"
+      },
+      figure: {
+        src: "assets/papers/opendde-v1-overview.jpg",
+        alt: "OpenDDE v1 overview showing biomolecular capabilities, antibody-antigen DockQ structure prediction accuracy, and inference scaling performance",
+        theme: "light"
+      },
+      links: {
+        arxiv: "https://arxiv.org/abs/2607.03787",
+        code: "https://github.com/aurekaresearch/OpenDDE"
+      },
+      bibtex: `@article{opendde2026,
+  title   = {Folding, Reasoning, and Scaling with Open-source Drug Discovery Engine},
+  author  = {{OpenDDE Project, Aureka AI Research}},
+  journal = {arXiv preprint arXiv:2607.03787},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2607.03787}
 }`
     },
     {
