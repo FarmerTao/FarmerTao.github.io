@@ -43,6 +43,8 @@ You can also do all of this from the GitHub web editor ("Add file → Create new
 
 ## Publishing to GitHub Pages
 
+After changing `styles.css`, `data.js`, `main.js`, or `blog/blog.js`, bump the `?v=` value on their `<link>`/`<script>` tags in `index.html` and `blog/index.html` so returning visitors don't mix cached old files with the new page. (Blog posts and `posts.json` don't need this.)
+
 ```bash
 git push origin master
 ```
