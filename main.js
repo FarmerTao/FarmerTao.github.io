@@ -781,6 +781,7 @@
     setText(".brand-text", t.brand);
     setText('[data-nav="publications"]', t.nav.publications);
     setText('[data-nav="research"]', t.nav.research);
+    setText('[data-nav="blog"]', t.nav.blog);
     setText('[data-nav="software"]', t.nav.software);
 
     var langBtn = document.getElementById("lang-toggle");
@@ -1010,14 +1011,99 @@
       '<ul class="pub-list">' + renderPublicationCards(pubs, t) + "</ul>";
   }
 
+  var blogState = { posts: null, error: false };
+
+  function formatBlogDate(iso) {
+    var d = new Date(String(iso) + "T00:00:00Z");
+    if (isNaN(d.getTime())) return String(iso || "");
+    try {
+      return new Intl.DateTimeFormat(state.lang === "zh" ? "zh-CN" : "en-US", {
+        year: "numeric",
+        month: state.lang === "zh" ? "long" : "short",
+        day: "numeric",
+        timeZone: "UTC"
+      }).format(d);
+    } catch (err) {
+      return String(iso);
+    }
+  }
+
+  function renderBlogPreview() {
+    var t = data.copy[state.lang].blog;
+    if (!t) return;
+    setText("#blog-heading", t.heading);
+    setText("#blog-lead", t.lead);
+    setText("#blog-all-label", t.allPosts);
+
+    var grid = document.getElementById("blog-grid");
+    if (!grid) return;
+    if (blogState.error) {
+      grid.innerHTML = '<p class="blog-empty">' + escapeHtml(t.loadError) + "</p>";
+      return;
+    }
+    if (!blogState.posts) return;
+    if (!blogState.posts.length) {
+      grid.innerHTML = '<p class="blog-empty">' + escapeHtml(t.empty) + "</p>";
+      return;
+    }
+    grid.innerHTML = blogState.posts
+      .slice(0, 3)
+      .map(function (p) {
+        var tags = Array.isArray(p.tags) && p.tags.length
+          ? '<ul class="blog-tags">' +
+            p.tags
+              .map(function (tag) {
+                return '<li class="blog-tag">' + escapeHtml(tag) + "</li>";
+              })
+              .join("") +
+            "</ul>"
+          : "";
+        return (
+          '<a class="blog-card" href="blog/?p=' + encodeURIComponent(p.slug) + '">' +
+          '<time class="blog-date" datetime="' + escapeHtml(p.date || "") + '">' +
+          escapeHtml(formatBlogDate(p.date)) +
+          "</time>" +
+          '<h3 class="blog-card-title">' + escapeHtml(p.title) + "</h3>" +
+          (p.summary ? '<p class="blog-card-summary">' + escapeHtml(p.summary) + "</p>" : "") +
+          tags +
+          "</a>"
+        );
+      })
+      .join("");
+  }
+
+  function loadBlogPosts() {
+    fetch("blog/posts.json", { cache: "no-cache" })
+      .then(function (resp) {
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        return resp.json();
+      })
+      .then(function (list) {
+        blogState.posts = (Array.isArray(list) ? list : [])
+          .filter(function (p) {
+            return p && !p.draft && typeof p.slug === "string" && /^[a-z0-9][a-z0-9-]*$/.test(p.slug) && p.title;
+          })
+          .sort(function (a, b) {
+            return String(b.date || "").localeCompare(String(a.date || ""));
+          });
+        renderBlogPreview();
+      })
+      .catch(function () {
+        blogState.error = true;
+        renderBlogPreview();
+      });
+  }
+
   function renderAll() {
     renderHeroAndStaticCopy();
     renderPublications();
+    renderBlogPreview();
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     renderAll();
     syncAutoSlide();
+    loadBlogPosts();
     initVisitorGeoTracking();
 
     var mapStage = document.getElementById("visitor-map-stage");

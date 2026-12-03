@@ -20,6 +20,27 @@ Edit [`data.js`](data.js) to update:
 
 Paper main figures live under [`assets/papers/`](assets/papers/). No build step or static site generator is required—`.nojekyll` tells GitHub Pages to serve the files directly from the `master` branch root.
 
+## Writing a Blog Post
+
+1. Create `blog/posts/<slug>.md` (slug: lowercase letters, digits, hyphens, e.g. `protein-design-notes`). Write the body in Markdown; don't repeat the title as an `# H1`, it's added automatically.
+2. Add an entry at the top of [`blog/posts.json`](blog/posts.json):
+
+   ```json
+   {
+     "slug": "protein-design-notes",
+     "title": "Notes on LLM-driven protein design",
+     "date": "2026-12-10",
+     "summary": "One or two sentences shown on the homepage and the blog list.",
+     "tags": ["protein design", "LLM"]
+   }
+   ```
+
+   Add `"draft": true` to hide a post from the lists (it is still reachable by its direct link).
+3. Images: put them in `blog/images/` and reference them as `![caption](images/figure.png)`.
+4. Commit and push. The newest three posts appear on the homepage; all posts are at `/blog/`, and each post lives at `/blog/?p=<slug>`.
+
+You can also do all of this from the GitHub web editor ("Add file → Create new file") without cloning the repo.
+
 ## Publishing to GitHub Pages
 
 ```bash

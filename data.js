@@ -41,6 +41,7 @@ window.SITE_DATA = {
       nav: {
         publications: "Publications",
         research: "Research",
+        blog: "Blog",
         software: "Projects",
         scholar: "Google Scholar",
         langSwitch: "中文",
@@ -119,6 +120,15 @@ window.SITE_DATA = {
           }
         ]
       },
+      blog: {
+        heading: "Blog",
+        lead: "Notes on AI for biology, protein design, and research along the way.",
+        allPosts: "All posts",
+        empty: "No posts yet.",
+        loadError: "Could not load posts.",
+        notFound: "This post could not be found.",
+        minRead: "min read"
+      },
       software: {
         heading: "Other projects",
         lead: "Open-source tools, benchmarks, and independent projects beyond published papers.",
@@ -148,6 +158,7 @@ window.SITE_DATA = {
       nav: {
         publications: "论文发表",
         research: "研究方向",
+        blog: "博客",
         software: "其他项目",
         scholar: "Google Scholar",
         langSwitch: "EN",
@@ -226,6 +237,15 @@ window.SITE_DATA = {
             body: "探索 Evolla 等蛋白质多模态大模型，将氨基酸序列、三维结构表征与自然语言功能推理解码对齐。"
           }
         ]
+      },
+      blog: {
+        heading: "博客",
+        lead: "关于 AI for Biology、蛋白质设计与科研日常的随笔与笔记。",
+        allPosts: "全部文章",
+        empty: "暂无文章。",
+        loadError: "文章加载失败。",
+        notFound: "未找到这篇文章。",
+        minRead: "分钟阅读"
       },
       software: {
         heading: "其他项目",
