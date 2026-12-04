@@ -1,5 +1,23 @@
 [
   {
+    "slug": "llm-protein-design-paradigms",
+    "fileZh": "llm-protein-design-paradigms.zh.md",
+    "widget": "llm-protein-design",
+    "title": {
+      "en": "How Should LLMs Design Proteins? Direct Generation, Tool Orchestration, and OpenDDE-Harness",
+      "zh": "大语言模型应该如何设计蛋白质？直接生成、工具编排与 OpenDDE-Harness"
+    },
+    "date": "2026-12-05",
+    "summary": {
+      "en": "Comparing OpenAI's direct LLM route and Anthropic's tool-orchestration route, how OpenDDE-Harness turns structural folding into an interactive teacher for fixed-parameter LLMs, and where the field goes next.",
+      "zh": "以 OpenAI 直接生成与 Anthropic 工具编排两条路线为切入点，拆解 OpenDDE-Harness 如何让通用大模型在结构验证与反思闭环中设计抗体，并展望未来演进方向。"
+    },
+    "tags": {
+      "en": ["LLM", "protein design", "agents", "OpenDDE"],
+      "zh": ["大语言模型", "蛋白质设计", "科研智能体", "OpenDDE"]
+    }
+  },
+  {
     "slug": "hello-world",
     "title": "Hello, world",
     "date": "2026-12-03",

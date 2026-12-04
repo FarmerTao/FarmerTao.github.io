@@ -15,17 +15,21 @@
   }
 
   var SLUG_RE = /^[a-z0-9][a-z0-9-]*$/;
+  var WIDGET_RE = /^[a-z0-9][a-z0-9-]*$/;
   var rawSlug = params.get("p");
   var slug = rawSlug && SLUG_RE.test(rawSlug) ? rawSlug : null;
   var invalidSlug = Boolean(rawSlug) && !slug;
 
   var state = {
-    allPosts: null, // every manifest entry, including drafts
-    posts: null, // published entries, newest first
+    allPosts: null,
+    posts: null,
     listError: false,
-    postMd: null,
+    postMdByLang: {},
     postError: false
   };
+
+  var loadedWidgets = {};
+  var activeCleanup = null;
 
   function esc(str) {
     return String(str)
@@ -33,6 +37,13 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  function loc(val) {
+    if (val && typeof val === "object" && !Array.isArray(val)) {
+      return val[lang] || val.en || val.zh || "";
+    }
+    return val;
   }
 
   function copy() {
@@ -64,12 +75,14 @@
   }
 
   function readingMinutes(md) {
-    var cjk = (md.match(/[\u3400-\u9fff]/g) || []).length;
-    var words = (md.replace(/[\u3400-\u9fff]/g, " ").match(/[A-Za-z0-9]+/g) || []).length;
+    var plain = String(md || "").replace(/<div[^>]*data-widget=[^>]*>[\s\S]*?<\/div>/gi, " ");
+    var cjk = (plain.match(/[\u3400-\u9fff]/g) || []).length;
+    var words = (plain.replace(/[\u3400-\u9fff]/g, " ").match(/[A-Za-z0-9]+/g) || []).length;
     return Math.max(1, Math.round(words / 220 + cjk / 400));
   }
 
-  function tagsHtml(tags) {
+  function tagsHtml(rawTags) {
+    var tags = loc(rawTags);
     if (!Array.isArray(tags) || !tags.length) return "";
     return (
       '<ul class="blog-tags">' +
@@ -84,7 +97,7 @@
 
   function normalizePosts(list) {
     return (Array.isArray(list) ? list : []).filter(function (p) {
-      return p && typeof p.slug === "string" && SLUG_RE.test(p.slug) && p.title;
+      return p && typeof p.slug === "string" && SLUG_RE.test(p.slug) && loc(p.title);
     });
   }
 
@@ -96,6 +109,87 @@
       .sort(function (a, b) {
         return String(b.date || "").localeCompare(String(a.date || ""));
       });
+  }
+
+  function currentMeta() {
+    if (!state.allPosts || !slug) return null;
+    return (
+      state.allPosts.filter(function (p) {
+        return p.slug === slug;
+      })[0] || null
+    );
+  }
+
+  function postFileForLang(meta, targetLang) {
+    if (targetLang === "zh" && meta && meta.fileZh) return "posts/" + meta.fileZh;
+    return "posts/" + slug + ".md";
+  }
+
+  function ensurePostLoaded() {
+    if (!slug) return;
+    var meta = currentMeta();
+    var targetKey = meta && meta.fileZh && lang === "zh" ? "zh" : "en";
+    if (state.postMdByLang[targetKey] !== undefined) {
+      render();
+      return;
+    }
+    var fileUrl = postFileForLang(meta, targetKey);
+    fetch(fileUrl, { cache: "no-cache" })
+      .then(function (resp) {
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        return resp.text();
+      })
+      .then(function (text) {
+        state.postMdByLang[targetKey] = text;
+        state.postError = false;
+        render();
+      })
+      .catch(function () {
+        if (targetKey === "zh" && state.postMdByLang.en !== undefined) {
+          render();
+          return;
+        }
+        state.postError = true;
+        render();
+      });
+  }
+
+  function mountPostWidget(meta, root) {
+    if (typeof activeCleanup === "function") {
+      try {
+        activeCleanup();
+      } catch (err) {
+        // Ignore cleanup errors
+      }
+      activeCleanup = null;
+    }
+    if (!meta || !meta.widget || !WIDGET_RE.test(meta.widget)) return;
+    var prose = root.querySelector(".prose");
+    if (!prose) return;
+    var widgetName = meta.widget;
+
+    function runMount() {
+      var api = window.BLOG_WIDGETS && window.BLOG_WIDGETS[widgetName];
+      if (!api || typeof api.mount !== "function") return;
+      var currentProse = document.querySelector("#blog-root .prose");
+      if (!currentProse) return;
+      var cleanup = api.mount(currentProse, lang);
+      if (typeof cleanup === "function") activeCleanup = cleanup;
+    }
+
+    if (window.BLOG_WIDGETS && window.BLOG_WIDGETS[widgetName]) {
+      runMount();
+      return;
+    }
+
+    if (loadedWidgets[widgetName]) return;
+    loadedWidgets[widgetName] = true;
+
+    var script = document.createElement("script");
+    script.src = "widgets/" + widgetName + ".js?v=20261205";
+    script.defer = true;
+    script.onload = runMount;
+    document.head.appendChild(script);
   }
 
   function renderChrome() {
@@ -135,13 +229,15 @@
         '<ul class="blog-list">' +
         state.posts
           .map(function (p) {
+            var title = loc(p.title);
+            var summary = loc(p.summary);
             return (
               '<li class="blog-list-item">' +
               '<a href="?p=' + encodeURIComponent(p.slug) + '">' +
               '<time class="blog-date" datetime="' + esc(p.date || "") + '">' + esc(formatDate(p.date)) + "</time>" +
               '<div class="blog-list-body">' +
-              '<h2 class="blog-list-title">' + esc(p.title) + "</h2>" +
-              (p.summary ? '<p class="blog-list-summary">' + esc(p.summary) + "</p>" : "") +
+              '<h2 class="blog-list-title">' + esc(title) + "</h2>" +
+              (summary ? '<p class="blog-list-summary">' + esc(summary) + "</p>" : "") +
               tagsHtml(p.tags) +
               "</div>" +
               "</a>" +
@@ -171,12 +267,12 @@
       esc(b.allPosts || "All posts") +
       "</a>";
 
-    var meta = null;
-    if (state.allPosts) {
-      meta = state.allPosts.filter(function (p) {
-        return p.slug === slug;
-      })[0] || null;
-    }
+    var meta = currentMeta();
+    var activeKey = meta && meta.fileZh && lang === "zh" ? "zh" : "en";
+    var md =
+      state.postMdByLang[activeKey] !== undefined
+        ? state.postMdByLang[activeKey]
+        : state.postMdByLang.en;
 
     var notFound =
       invalidSlug ||
@@ -188,19 +284,20 @@
     if (notFound) {
       document.title = (b.heading || "Blog") + " — Yuyang Tao";
       inner = back + '<p class="blog-empty">' + esc(b.notFound || "This post could not be found.") + "</p>";
-    } else if (!meta || state.postMd === null) {
+    } else if (!meta || md === undefined) {
       inner = back;
     } else {
-      document.title = meta.title + " — Yuyang Tao";
+      var title = loc(meta.title);
+      document.title = title + " — Yuyang Tao";
       var html =
         window.marked && typeof window.marked.parse === "function"
-          ? window.marked.parse(state.postMd)
-          : '<pre>' + esc(state.postMd) + "</pre>";
-      var minutes = readingMinutes(state.postMd);
+          ? window.marked.parse(md)
+          : "<pre>" + esc(md) + "</pre>";
+      var minutes = readingMinutes(md);
       inner =
         back +
         '<header class="post-header">' +
-        '<h1 class="post-title">' + esc(meta.title) + "</h1>" +
+        '<h1 class="post-title">' + esc(title) + "</h1>" +
         '<div class="post-meta">' +
         '<time datetime="' + esc(meta.date || "") + '">' + esc(formatDate(meta.date)) + "</time>" +
         '<span aria-hidden="true">·</span>' +
@@ -212,6 +309,9 @@
     }
 
     root.innerHTML = '<div class="wrap"><article class="post">' + inner + "</article></div>";
+    if (meta && md !== undefined && !notFound) {
+      mountPostWidget(meta, root);
+    }
   }
 
   function render() {
@@ -234,7 +334,8 @@
         } catch (err) {
           // Ignore storage errors
         }
-        render();
+        if (slug) ensurePostLoaded();
+        else render();
       });
     }
 
@@ -246,27 +347,12 @@
       .then(function (list) {
         state.allPosts = normalizePosts(list);
         state.posts = publishedPosts(state.allPosts);
-        render();
+        if (slug) ensurePostLoaded();
+        else render();
       })
       .catch(function () {
         state.listError = true;
         render();
       });
-
-    if (slug) {
-      fetch("posts/" + slug + ".md", { cache: "no-cache" })
-        .then(function (resp) {
-          if (!resp.ok) throw new Error("HTTP " + resp.status);
-          return resp.text();
-        })
-        .then(function (text) {
-          state.postMd = text;
-          render();
-        })
-        .catch(function () {
-          state.postError = true;
-          render();
-        });
-    }
   });
 })();

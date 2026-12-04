@@ -1150,9 +1150,21 @@
     grid.innerHTML = blogState.posts
       .slice(0, 3)
       .map(function (p) {
-        var tags = Array.isArray(p.tags) && p.tags.length
+        var title =
+          p.title && typeof p.title === "object"
+            ? p.title[state.lang] || p.title.en || p.title.zh || ""
+            : p.title || "";
+        var summary =
+          p.summary && typeof p.summary === "object"
+            ? p.summary[state.lang] || p.summary.en || p.summary.zh || ""
+            : p.summary || "";
+        var rawTags =
+          p.tags && !Array.isArray(p.tags) && typeof p.tags === "object"
+            ? p.tags[state.lang] || p.tags.en || p.tags.zh || []
+            : p.tags;
+        var tags = Array.isArray(rawTags) && rawTags.length
           ? '<ul class="blog-tags">' +
-            p.tags
+            rawTags
               .map(function (tag) {
                 return '<li class="blog-tag">' + escapeHtml(tag) + "</li>";
               })
@@ -1164,8 +1176,8 @@
           '<time class="blog-date" datetime="' + escapeHtml(p.date || "") + '">' +
           escapeHtml(formatBlogDate(p.date)) +
           "</time>" +
-          '<h3 class="blog-card-title">' + escapeHtml(p.title) + "</h3>" +
-          (p.summary ? '<p class="blog-card-summary">' + escapeHtml(p.summary) + "</p>" : "") +
+          '<h3 class="blog-card-title">' + escapeHtml(title) + "</h3>" +
+          (summary ? '<p class="blog-card-summary">' + escapeHtml(summary) + "</p>" : "") +
           tags +
           "</a>"
         );
