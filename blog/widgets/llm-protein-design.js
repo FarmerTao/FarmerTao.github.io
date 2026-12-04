@@ -339,14 +339,14 @@
   /* =========================================================================
      Widget 2: OpenDDE-Harness Interactive Design–Oracle–Reflection Simulator
      ========================================================================= */
-  var BASE_SEQ = ["A", "R", "D", "G", "S", "Y", "G", "S", "D", "Y", "D", "F", "D", "Y"];
-  var RES_NUMS = [96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 110];
+  var BASE_SEQ = ["D", "G", "S", "Y", "G", "S", "D", "Y", "D", "F", "A", "S", "D", "Y"];
+  var RES_NUMS = [98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111];
 
   var CYCLES = [
     {
       step: 0,
       label: { en: "Cycle 0 · Seed", zh: "第 0 轮 · 初始种子" },
-      seq: ["A", "R", "D", "G", "S", "Y", "G", "S", "D", "Y", "D", "F", "D", "Y"],
+      seq: ["D", "G", "S", "Y", "G", "S", "D", "Y", "D", "F", "A", "S", "D", "Y"],
       mutated: {},
       designer: {
         en: "Start from a valid human VHH/VH framework with an unoptimized CDR-H3 scaffold opposite the target's acidic epitope patch.",
@@ -372,9 +372,9 @@
     {
       step: 1,
       label: { en: "Cycle 1 · Charge & Anchor", zh: "第 1 轮 · 电荷互补与锚点" },
-      seq: ["A", "R", "W", "G", "S", "Y", "G", "S", "D", "Y", "D", "F", "K", "Y"],
+      seq: ["W", "G", "S", "Y", "G", "S", "D", "Y", "D", "F", "A", "S", "K", "Y"],
       mutated: {
-        2: { en: "D98W: replaces repulsive Asp with Trp aromatic anchor into pocket.", zh: "D98W：将排斥性天冬氨酸替换为色氨酸，插入疏水口袋形成芳香族锚点。" },
+        0: { en: "D98W: replaces repulsive Asp with Trp aromatic anchor into pocket.", zh: "D98W：将排斥性天冬氨酸替换为色氨酸，插入疏水口袋形成芳香族锚点。" },
         12: { en: "D110K: flips H3 charge to complement the target's acidic patch.", zh: "D110K：反转 CDR-H3 局部电荷，与靶点酸性区域形成静电互补。" }
       },
       designer: {
@@ -401,11 +401,11 @@
     {
       step: 2,
       label: { en: "Cycle 2 · Packing & Reach", zh: "第 2 轮 · 疏水堆积与极性延伸" },
-      seq: ["A", "R", "W", "G", "S", "Y", "G", "S", "L", "Y", "Q", "F", "K", "Y"],
+      seq: ["W", "G", "S", "Y", "G", "S", "L", "Y", "Q", "F", "A", "S", "K", "Y"],
       mutated: {
-        2: { en: "D98W (retained): conserved aromatic anchor across elite lineage.", zh: "D98W（保留）：优势谱系中的保守芳香族锚点。" },
-        8: { en: "D104L: fills the hydrophobic contour flagged in Cycle 1.", zh: "D104L：填补第 1 轮反思指出的疏水界面空腔。" },
-        10: { en: "D106Q: adds polar side-chain reach for two extra H-bonds.", zh: "D106Q：延伸极性侧链，与表位形成额外氢键网络。" },
+        0: { en: "D98W (retained): conserved aromatic anchor across elite lineage.", zh: "D98W（保留）：优势谱系中的保守芳香族锚点。" },
+        6: { en: "D104L: fills the hydrophobic contour flagged in Cycle 1.", zh: "D104L：填补第 1 轮反思指出的疏水界面空腔。" },
+        8: { en: "D106Q: adds polar side-chain reach for two extra H-bonds.", zh: "D106Q：延伸极性侧链，与表位形成额外氢键网络。" },
         12: { en: "D110K (retained): maintains salt bridge to acidic epitope.", zh: "D110K（保留）：维持与酸性表位的盐桥作用。" }
       },
       designer: {
@@ -432,12 +432,12 @@
     {
       step: 3,
       label: { en: "Cycle 3 · Developability Gate", zh: "第 3 轮 · 成药性与隔离复验" },
-      seq: ["A", "R", "W", "G", "S", "Y", "R", "S", "L", "Y", "Q", "F", "K", "Y"],
+      seq: ["W", "G", "S", "Y", "R", "S", "L", "Y", "Q", "F", "A", "S", "K", "Y"],
       mutated: {
-        2: { en: "D98W (retained): core aromatic anchor.", zh: "D98W（保留）：核心芳香族锚点。" },
-        6: { en: "G102R: improves surface solubility & adds an extra H-bond without steric clash.", zh: "G102R：改善表面溶解度与电荷分布，同时无位阻地增加一条界面氢键。" },
-        8: { en: "D104L (retained): tight hydrophobic packing.", zh: "D104L（保留）：紧密疏水堆积。" },
-        10: { en: "D106Q (retained): polar H-bond reach.", zh: "D106Q（保留）：极性氢键延伸。" },
+        0: { en: "D98W (retained): core aromatic anchor.", zh: "D98W（保留）：核心芳香族锚点。" },
+        4: { en: "G102R: improves surface solubility & adds an extra H-bond without steric clash.", zh: "G102R：改善表面溶解度与电荷分布，同时无位阻地增加一条界面氢键。" },
+        6: { en: "D104L (retained): tight hydrophobic packing.", zh: "D104L（保留）：紧密疏水堆积。" },
+        8: { en: "D106Q (retained): polar H-bond reach.", zh: "D106Q（保留）：极性氢键延伸。" },
         12: { en: "D110K (retained): electrostatic complement.", zh: "D110K（保留）：静电互补盐桥。" }
       },
       designer: {
