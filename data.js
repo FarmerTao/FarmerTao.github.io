@@ -104,19 +104,19 @@ window.SITE_DATA = {
       },
       research: {
         heading: "Research",
-        lead: "Current AI for biology directions across structural modeling and scientific agents.",
+        lead: "Current AI for biology directions across foundation models, generative design, and protein reasoning.",
         threads: [
           {
-            title: "Agentic antibody design and benchmarks",
-            body: "Developing OpenDDE-Harness to pair LLM-guided CDR sequence reasoning with OpenDDE structural gates and wet-lab validation, alongside Protea for local multimodal memory and SPR-Bench for deterministic sensorgram evaluation."
+            title: "All-atom biomolecular foundation models",
+            body: "Contributing to OpenDDE v1 and OpenDDE-v2, scaling all-atom co-folding, constraint-conditioned structural modeling, and de novo binder design with closed-loop experimental feedback."
           },
           {
-            title: "Biomolecular world models",
-            body: "Contributing to ODesign, a unified generative world model for fine-grained structural design across protein, nucleic acid, small-molecule ligand, and ion interactions."
+            title: "LLM-driven antibody and protein design",
+            body: "Building agentic workflows such as OpenDDE-Harness alongside unified generative models like ODesign to couple sequence reasoning, 3D structural validation, and multi-modality interaction design."
           },
           {
             title: "Protein language and multimodal reasoning",
-            body: "Exploring architectures such as Evolla to align amino acid sequences, 3D structures, and natural-language reasoning over protein function."
+            body: "Exploring architectures such as Evolla to align amino acid sequences, 3D structural representations, and natural-language reasoning over protein function."
           }
         ]
       },
@@ -222,15 +222,15 @@ window.SITE_DATA = {
       },
       research: {
         heading: "研究方向",
-        lead: "当前围绕生物分子建模与科研智能体展开的核心方向。",
+        lead: "当前围绕生物分子基础模型、生成设计与蛋白质多模态推理展开的核心方向。",
         threads: [
           {
-            title: "智能体抗体设计、实证记忆与基准",
-            body: "参与构建 OpenDDE-Harness，将大模型引导的 CDR 序列推理与 OpenDDE 结构门控及湿实验验证闭环结合；并维护蛋白质智能体本地记忆 Protea 与确定性评测基准 SPR-Bench。"
+            title: "全原子生物分子基础模型与闭环学习",
+            body: "参与 OpenDDE v1 与 OpenDDE-v2 研发，围绕全原子协同折叠、原生距离约束条件建模与从头结合体设计，探索结合湿实验反馈的闭环递归学习。"
           },
           {
-            title: "生物分子相互作用世界模型",
-            body: "参与构建通用生物分子相互作用设计世界模型 ODesign，在蛋白、核酸、小分子配体与离子等跨模态复合物上实现细粒度结构生成控制。"
+            title: "大模型驱动的抗体与蛋白质设计",
+            body: "参与构建 OpenDDE-Harness 科研智能体框架与通用生物分子生成世界模型 ODesign，将大模型序列推理、三维结构门控与跨模态相互作用设计深度结合。"
           },
           {
             title: "蛋白质语言与多模态推理",
