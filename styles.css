@@ -801,6 +801,60 @@ button:focus-visible {
   transform: scale(0.985);
 }
 
+/* GitHub code chip with live star count */
+.action-chip--gh {
+  gap: 7px;
+}
+
+.gh-mark,
+.gh-star-icon {
+  flex-shrink: 0;
+}
+
+.gh-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.gh-stars[hidden] {
+  display: none;
+}
+
+.gh-star-icon {
+  color: #C8962E;
+}
+
+.action-chip--gh .gh-stars {
+  margin-left: 2px;
+  padding-left: 9px;
+  border-left: 1px solid var(--border-light);
+}
+
+.action-chip--gh:hover .gh-stars {
+  color: inherit;
+  border-left-color: rgba(184, 86, 54, 0.3);
+}
+
+.software-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.software-foot .gh-stars {
+  padding: 3px 10px;
+  background-color: var(--g-paper);
+  border: 1px solid var(--border-light);
+  border-radius: 999px;
+}
+
 .bibtex-drawer {
   margin-top: 14px;
   padding: 12px 14px;
