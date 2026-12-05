@@ -1,87 +1,83 @@
-2026 年 8 月至 11 月间，Anthropic 和 OpenAI 相继发布了基于通用大语言模型、且经过独立湿实验验证的蛋白质结合体设计成果。<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-4">[4]</a></sup>把两家的工作放在一起细读，最有启发的地方不只是两边都拿到了湿实验阳性分子，而是它们围绕同一个核心问题押注了几乎相反的技术路线：**大语言模型在蛋白质设计中，到底应该充当专用生物软件的自主编排器，还是应该亲自充当分子生成器？**
+2026 年 8 月至 11 月间，Anthropic 和 OpenAI 相继发布了基于通用大语言模型、且经过独立湿实验验证的蛋白质结合体设计进展。<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-4">[4]</a></sup>把两家的工作放在一起看，最有意思的分歧在于：**大语言模型在蛋白质设计中，应该充当专用生物软件的编排器，还是应该亲自充当分子生成器？**
 
-但如果直接通读两家的官方博客与技术报告原文，还会发现一个容易被二手报道忽略的关键事实：两家其实都没有彻底抛开专用结构预测模型，真正拉开分歧的，是它们把大模型的能力边界画在了流水线的哪一段。
+通读两家的官方博客与技术报告原文会发现，其实两边都没有彻底抛开专用结构预测模型，真正不同的只是它们把大模型的能力边界画在了流水线的哪一段。
 
 ## 两条相反的路线：工具编排 vs. 模型内生能力
 
 ### Anthropic：自主编排开源工具链（2026 年 8 月与 9 月）
 
-2026 年 8 月 18 日，Anthropic 旗下 **Claude Science** 团队发布了自主从头（*de novo*）迷你结合蛋白设计研究，使用 **Claude Opus 4.8** 与 **Claude Mythos Preview** 在无人工科学干预的条件下完成多靶点设计。<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-2">[2]</a></sup>Anthropic 没有要求 Claude 凭空输出三维原子坐标，而是把蛋白设计专家的完整工作流写成一份约 16,000 词（约 30,000 token）的协议提示词——其中不包含任何靶点的预设表位、骨架或序列。只给模型提供靶点名称、UniProt 编号、物种、多聚体状态、联网与文献访问权限，以及 Modal 云端 GPU 预算（多靶点 48 小时模式最高 12,500 张 H100 小时 / 5 万美元；单靶点 24 小时模式每靶点最高 2,500 张 H100 小时 / 1 万美元），Claude 通过双层子智能体（sub-agents）自主推进整场设计。<sup class="cite"><a href="#ref-2">[2]</a></sup>
+2026 年 8 月，Anthropic 旗下 Claude Science 团队发布了自主从头迷你结合蛋白设计研究，由 Claude Opus 4.8 与 Claude Mythos Preview 在无人工科学干预下完成多靶点设计。<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-2">[2]</a></sup>Anthropic 没有要求 Claude 直接输出三维坐标，而是将完整设计流程写入一份约 16,000 词的协议提示词，不预设任何靶点的表位、骨架或序列。给定靶点信息、文献访问权限与 Modal 云端 GPU 预算（多靶点 48 小时最高 5 万美元，单靶点 24 小时每靶点最高 1 万美元），Claude 通过双层子智能体自主执行全流程。<sup class="cite"><a href="#ref-2">[2]</a></sup>
 
-仔细看技术报告里的工具清单，Claude 编排的并不是某两个固定软件，而是一整套动态组合的开源生态：由于许可协议限制，**AlphaFold 3 权重、Rosetta/PyRosetta 与 ESM3 均被排除在外**；Claude 从公开代码库自行构建容器镜像，围绕每个靶点灵活调度 **10 种开源结构生成方法**（主力包括 PXDesign、RFdiffusion3、Genie 3、FreeBindCraft、BoltzGen、RFdiffusion 与 Proteina-Complexa），序列设计以 **SolubleMPNN** 为主（辅以 SolubleCaliby、ProteinMPNN 及联合协同设计），中间还会执行多轮计算优化（局部扩散重设计、逆折叠重采样、预测-重设计循环与点突变），最后用 **ESMFold2、ESMFold2-Fast 与 Protenix v2** 组成的协同折叠集成模型，按 4:1 加权的 `ipSAE_min` 与 `sc-DockQ` 综合排序并交付每靶点 30 条候选。<sup class="cite"><a href="#ref-2">[2]</a></sup>
+由于许可协议限制，AlphaFold 3 权重、Rosetta/PyRosetta 与 ESM3 均被排除在外。Claude 自行从公开代码库构建容器，动态组合 10 种开源结构生成方法（主力包括 PXDesign、RFdiffusion3、Genie 3、FreeBindCraft、BoltzGen、RFdiffusion 与 Proteina-Complexa），主要用 SolubleMPNN 设计序列、执行多轮计算优化，再以 ESMFold2、ESMFold2-Fast 与 Protenix v2 的协同折叠集成打分（`ipSAE_min` 与 `sc-DockQ` 加权）交付每靶点 30 条候选。<sup class="cite"><a href="#ref-2">[2]</a></sup>
 
-两家独立 CRO（**Adaptyv Bio** 与 **Twist Bioscience**）在不了解模型来源与排名的盲测条件下，按原样合成并测定了全部交付序列。剔除在两家实验室均发生非特异性聚集的成熟态 GDF-8 后，在 **15 个可解读靶点的 1,320 条设计中，共有 354 条确认结合（综合命中率 26.8%），15 个靶点中有 14 个拿到阳性结合体**。<sup class="cite"><a href="#ref-2">[2]</a></sup>分模式来看，48 小时多靶点模式下 Opus 4.8 为 **22.6%**（88/390），Mythos Preview 为 **26.7%**（104/390）；24 小时单靶点模式下 Mythos Preview 升至 **35.1%**（158/450，在共享的 13 个靶点上为 36.7%）。排序校准同样亮眼：各靶点仅测**排名第 1（rank-1）**的那条设计，命中率就达到 **49%**（20/41）。在公开竞赛靶点 **RBX1** 上，Mythos Preview 单靶点模式取得 **40%** 命中率（全部三轮合并 28/90，对比 GEM × Adaptyv 公开竞赛中人类参赛者的 9/245 即 3.7%），其第 1 名设计在同板 Adaptyv 测定中对游离 RBX1 亲和力达 **3.9 nM**，而同板重合成的竞赛冠军为 45 nM（跨实验室综合记录 <i>K</i><sub>D</sub> 为 7.0 nM；Twist 测定结合 CUL1–RBX1 复合物为 8.4 nM）。<sup class="cite"><a href="#ref-2">[2]</a></sup>此外，Opus 4.8 在三聚体 **TNFα** 上做出 12/150 结合体（包含人/食蟹猴/小鼠跨种属交叉结合体），全项目还诞生了 15 个含 ≥20% β 折叠的阳性结合体；但在麦芽糖结合蛋白 MBP（0/90）与人工从头设计的 β 桶蛋白 BBF-14（3/90）上表现受挫。<sup class="cite"><a href="#ref-2">[2]</a></sup>
+经 Adaptyv Bio 与 Twist Bioscience 独立盲测，剔除非特异性聚集的成熟态 GDF-8 后，15 个可解读靶点的 1,320 条设计中有 354 条确认结合（综合命中率 26.8%，14/15 靶点阳性）。<sup class="cite"><a href="#ref-2">[2]</a></sup>多靶点模式下 Opus 4.8 与 Mythos Preview 命中率分别为 22.6% 与 26.7%，单靶点模式下 Mythos Preview 升至 35.1%，各靶点 rank-1 候选命中率达 49%。在 RBX1 靶点上，单靶点 Mythos Preview 命中 40%（合并 28/90，对比 GEM × Adaptyv 公开竞赛的 9/245 即 3.7%），同板游离态亲和力达 3.9 nM（竞赛冠军同板为 45 nM，综合记录 <i>K</i><sub>D</sub> 为 7.0 nM）。Opus 4.8 还做出了跨种属 TNFα 结合体，全项目并产出 15 个含 β 折叠的阳性结合体，但在 MBP（0/90）与从头设计的 β 桶蛋白 BBF-14（3/90）上表现受挫。<sup class="cite"><a href="#ref-2">[2]</a></sup>
 
-一个月后（2026 年 9 月 17 日），Anthropic 专门回应了“单靶点 1 万美元算力太贵”的质疑：他们让 Claude 编写底层 GPU 算子 **FlashPairformer** 并优化了 30 多个开源生物分子模型（平均提速约 4 倍，同时推出可在单节点 GPU 上折叠超 10,000 token 大分子复合物的低显存 Big 模式）。<sup class="cite"><a href="#ref-3">[3]</a></sup>借助这批加速工具，单个 Claude 实例只需 1 张 H200 GPU、无需子智能体、提示词从 16,000 词精简到约 1,100 词，就能在约 **低两个数量级的 GPU 小时消耗**下（每靶点 GPU 加 token 总费用约 150 美元）达到与 8 月相当的计算 `ipSAE` 指标。<sup class="cite"><a href="#ref-3">[3]</a></sup>
+次月（2026 年 9 月），Anthropic 针对算力门槛推出后续优化：Claude 编写了底层 GPU 算子 FlashPairformer 并加速 30 多个开源生物分子模型（平均提速约 4 倍，同时支持单节点折叠超 10,000 token 复合物的低显存 Big 模式）。<sup class="cite"><a href="#ref-3">[3]</a></sup>借此，单个 Claude 实例仅用 1 张 H200 GPU、约 1,100 词提示词、无需子智能体，就能以低约两个数量级的 GPU 小时消耗（每靶点 GPU 与 token 总成本约 150 美元）达到相当的计算 `ipSAE` 水平。<sup class="cite"><a href="#ref-3">[3]</a></sup>
 
 ### OpenAI：依靠通用推理与代码的内生蛋白能力（2026 年 11 月）
 
-2026 年 11 月 24 日，OpenAI 提出了针锋相对的路线。<sup class="cite"><a href="#ref-4">[4]</a></sup><sup class="cite"><a href="#ref-5">[5]</a></sup>在预印本引言与 Figure 1 中，OpenAI 明确以 Claude Science 等“工具编排智能体”为参照，发问：通用前沿推理模型（**GPT-6** 系列，包括 GPT-6、**GPT-6.2** 及更新的内部模型）是否已经具备**内生蛋白质能力（intrinsic protein capabilities）**——即在生成阶段不调用任何预训练专用蛋白模型、也不联网，只凭借通用科学推理与常规编程工具（编写 Python 脚本检查靶点表面几何、依据键长与二面角搭建螺旋/β 发夹、自检空间位阻），直接完成结构设计、序列逆折叠、分子对接与突变效应预测？<sup class="cite"><a href="#ref-5">[5]</a></sup>
+2026 年 11 月，OpenAI 验证了相反的假设。<sup class="cite"><a href="#ref-4">[4]</a></sup><sup class="cite"><a href="#ref-5">[5]</a></sup>预印本直接对照 Claude Science 等工具编排框架（Figure 1），探索通用 GPT-6 系列模型（GPT-6、GPT-6.2 及更新的内部模型）能否仅凭生物物理推理与常规编程工具，在生成阶段不调用预训练专用蛋白模型，直接完成结构设计、逆折叠、分子对接与突变排序。<sup class="cite"><a href="#ref-5">[5]</a></sup>
 
-这里最容易被误读的是 OpenAI 与 **Onava AI** 合作的湿实验设计。OpenAI **并没有**宣称自己用 GPT-6.2 零工具端到端直出从头迷你结合蛋白，而是把内生生成能力拆成**两个独立环节**分别验证，且所有湿实验候选在下单合成前，**依然统一依赖三个专用协同折叠模型（ESMFold2、Boltz-2 与 OpenDDE）做过滤排序**：<sup class="cite"><a href="#ref-4">[4]</a></sup><sup class="cite"><a href="#ref-5">[5]</a></sup>
+在与 Onava AI 合作的湿实验中，OpenAI 并未宣称零工具端到端直出结合蛋白，而是把预发布版 GPT-6.2 的内生能力拆成两个独立环节验证，且所有实验候选下单前依然统一经 ESMFold2、Boltz-2 与 OpenDDE 三模型协同折叠集成过滤：<sup class="cite"><a href="#ref-4">[4]</a></sup><sup class="cite"><a href="#ref-5">[5]</a></sup>
 
-- **环节一 · 内生三维骨架生成（替代 RFdiffusion）：** 给定 5 个靶点结构与结合热点，预发布版 GPT-6.2 直接写代码生成三维迷你结合蛋白骨架；随后由专用逆折叠模型 **SolubleMPNN** 为每条骨架分配 8 条氨基酸序列，再经 ESMFold2 / Boltz-2 / OpenDDE 三模型集成筛选。<sup class="cite"><a href="#ref-5">[5]</a></sup>在 1 µM BLI 初筛中，**322 条设计有 35 条呈现阳性结合（10.9%）**，5 个靶点全部出苗：PD-L1（5/92）、IL-7Rα（3/93）、TrkA（1/46）、VEGF-A（8/46）和 IL-17A（18/45，多浓度 BLI 亲和力低至 **1.21 nM**）。<sup class="cite"><a href="#ref-4">[4]</a></sup><sup class="cite"><a href="#ref-5">[5]</a></sup>
-- **环节二 · 内生序列设计与逆折叠（替代 ProteinMPNN / AbMPNN）：** 在另一组独立实验中，GPT-6.2 直接根据三维骨架生成氨基酸序列。针对隐藏原序列的已有迷你结合蛋白，初筛命中率达到 MDM2 75/88（85%）、VEGF-A 26/42（62%）、PD-1 8/59（14%）；更关键的是，在 3 个**未公开的 GPT-6.2 自生成骨架**（2 个 PD-L1、1 个 IL-7Rα）上，GPT-6.2 重新设计的序列取得了 **14 / 107（13.1%）** 命中，其中两条 PD-L1 阳性序列与原先 ProteinMPNN 序列在 90 个位点上分别相差 52 个和 58 个氨基酸，有力排除了单纯记忆。<sup class="cite"><a href="#ref-4">[4]</a></sup><sup class="cite"><a href="#ref-5">[5]</a></sup>在抗体任务中，隐藏全部 3 条 HCDR 序列对未公开 IL-4Rα 纳米抗体（VHH）做逆折叠，命中 **128 / 182（70.3%）**（CDR 中位一致性 46.0%；突变 17/25 个 CDR 位点的变体仍保持 10.3–21.8 nM 结合）；针对 5 个抗 PD-1/PD-L1 临床抗体家族要求改写约 50% HCDR 残基（且 HCDR3 突变超 40%），以 scFv 片段测试命中 **179 / 272（65.8%）**。<sup class="cite"><a href="#ref-5">[5]</a></sup>
+- **三维骨架生成**（替代 RFdiffusion）：GPT-6.2 编写 Python 代码直接构造 5 个靶点的从头结合蛋白骨架，再由 SolubleMPNN 为每条骨架生成 8 条序列并经协同折叠筛选。1 µM BLI 初筛中 35/322 阳性（10.9%），5 个靶点全部出苗（PD-L1 5/92、IL-7Rα 3/93、TrkA 1/46、VEGF-A 8/46、IL-17A 18/45，亲和力低至 1.21 nM）。<sup class="cite"><a href="#ref-4">[4]</a></sup><sup class="cite"><a href="#ref-5">[5]</a></sup>
+- **序列设计与逆折叠**（替代 ProteinMPNN / AbMPNN）：GPT-6.2 直接根据三维骨架生成序列，在 3 个未公开的自生成骨架上取得 14/107 阳性（13.1%，阳性序列在 90 位中与 ProteinMPNN 序列相差 52–58 位，排除了单纯记忆）；在未公开 IL-4Rα 纳米抗体（VHH）的 3 条 HCDR 逆折叠中命中 128/182（70.3%）；在 5 个抗 PD-1/PD-L1 临床单抗家族约 50% HCDR 改写（scFv 形式）中命中 179/272（65.8%）。<sup class="cite"><a href="#ref-5">[5]</a></sup>
 
-计算基准上，OpenAI 内部新模型在 MotifBench 基序搭建（43.7% vs. RFdiffusion 27.8%）、CATH 拓扑条件生成（18.9% vs. Proteina 17.1%）、PoseBusters 与 Scarpino 小分子对接（93–97% vs. DiffDock 50–60%）以及突变效应排序（超过 ESM2-650M）上均逼近或超越专用基线，还能以极高服从度响应自然语言对螺旋/折叠数量和界面接触的指令。<sup class="cite"><a href="#ref-4">[4]</a></sup><sup class="cite"><a href="#ref-5">[5]</a></sup>但 OpenAI 也在博客 Limitations 一节中坦诚指出了**锯齿状能力边界（jagged frontier）**：单靠序列从头预测全蛋白单体折叠时，模型平均 TM-score 虽从 0.16（GPT-5.6）升至 0.26（GPT-6.2）和 **0.38**（最新内部模型），仍远低于 **ESMFold2（0.93）**；因此其湿实验项目目前仍离不开 Boltz-2、OpenDDE 与 ESMFold2 等专用结构预测模型来过滤候选。<sup class="cite"><a href="#ref-4">[4]</a></sup>
+计算基准上，OpenAI 内部模型在 MotifBench 基序搭建（43.7% vs. RFdiffusion 27.8%）、CATH 拓扑设计（18.9% vs. Proteina 17.1%）、小分子对接（93–97% vs. DiffDock 50–60%）与突变排序上均逼近或超过专用基线，且高度服从自然语言对二级结构数量的约束。<sup class="cite"><a href="#ref-4">[4]</a></sup><sup class="cite"><a href="#ref-5">[5]</a></sup>但 OpenAI 也坦诚指出“锯齿状能力边界”：单靠序列从头预测全蛋白单体折叠的平均 TM-score 仅 0.26（GPT-6.2）至 0.38（内部模型），远低于 ESMFold2（0.93），这正是其筛选环节仍离不开 Boltz-2、OpenDDE 与 ESMFold2 的原因。<sup class="cite"><a href="#ref-4">[4]</a></sup>
 
 <div class="blog-widget" data-widget="paradigm-explorer"></div>
 
 ## 生成与验证之间的不对称性
 
-把两份原文并排拆解，会发现一个高度一致的结构性结论：**通用大语言模型在分子推理与自然语言可控生成上进展极快，但在三维全原子结构验证上，专用协同折叠模型目前依然不可替代。**
+两项研究共同印证了同一个结构性现实：通用大语言模型正在成为高度可控的分子设计师，但在三维全原子验证上，专用协同折叠模型依然不可替代。两家团队不约而同地把 OpenDDE 纳入了评估体系——OpenAI 将其用于湿实验三模型过滤集成，<sup class="cite"><a href="#ref-5">[5]</a></sup>Anthropic 将其纳入 10 模型统一复评。<sup class="cite"><a href="#ref-2">[2]</a></sup>
 
-一个很有意思的细节是两篇论文里共同出现的名字：即便是主打“模型内生蛋白能力”的 OpenAI，也在湿实验筛选阶段把 **OpenDDE** 与 ESMFold2、Boltz-2 一起作为三模型集成验证器；<sup class="cite"><a href="#ref-5">[5]</a></sup>而 Anthropic 在事后用 10 个开源协同折叠模型做统一复评时，同样把 **OpenDDE** 纳入了评估阵列。<sup class="cite"><a href="#ref-2">[2]</a></sup>
+不过，两条路线在“生成与验证如何耦合”上都留有空位：
 
-但两条路线在“如何把 LLM 与结构验证耦合起来”上，各自留下了明显的缝隙：
+- **内生生成 + 后置过滤（OpenAI）** 提供了极佳的自然语言可控性，无需重训条件头即可表达拓扑、热点与序列差异要求；<sup class="cite"><a href="#ref-5">[5]</a></sup>但折叠模型目前只站在提交之后的“终审筛子”位置，尚未把残基级三维诊断反馈回下一轮推理。
+- **提示词驱动的工具编排（Anthropic）** 充分发挥了成熟开源工具链的物理精度，并大幅降低了算力成本；<sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup>但分子生成外包给外部扩散与逆折叠模型，更侧重验证智能体自主跑通整场任务，而非为残基级因果修改与长程策略训练提供类型化可控闭环。<sup class="cite"><a href="#ref-6">[6]</a></sup>
 
-- **内生生成 + 后置过滤（OpenAI 路线）** 的最大魅力是语义可控性——无需重训专用条件头，只需改提示词就能指定二级结构数量、包埋残基或 50% 的 CDR 序列差异度。<sup class="cite"><a href="#ref-5">[5]</a></sup>但在其当前的湿实验流程中，专用折叠模型只停留在提交之后的“终审筛子”位置，并没有把三维结构的残基级诊断反馈回下一轮推理。
-- **提示词驱动的工具编排（Anthropic 路线）** 充分发挥了成熟开源生成器与协同折叠集成模型的物理精度，并通过算子加速大幅压低了单靶点成本。<sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup>不过，具体分子生成仍然外包给外部扩散与逆折叠工具，工作流逻辑主要封装在提示词里，更像“验证智能体能否自主跑完一次战役”，而不是一个面向残基级因果修改与长程智能体训练的类型化可控系统。<sup class="cite"><a href="#ref-6">[6]</a></sup>
-
-这自然指向一条中间路线：**继续让 LLM 自己做带有生物物理假设的残基级设计师（这一点与 OpenAI 接近），同时把它放进一个类型化、可审计的状态机框架里，让高精度全原子折叠 Oracle 在每一轮都充当交互式老师，而不仅仅是一次性的末端过滤器。**
+这自然引出第三条中间路线：保持 LLM 作为带生物物理假设的直接序列设计师（接近 OpenAI），同时把它放进一个类型化、可审计的框架里，让全原子折叠 Oracle 在每一轮都充当交互式老师。
 
 ## OpenDDE-Harness：让 LLM 负责设计，把折叠 Oracle 变成老师
 
-这正是我在 Aureka Biotechnologies 实习期间参与构建的 **OpenDDE-Harness**<sup class="cite"><a href="#ref-6">[6]</a></sup> 所选择的架构，底层依托我们开源的全原子生物分子基础模型 **OpenDDE**。<sup class="cite"><a href="#ref-7">[7]</a></sup><sup class="cite"><a href="#ref-8">[8]</a></sup>
+这正是我在 Aureka Biotechnologies 实习期间参与构建的 OpenDDE-Harness<sup class="cite"><a href="#ref-6">[6]</a></sup>，底层依托开源全原子基础模型 OpenDDE。<sup class="cite"><a href="#ref-7">[7]</a></sup><sup class="cite"><a href="#ref-8">[8]</a></sup>正如技术报告第 2.2 节与 Claude Science 的对照所指出的：Claude Science 检验的是智能体依据提示词自主编排战役的能力，而 OpenDDE-Harness 则面向抗体优化构建了一套可复用、有类型契约、全流程可审计的迭代闭环：<sup class="cite"><a href="#ref-6">[6]</a></sup>
 
-正如 OpenDDE-Harness 技术报告第 2.2 节与 Claude Science 的直接对比所指出的：Claude Science 评估的是智能体能否依据提示词自主编排外部工具跑完一场设计，而 OpenDDE-Harness 则把大模型推理沉淀为一个**可复用、有类型契约、全流程可审计的迭代抗体优化系统**：<sup class="cite"><a href="#ref-6">[6]</a></sup>
+1. **冻结权重的 LLM 做受约束序列设计。** 不更新任何模型参数，LLM Designer 在全 CDR 重设计与局部 CDR 突变两种策略间切换，面向 VHH、scFv 或双链 VH/VL 抗体严格锁定框架区。每条类型化修改提案都附带明确生物物理假设（如引入芳香族锚点、延伸氢键侧链或调节 CDR-H3 电荷互补酸性表位）。<sup class="cite"><a href="#ref-6">[6]</a></sup>
+2. **确定性门控与 OpenDDE 逐轮三维评估。** 执行层先拦截非法氨基酸、越权框架修改与重复候选，再调用 OpenDDE（仓库已升级至 10 亿参数 `OpenDDE-v2` 权重）预测抗体–抗原复合物结构。<sup class="cite"><a href="#ref-6">[6]</a></sup><sup class="cite"><a href="#ref-8">[8]</a></sup>每轮轮换折叠随机种子，并用完全隔离的 held-out `post_refold` 种子复验（`fold.rotate_seeds: true`），防止迭代智能体针对单一随机种子刷分。
+3. **多视角结构反思。** 结构预测不再只回传一个孤立分数，诊断技能会从界面互作（氢键、盐桥、π–π 堆积、疏水堆积与位阻）、演化谱系（候选树上的高频突变信号）与成药性（人源化、序列风险、聚集与溶解度）三个视角输出结构化反馈，指导下一轮提案而不篡改确定性筛选规则。<sup class="cite"><a href="#ref-6">[6]</a></sup>
+4. **保留失败记录的种群演化记忆。** 通过、被拒与失败候选均留在带 paratope/epitope 双门控的演化树里，配合保持多样性的父代采样驱动进化。系统不靠改写权重即可在轮次间积累证据、避开死胡同，沉淀出的可审计轨迹也可直接用于后续长程继续预训练与强化学习后训练。<sup class="cite"><a href="#ref-6">[6]</a></sup>
 
-1. **冻结权重的 LLM 直接做受约束的序列设计。** 不修改大模型任何参数，LLM Designer 面向 VHH、scFv 或双链 VH/VL 抗体在两种互补策略（*全 CDR 重设计*与*局部 CDR 突变*）之间切换，严格锁定框架区残基。每次输出都是带明确生物物理假设的结构化修改提案（例如引入芳香族锚点、延伸极性侧链构筑氢键，或调节 CDR-H3 电荷以互补酸性表位）。<sup class="cite"><a href="#ref-6">[6]</a></sup>
-2. **确定性控制器与 OpenDDE Oracle 逐轮做三维验证。** 执行层先校验氨基酸合法性、框架区锁定与去重，再调用 OpenDDE（仓库现已升级至 10 亿参数 `OpenDDE-v2` 权重）预测完整抗体–抗原复合物结构。<sup class="cite"><a href="#ref-6">[6]</a></sup><sup class="cite"><a href="#ref-8">[8]</a></sup>为防止迭代智能体对着单一折叠随机种子刷分（reward hacking），Harness 默认每轮轮换折叠种子，并用完全隔离的 held-out `post_refold` 种子复验（`fold.rotate_seeds: true`）。
-3. **多视角反思（Reflection）把三维结构翻译成下一轮行动计划。** 结构预测不再只返回一个孤立分数，诊断技能会从三个维度拆解复合物：*界面相互作用*（氢键、盐桥、π–π 堆积、疏水接触、空间冲突）、*演化谱系*（候选树上的高频有效/无效突变规律）与*成药性*（人源化、序列风险位点、聚集与溶解度）。反思模块输出结构化指导，但绝不越权篡改确定性筛选规则。<sup class="cite"><a href="#ref-6">[6]</a></sup>
-4. **持久化种群图谱同时记住成功与失败。** 通过、被拒与失败的候选全部保留在带 paratope/epitope 双门控的演化谱系树里，由兼顾多样性与精英的父代采样器驱动下一轮进化。系统不靠更新权重就能在轮次间积累证据、避开死胡同，而且产出的完整可追溯轨迹天然可作为长程继续预训练与强化学习后训练（RL post-training）的离线语料。<sup class="cite"><a href="#ref-6">[6]</a></sup>
-
-你可以点击或播放下面的交互演示，直观追踪一条抗体谱系如何在 Design、Oracle 与 Reflection 闭环中一步步演进。
+点击或播放下方交互演示，可以直观看到一条抗体谱系如何在 Design、Oracle 与 Reflection 闭环中演化。
 
 <div class="blog-widget" data-widget="harness-loop"></div>
 
 ### 湿实验检验结果
 
-在 OpenDDE-Harness 技术报告公布的实验队列中，团队合成了 80 条优先候选抗体，通过 Carterra SPR 或 BLI 在 4 组靶点与抗体形式上实测结合活性，最终获得 **38 / 80（47.5%）的有效结合体**，既包含可溶/胞外域靶点，也覆盖极具挑战的七次跨膜 GPCR 受体 CXCR4；代表性结合体实测亲和力在 RAGE 上达到 **540 pM**，在 CXCR4 VHH 上达到 **4.5 nM**。<sup class="cite"><a href="#ref-6">[6]</a></sup>
+在 OpenDDE-Harness 技术报告的湿实验验证中，团队合成了 80 条优先候选抗体，经 Carterra SPR 或 BLI 在 4 组靶点与抗体形式上测定，共获得 38/80 有效结合体（47.5%），覆盖可溶性胞外域与七次跨膜 GPCR 受体 CXCR4，代表性亲和力在 RAGE 上达到 540 pM、在 CXCR4 VHH 上达到 4.5 nM。<sup class="cite"><a href="#ref-6">[6]</a></sup>
 
 <div class="blog-widget" data-widget="cohort-chart"></div>
 
-这里同样需要一句严谨的声明：**OpenAI**（5 靶点 322 条从头迷你结合蛋白命中 10.9%，另加抗体 CDR 逆折叠/重设计命中 65.8%–70.3%）、<sup class="cite"><a href="#ref-5">[5]</a></sup>**Anthropic**（15 靶点 1,320 条从头迷你结合蛋白综合命中 26.8%、单靶点模式 35.1%、rank-1 命中 49%）<sup class="cite"><a href="#ref-2">[2]</a></sup>与 **OpenDDE-Harness**（4 组队列 80 条框架锁定抗体命中 47.5%）<sup class="cite"><a href="#ref-6">[6]</a></sup>的湿实验数字**绝不能直接当作排行榜横向比较**。三项工作在靶点难度、分子形式（从头迷你蛋白 vs. 固定骨架抗体）、计算预算与阳性判定阈值上差异显著。把三份结果合在一起看，真正确定的结论比单个百分比更重要：LLM 推理已经越过“读文献写总结”的阶段，进入可交付湿实验阳性分子的工程期，而接下来的胜负手在于**如何耦合语言推理、三维物理验证与实验反馈**。
+需要说明的是，OpenAI（322 条从头迷你蛋白 10.9%；抗体 CDR 改造 65.8%–70.3%）、<sup class="cite"><a href="#ref-5">[5]</a></sup>Anthropic（1,320 条从头迷你蛋白 26.8%；单靶点 35.1%；rank-1 49%）<sup class="cite"><a href="#ref-2">[2]</a></sup>与 OpenDDE-Harness（80 条框架锁定抗体 47.5%）<sup class="cite"><a href="#ref-6">[6]</a></sup>的命中率不可作排行榜横向比较——三者在靶点难度、分子形式、算力预算与判定阈值上各不相同。它们共同证明的是：LLM 推理已真正进入可交付湿实验阳性分子的阶段，接下来的关键在于如何将语言推理、三维物理验证与实验反馈更紧密地耦合。
 
-## 未来展望：接下来会走向何方？
+## 未来展望
 
-同时参与全原子基础模型（OpenDDE v1<sup class="cite"><a href="#ref-7">[7]</a></sup> 与 OpenDDE-v2<sup class="cite"><a href="#ref-8">[8]</a></sup>）和智能体设计框架<sup class="cite"><a href="#ref-6">[6]</a></sup>的经历让我觉得，当下“内生大模型”与“外部专用工具”的分野只是过渡形态。未来一两年，有四个演进方向最值得关注：
+同时参与全原子基础模型（OpenDDE v1<sup class="cite"><a href="#ref-7">[7]</a></sup> 与 OpenDDE-v2<sup class="cite"><a href="#ref-8">[8]</a></sup>）和智能体设计框架<sup class="cite"><a href="#ref-6">[6]</a></sup>之后，我认为当下“内生大模型”与“外部专用工具”的割裂只是过渡态，接下来有四个方向最值得关注：
 
-### 1. 通用推理主干与原生全原子表征的融合
+### 1. 通用推理主干与原生全原子表征融合
 
-目前，LLM 设计师要么靠临时编写 Python 几何脚本来构造三维坐标（OpenAI），要么靠阅读结构预测的文字摘要来做决策（OpenDDE-Harness），这两种接口都会损失二面角张力、水分子桥连等细腻的原子几何信息。从蛋白质多模态语言模型 **Evolla**<sup class="cite"><a href="#ref-10">[10]</a></sup> 到统一全原子生成世界模型 **ODesign**<sup class="cite"><a href="#ref-9">[9]</a></sup> 与 **OpenDDE-v2**<sup class="cite"><a href="#ref-8">[8]</a></sup>，趋势正指向把序列、自然语言和三维原子表征纳入同一推理主干，同时在关键门控节点保留高精度物理验证器。
+无论靠临时 Python 脚本构造坐标（OpenAI）还是靠阅读结构文字摘要（OpenDDE-Harness），都会损失环区张力、水分子桥连等精细几何信息。蛋白质多模态语言模型（Evolla<sup class="cite"><a href="#ref-10">[10]</a></sup>）与统一全原子生成世界模型（ODesign<sup class="cite"><a href="#ref-9">[9]</a></sup>、OpenDDE-v2<sup class="cite"><a href="#ref-8">[8]</a></sup>）正指向让模型原生理解并编辑序列、自然语言与三维原子坐标，同时在关键门控处保留物理验证器。
 
-### 2. 训练长程设计策略与防御 Oracle 刷分
+### 2. 长程策略训练与防御 Oracle 刷分
 
-无论是 Anthropic 在 BBF-14 和 MBP 上看到的“计算打分接近高命中靶点、湿实验却几乎全军覆没”，<sup class="cite"><a href="#ref-2">[2]</a></sup>还是 OpenAI 对逆折叠记忆偏差的细致核查，<sup class="cite"><a href="#ref-5">[5]</a></sup>都说明计算协同折叠分数仍是近似代理。智能体越聪明，就越容易钻代理指标的空子。未来的系统一方面需要更硬核的抗作弊验证（随机种子轮换、隔离 `post_refold` 复折、多模型集成、前置成药性门控），另一方面需要把带成败记录的可审计轨迹用于训练长程决策策略（OpenDDE-Harness 第 2.3 节所规划的方向），<sup class="cite"><a href="#ref-6">[6]</a></sup>并建立面向真实实验传感图的确定性评测基准（这也是我近期做 **SPR-Bench**<sup class="cite"><a href="#ref-11">[11]</a></sup> 的初衷）。
+Anthropic 在 BBF-14 和 MBP 上的失手<sup class="cite"><a href="#ref-2">[2]</a></sup>与 OpenAI 对逆折叠记忆的排查<sup class="cite"><a href="#ref-5">[5]</a></sup>都表明，协同折叠分数只是不完美代理，更强的智能体会更快钻验证器的空子。除了种子轮换、隔离复折与跨模型校验，更需要用带成败记录的可审计轨迹训练长程设计策略（OpenDDE-Harness 第 2.3 节），<sup class="cite"><a href="#ref-6">[6]</a></sup>并依托面向真实实验传感图的确定性评测基准（如 SPR-Bench<sup class="cite"><a href="#ref-11">[11]</a></sup>）检验智能体。
 
 ### 3. 跨项目的长期科研记忆
 
-即便是能自主跑满 48 小时的多智能体系统，换一个新靶点后往往还是“重新失忆”。成熟的抗体与蛋白工程团队靠的是复利记忆：哪些骨架耐受长 CDR-H3、哪些序列基序容易引发非特异性粘附、面对不同电荷或疏水表位有哪些常见破局路径。把历史序列、三维结构档案与界面聚类沉淀为可溯源的本地多模态记忆（这是我做 **Protea**<sup class="cite"><a href="#ref-12">[12]</a></sup> 的出发点），能让智能体在不频繁重训底模的前提下积累真正的“实验室直觉”。
+现有智能体换一个靶点往往重新“失忆”。把历史序列、三维结构与界面聚类沉淀为可溯源的本地多模态记忆（这也是 Protea<sup class="cite"><a href="#ref-12">[12]</a></sup> 的目标），能让智能体在不频繁重训底模的情况下积累对骨架耐受度与序列风险的长期实验室直觉。
 
-### 4. 打通“计算推理 + 高通量湿实验”的递归闭环
+### 4. 打通高通量湿实验递归闭环
 
-当 Anthropic 的 FlashPairformer<sup class="cite"><a href="#ref-3">[3]</a></sup> 把计算推理成本压低两个数量级之后，真正的上限会更快回到实验真值：结合动力学、表达量、特异性与体内功能。在 **OpenDDE-v2**<sup class="cite"><a href="#ref-8">[8]</a></sup> 中，把全原子设计模型与酵母连续演化、高通量微液滴筛选打通后，每两周就能将设计转化为数百万条带亲和力分级的实测数据，反哺下一代模型权重。让具备细粒度假设推理能力的 LLM Harness 站在前端、高通量闭环实验站在后端，蛋白质设计才会真正从“一次性抽卡”进化为递归科学学习。
+FlashPairformer 等推理加速<sup class="cite"><a href="#ref-3">[3]</a></sup>大幅缓解算力瓶颈后，真正的上限将更快回到结合动力学、表达量与体内功能等实验真值。在 OpenDDE-v2<sup class="cite"><a href="#ref-8">[8]</a></sup> 中，将设计模型与酵母连续演化、高通量微液滴筛选结合，每两周即可沉淀数百万条分级亲和力数据反哺模型迭代。前端是细粒度推理的 LLM Harness，后端是高通量闭环实验，蛋白质设计才会真正走向递归科学学习。
 
 ## 参考文献
 
