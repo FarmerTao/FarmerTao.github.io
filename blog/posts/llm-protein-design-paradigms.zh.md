@@ -51,6 +51,10 @@
 
 <div class="blog-widget" data-widget="harness-loop"></div>
 
+这些逐轮序列突变最终如何在三维结构上体现出来？OpenDDE-Harness 技术报告第 3.2 节记录了一条针对七次跨膜受体 CXCR4 的 112 轮 VHH 演化谱系。<sup class="cite"><a href="#ref-6">[6]</a></sup>对比第 1 轮初始候选与第 112 轮精修结构可以看到，VHH 的 CDR 环从胞外环边缘的松散接触一步步深入跨膜口袋内部，预测界面氢键从 8 条增至 14 条、新增 1 个盐桥，种群中 `ipTM ≥ 0.80` 的候选比例也从早期的 29% 提升至后期的 82%。<sup class="cite"><a href="#ref-6">[6]</a></sup>
+
+<div class="blog-widget" data-widget="structure-evolution"></div>
+
 ### 湿实验检验结果
 
 在 OpenDDE-Harness 技术报告的湿实验验证中，团队合成了 80 条优先候选抗体，经 Carterra SPR 或 BLI 在 4 组靶点与抗体形式上测定，共获得 38/80 有效结合体（47.5%），覆盖可溶性胞外域与七次跨膜 GPCR 受体 CXCR4，代表性亲和力在 RAGE 上达到 540 pM、在 CXCR4 VHH 上达到 4.5 nM。<sup class="cite"><a href="#ref-6">[6]</a></sup>

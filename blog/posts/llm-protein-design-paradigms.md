@@ -51,6 +51,10 @@ Step through the interactive walkthrough below to trace one antibody lineage acr
 
 <div class="blog-widget" data-widget="harness-loop"></div>
 
+What do those residue edits actually do to the 3D complex? Section 3.2 of the OpenDDE-Harness report tracks a 112-cycle VHH campaign against the multi-pass GPCR CXCR4.<sup class="cite"><a href="#ref-6">[6]</a></sup> Comparing the initial candidate with cycle 112 shows the structural shift clearly: the VHH CDR loop moves from loose contact at the extracellular rim deep into the transmembrane pocket, increasing predicted hydrogen bonds from 8 to 14, establishing a new salt bridge (0 to 1), and lifting the candidate fraction with `ipTM ≥ 0.80` from 29% to 82%.<sup class="cite"><a href="#ref-6">[6]</a></sup>
+
+<div class="blog-widget" data-widget="structure-evolution"></div>
+
 ### Wet-Lab Validation
 
 In the experimental campaign reported in the OpenDDE-Harness technical report, 80 prioritized antibody designs were synthesized and measured by Carterra SPR or BLI across four target–format cohorts.<sup class="cite"><a href="#ref-6">[6]</a></sup> Overall, 38 of 80 designs bound their targets (47.5%), spanning soluble ectodomains and a multi-pass GPCR membrane protein (CXCR4), with representative affinities reaching 540 pM on RAGE and 4.5 nM on CXCR4 VHH.<sup class="cite"><a href="#ref-6">[6]</a></sup>

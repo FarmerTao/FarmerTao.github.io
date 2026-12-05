@@ -830,7 +830,331 @@
   }
 
   /* =========================================================================
-     Widget 3: OpenDDE-Harness Wet-Lab Cohort Dot Matrix (38 / 80)
+     Widget 3: Real 3D Structural Evolution on CXCR4 (Figure 4, Initial vs. Cycle 112)
+     ========================================================================= */
+  function mountStructureEvolution(container, lang) {
+    var mode = "compare"; // "compare" | "morph" | "modes"
+    var morphPct = 100;
+    var playTimer = null;
+
+    var L =
+      lang === "zh"
+        ? {
+            kicker: "真实三维结构演化 · CXCR4 VHH 谱系（第 1 轮 → 第 112 轮）",
+            sub: "对比突变优化前后 OpenDDE 预测的抗体–GPCR 复合物与结合口袋界面变化，观察 CDR 环如何从浅表接触深入跨膜口袋并建立氢键与盐桥网络。",
+            tabCompare: "突变前后对比",
+            tabMorph: "动态滑块切换",
+            tabModes: "4 种结合模式",
+            initBadge: "初始候选 · 第 1 轮",
+            initTag: "浅表接触",
+            initDesc: "VHH 仅浅层停留在 CXCR4 胞外环上方，口袋内部空隙明显、未形成盐桥。",
+            c112Badge: "第 112 轮 · 精修谱系",
+            c112Tag: "深入跨膜口袋",
+            c112Desc: "CDR 环深入跨膜口袋核心，形成密集青色氢键网络与新增橙色盐桥。",
+            legVhh: "VHH 纳米抗体",
+            legTarget: "CXCR4 受体",
+            legHbond: "氢键",
+            legSalt: "盐桥",
+            legEpitope: "表位残基",
+            hbonds: "界面氢键",
+            salts: "界面盐桥",
+            hydro: "疏水接触",
+            arom: "芳香互作",
+            popLabel: "种群高置信比例（ipTM ≥ 0.80）",
+            early: "早期 (0–37)",
+            mid: "中期 (38–74)",
+            late: "后期 (75–112)",
+            parentMeta: "代表父代：ipTM 0.936 · pLDDT 0.891 · 后代实测 KD = 4.49 nM",
+            morphStart: "第 1 轮（初始）",
+            morphEnd: "第 112 轮（突变后）",
+            morphHint: "拖动滑块或点击按钮，在初始与第 112 轮三维界面之间平滑切换。",
+            play: "自动对比",
+            pause: "暂停",
+            fullLabel: "全复合物姿态",
+            zoomLabel: "结合口袋放大视图",
+            modesDesc: "多样性保持采样让 OpenDDE-Harness 在七次跨膜受体 CXCR4 上探索出 4 种不同对接朝向的 VHH 结合模式，而非过早坍缩到单一克隆。",
+            note: "图源：OpenDDE-Harness 技术报告 Figure 4（第 3.2 节）。三维结构与互作计数为 OpenDDE 预测值；4.49 nM 结合亲和力由 Carterra SPR 测自该谱系经 SolubleMPNN 精修的后代序列。"
+          }
+        : {
+            kicker: "3D Structural Evolution · CXCR4 VHH Lineage (Cycle 1 → Cycle 112)",
+            sub: "Compare OpenDDE-predicted antibody–GPCR complexes before and after iterative mutation: watch the VHH CDR loop move from shallow rim contact deep into the transmembrane pocket.",
+            tabCompare: "Before vs. After",
+            tabMorph: "Interactive Slider",
+            tabModes: "4 Binding Modes",
+            initBadge: "Initial · Cycle 1",
+            initTag: "Shallow contact",
+            initDesc: "VHH sits loosely atop CXCR4 extracellular loops with an open pocket gap and 0 salt bridges.",
+            c112Badge: "Cycle 112 · Refined",
+            c112Tag: "Deep pocket lock",
+            c112Desc: "CDR loop dives deep into the transmembrane pocket, locking in dense cyan H-bonds and an orange salt bridge.",
+            legVhh: "VHH design",
+            legTarget: "CXCR4 GPCR",
+            legHbond: "Hydrogen bonds",
+            legSalt: "Salt bridge",
+            legEpitope: "Epitope residues",
+            hbonds: "H-bonds",
+            salts: "Salt bridges",
+            hydro: "Hydrophobic",
+            arom: "Aromatic",
+            popLabel: "Population share with ipTM ≥ 0.80",
+            early: "Early (0–37)",
+            mid: "Mid (38–74)",
+            late: "Late (75–112)",
+            parentMeta: "Selected parent: ipTM 0.936 · pLDDT 0.891 · Refined descendant KD = 4.49 nM",
+            morphStart: "Cycle 1 (Initial)",
+            morphEnd: "Cycle 112 (Refined)",
+            morphHint: "Drag the slider or use the toggle buttons to cross-fade between Initial and Cycle 112 predicted structures.",
+            play: "Auto-compare",
+            pause: "Pause",
+            fullLabel: "Full complex pose",
+            zoomLabel: "Binding pocket zoom",
+            modesDesc: "Diversity-preserving parent sampling explores four distinct VHH docking orientations across the CXCR4 extracellular surface rather than collapsing onto a single binding mode.",
+            note: "Source: OpenDDE-Harness technical report, Figure 4 (Section 3.2). Complexes and contacts are OpenDDE predictions; experimental affinity (KD = 4.49 nM by Carterra SPR) was measured on a SolubleMPNN-refined descendant."
+          };
+
+    var DELTAS = [
+      { key: "hbonds", label: L.hbonds, v0: 8, v1: 14, max: 16, delta: "+6", tone: "cyan" },
+      { key: "salts", label: L.salts, v0: 0, v1: 1, max: 2, delta: "+1", tone: "amber" },
+      { key: "hydro", label: L.hydro, v0: 8, v1: 12, max: 16, delta: "+4", tone: "acc" },
+      { key: "arom", label: L.arom, v0: 1, v1: 4, max: 6, delta: "+3", tone: "acc" }
+    ];
+
+    function stopPlay() {
+      if (playTimer !== null) {
+        window.clearInterval(playTimer);
+        playTimer = null;
+      }
+    }
+
+    function updateMorphVisuals() {
+      var t = morphPct / 100;
+      var c112Els = container.querySelectorAll("[data-morph-c112]");
+      for (var i = 0; i < c112Els.length; i++) {
+        c112Els[i].style.opacity = t.toFixed(3);
+      }
+      var initEls = container.querySelectorAll("[data-morph-init]");
+      for (var j = 0; j < initEls.length; j++) {
+        initEls[j].style.opacity = (1 - t * 0.85).toFixed(3);
+      }
+      var slider = container.querySelector("[data-morph-slider]");
+      if (slider && Number(slider.value) !== morphPct) slider.value = String(morphPct);
+
+      var pctLabel = container.querySelector("[data-morph-stage]");
+      if (pctLabel) {
+        pctLabel.textContent = t < 0.35 ? L.initBadge : t > 0.65 ? L.c112Badge : L.morphStart + " → " + L.morphEnd;
+      }
+      var descEl = container.querySelector("[data-morph-desc]");
+      if (descEl) {
+        descEl.textContent = t < 0.5 ? L.initDesc : L.c112Desc;
+      }
+
+      DELTAS.forEach(function (d) {
+        var cur = Math.round(d.v0 + (d.v1 - d.v0) * t);
+        var valEl = container.querySelector('[data-morph-val="' + d.key + '"]');
+        var barEl = container.querySelector('[data-morph-bar="' + d.key + '"]');
+        if (valEl) valEl.textContent = String(cur);
+        if (barEl) barEl.style.width = Math.max(6, Math.round((cur / d.max) * 100)) + "%";
+      });
+    }
+
+    function renderLegend(includeEpitope) {
+      return (
+        '<div class="bw-se-legend">' +
+        '<span><i class="bw-swatch bw-swatch--vhh"></i>' + esc(L.legVhh) + "</span>" +
+        '<span><i class="bw-swatch bw-swatch--target"></i>' + esc(L.legTarget) + "</span>" +
+        (includeEpitope
+          ? '<span><i class="bw-swatch bw-swatch--epitope"></i>' + esc(L.legEpitope) + "</span>"
+          : '<span><i class="bw-swatch bw-swatch--hbond"></i>' + esc(L.legHbond) + "</span>" +
+            '<span><i class="bw-swatch bw-swatch--salt"></i>' + esc(L.legSalt) + "</span>") +
+        "</div>"
+      );
+    }
+
+    function renderCompareBody() {
+      var deltaCards = DELTAS.map(function (d) {
+        return (
+          '<div class="bw-se-delta">' +
+          '<span class="bw-se-delta-k">' + esc(d.label) + "</span>" +
+          '<div class="bw-se-delta-row">' +
+          '<span class="bw-se-delta-v">' + d.v0 + " → " + d.v1 + "</span>" +
+          '<span class="bw-se-delta-pill bw-se-delta-pill--' + d.tone + '">' + esc(d.delta) + "</span>" +
+          "</div>" +
+          "</div>"
+        );
+      }).join("");
+
+      return (
+        '<div class="bw-se-grid">' +
+        '<div class="bw-se-panel">' +
+        '<div class="bw-se-panel-head">' +
+        '<span class="bw-se-pill">' + esc(L.initBadge) + "</span>" +
+        '<span class="bw-se-tag">' + esc(L.initTag) + "</span>" +
+        "</div>" +
+        '<div class="bw-se-stage">' +
+        '<div class="bw-se-complex"><img src="../assets/blog/cxcr4-initial-complex.jpg" alt="Initial VHH-CXCR4 predicted complex" loading="lazy"></div>' +
+        '<div class="bw-se-zoom"><img src="../assets/blog/cxcr4-initial-interface.jpg" alt="Initial VHH-CXCR4 binding interface zoom" loading="lazy"></div>' +
+        "</div>" +
+        '<p class="bw-se-desc">' + esc(L.initDesc) + "</p>" +
+        "</div>" +
+        '<div class="bw-se-panel bw-se-panel--refined">' +
+        '<div class="bw-se-panel-head">' +
+        '<span class="bw-se-pill bw-se-pill--acc">' + esc(L.c112Badge) + "</span>" +
+        '<span class="bw-se-tag bw-se-tag--acc">' + esc(L.c112Tag) + "</span>" +
+        "</div>" +
+        '<div class="bw-se-stage">' +
+        '<div class="bw-se-complex"><img src="../assets/blog/cxcr4-c112-complex.jpg" alt="Cycle 112 VHH-CXCR4 predicted complex" loading="lazy"></div>' +
+        '<div class="bw-se-zoom"><img src="../assets/blog/cxcr4-c112-interface.jpg" alt="Cycle 112 VHH-CXCR4 binding interface zoom showing hydrogen bonds and salt bridge" loading="lazy"></div>' +
+        "</div>" +
+        '<p class="bw-se-desc">' + esc(L.c112Desc) + "</p>" +
+        "</div>" +
+        "</div>" +
+        renderLegend(false) +
+        '<div class="bw-se-deltas">' + deltaCards + "</div>" +
+        '<div class="bw-se-pop">' +
+        '<div class="bw-se-pop-head">' +
+        '<span>' + esc(L.popLabel) + "</span>" +
+        '<span class="bw-mono">' + esc(L.early) + ": 29% → " + esc(L.mid) + ": 73% → " + esc(L.late) + ": 82%</span>" +
+        "</div>" +
+        '<div class="bw-se-pop-meta">' + esc(L.parentMeta) + "</div>" +
+        "</div>"
+      );
+    }
+
+    function renderMorphBody() {
+      var bars = DELTAS.map(function (d) {
+        return (
+          '<div class="bw-bar-row">' +
+          '<div class="bw-bar-head"><span>' + esc(d.label) + '</span><span class="bw-mono" data-morph-val="' + d.key + '">' + d.v1 + "</span></div>" +
+          '<div class="bw-bar-track"><div class="bw-bar-fill bw-bar-fill--' + d.tone + '" data-morph-bar="' + d.key + '" style="width:50%"></div></div>' +
+          "</div>"
+        );
+      }).join("");
+
+      return (
+        '<div class="bw-se-morph-bar">' +
+        '<div class="bw-se-morph-btns">' +
+        '<button type="button" class="bw-tab" data-jump="0">' + esc(L.morphStart) + "</button>" +
+        '<button type="button" class="bw-tab" data-jump="100">' + esc(L.morphEnd) + "</button>" +
+        '<button type="button" class="bw-play-btn" data-se-play="1">' + esc(playTimer !== null ? L.pause : L.play) + "</button>" +
+        "</div>" +
+        '<div class="bw-se-slider-row">' +
+        '<span>' + esc(L.morphStart) + "</span>" +
+        '<input type="range" min="0" max="100" value="' + morphPct + '" class="bw-se-slider" data-morph-slider="1" aria-label="Cross-fade between Initial and Cycle 112 structure">' +
+        '<span>' + esc(L.morphEnd) + "</span>" +
+        "</div>" +
+        "</div>" +
+        '<div class="bw-se-morph-grid">' +
+        '<div class="bw-se-morph-stage">' +
+        '<div class="bw-se-morph-head"><span class="bw-se-pill bw-se-pill--acc" data-morph-stage="1"></span></div>' +
+        '<div class="bw-se-morph-views">' +
+        '<div class="bw-se-morph-box bw-se-morph-box--complex">' +
+        '<span class="bw-se-view-cap">' + esc(L.fullLabel) + "</span>" +
+        '<div class="bw-se-stack">' +
+        '<img src="../assets/blog/cxcr4-initial-complex.jpg" alt="Initial complex" data-morph-init="1">' +
+        '<img src="../assets/blog/cxcr4-c112-complex.jpg" alt="Cycle 112 complex" class="bw-se-stack-top" data-morph-c112="1">' +
+        "</div>" +
+        "</div>" +
+        '<div class="bw-se-morph-box bw-se-morph-box--zoom">' +
+        '<span class="bw-se-view-cap">' + esc(L.zoomLabel) + "</span>" +
+        '<div class="bw-se-stack">' +
+        '<img src="../assets/blog/cxcr4-initial-interface.jpg" alt="Initial interface" data-morph-init="1">' +
+        '<img src="../assets/blog/cxcr4-c112-interface.jpg" alt="Cycle 112 interface" class="bw-se-stack-top" data-morph-c112="1">' +
+        "</div>" +
+        "</div>" +
+        "</div>" +
+        '<p class="bw-se-desc" data-morph-desc="1"></p>' +
+        "</div>" +
+        '<div class="bw-se-morph-metrics">' +
+        '<div class="bw-subcard">' +
+        '<div class="bw-subcard-title">' + esc(L.morphHint) + "</div>" +
+        bars +
+        "</div>" +
+        renderLegend(false) +
+        "</div>" +
+        "</div>"
+      );
+    }
+
+    function renderModesBody() {
+      return (
+        '<div class="bw-se-modes">' +
+        '<div class="bw-se-modes-img"><img src="../assets/blog/cxcr4-binding-modes.jpg" alt="Four predicted VHH binding modes on CXCR4" loading="lazy"></div>' +
+        renderLegend(true) +
+        '<p class="bw-se-desc">' + esc(L.modesDesc) + "</p>" +
+        "</div>"
+      );
+    }
+
+    function render() {
+      var tabs =
+        '<button type="button" class="bw-tab" data-se-mode="compare" aria-pressed="' + (mode === "compare" ? "true" : "false") + '">' + esc(L.tabCompare) + "</button>" +
+        '<button type="button" class="bw-tab" data-se-mode="morph" aria-pressed="' + (mode === "morph" ? "true" : "false") + '">' + esc(L.tabMorph) + "</button>" +
+        '<button type="button" class="bw-tab" data-se-mode="modes" aria-pressed="' + (mode === "modes" ? "true" : "false") + '">' + esc(L.tabModes) + "</button>";
+
+      var body = mode === "morph" ? renderMorphBody() : mode === "modes" ? renderModesBody() : renderCompareBody();
+
+      container.innerHTML =
+        '<div class="bw-card">' +
+        '<div class="bw-top">' +
+        '<div class="bw-kicker">' + esc(L.kicker) + "</div>" +
+        '<div class="bw-tabs" role="group">' + tabs + "</div>" +
+        "</div>" +
+        '<p class="bw-sub">' + esc(L.sub) + "</p>" +
+        body +
+        '<p class="bw-caveat bw-caveat--solo">' + esc(L.note) + "</p>" +
+        "</div>";
+
+      if (mode === "morph") updateMorphVisuals();
+    }
+
+    container.addEventListener("click", function (ev) {
+      var tab = ev.target.closest("[data-se-mode]");
+      if (tab) {
+        stopPlay();
+        mode = tab.getAttribute("data-se-mode");
+        render();
+        return;
+      }
+      var jump = ev.target.closest("[data-jump]");
+      if (jump) {
+        stopPlay();
+        morphPct = parseInt(jump.getAttribute("data-jump"), 10) || 0;
+        var playBtn = container.querySelector("[data-se-play]");
+        if (playBtn) playBtn.textContent = L.play;
+        updateMorphVisuals();
+        return;
+      }
+      var pBtn = ev.target.closest("[data-se-play]");
+      if (pBtn) {
+        if (playTimer !== null) {
+          stopPlay();
+          pBtn.textContent = L.play;
+        } else {
+          pBtn.textContent = L.pause;
+          playTimer = window.setInterval(function () {
+            morphPct = morphPct >= 50 ? 0 : 100;
+            updateMorphVisuals();
+          }, 1900);
+        }
+      }
+    });
+
+    container.addEventListener("input", function (ev) {
+      if (ev.target && ev.target.hasAttribute("data-morph-slider")) {
+        stopPlay();
+        morphPct = parseInt(ev.target.value, 10) || 0;
+        var playBtn = container.querySelector("[data-se-play]");
+        if (playBtn) playBtn.textContent = L.play;
+        updateMorphVisuals();
+      }
+    });
+
+    render();
+    return stopPlay;
+  }
+
+  /* =========================================================================
+     Widget 4: OpenDDE-Harness Wet-Lab Cohort Dot Matrix (38 / 80)
      ========================================================================= */
   var COHORTS = [
     {
@@ -977,6 +1301,12 @@
       if (hEl) {
         var c = mountHarnessLoop(hEl, lang);
         if (typeof c === "function") cleanups.push(c);
+      }
+
+      var sEl = proseEl.querySelector('[data-widget="structure-evolution"]');
+      if (sEl) {
+        var sc = mountStructureEvolution(sEl, lang);
+        if (typeof sc === "function") cleanups.push(sc);
       }
 
       var cEl = proseEl.querySelector('[data-widget="cohort-chart"]');

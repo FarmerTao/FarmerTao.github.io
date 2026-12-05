@@ -2079,6 +2079,342 @@ button:focus-visible {
   height: auto;
 }
 
+/* 3D Structural Evolution Widget (CXCR4 Initial vs Cycle 112) */
+.bw-se-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.bw-se-panel {
+  background-color: var(--g-cream);
+  border: 1px solid var(--border-light);
+  border-radius: var(--r-sm);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bw-se-panel--refined {
+  border-color: rgba(184, 86, 54, 0.35);
+}
+
+.bw-se-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bw-se-pill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--ink-body);
+  background-color: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+
+.bw-se-pill--acc {
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  border-color: rgba(184, 86, 54, 0.28);
+}
+
+.bw-se-tag {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.bw-se-tag--acc {
+  color: var(--accent);
+}
+
+.bw-se-stage {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 10px;
+  min-height: 188px;
+}
+
+.bw-se-complex img,
+.bw-se-zoom img,
+.bw-se-modes-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+}
+
+.bw-se-complex {
+  border-right: 1px dashed var(--border-light);
+  padding-right: 6px;
+}
+
+.bw-se-zoom {
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bw-se-zoom img {
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.bw-se-desc {
+  margin: 0 !important;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-body);
+}
+
+.bw-se-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.bw-se-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bw-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.bw-swatch--vhh { background-color: #A798F3; }
+.bw-swatch--target { background-color: #DCDCDC; border: 1px solid #BDBDBD; }
+.bw-swatch--hbond { background-color: #62C3DA; }
+.bw-swatch--salt { background-color: #E7BF68; }
+.bw-swatch--epitope { background-color: #9BC5D2; }
+
+.bw-se-deltas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.bw-se-delta {
+  background-color: var(--g-cream);
+  border: 1px solid var(--border-light);
+  border-radius: var(--r-sm);
+  padding: 9px 11px;
+}
+
+.bw-se-delta-k {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.bw-se-delta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.bw-se-delta-v {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.bw-se-delta-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.bw-se-delta-pill--cyan {
+  background-color: rgba(98, 195, 218, 0.18);
+  color: #1F7A8C;
+}
+
+.bw-se-delta-pill--amber {
+  background-color: rgba(231, 191, 104, 0.24);
+  color: #9A6700;
+}
+
+.bw-se-pop {
+  background-color: var(--g-paper);
+  border: 1px solid var(--border-light);
+  border-radius: var(--r-sm);
+  padding: 9px 12px;
+}
+
+.bw-se-pop-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 0.78rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.bw-se-pop-meta {
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--muted);
+}
+
+/* Interactive Cross-Fade Morph View */
+.bw-se-morph-bar {
+  background-color: var(--g-cream);
+  border: 1px solid var(--border-light);
+  border-radius: var(--r-sm);
+  padding: 11px 13px;
+  margin-bottom: 12px;
+}
+
+.bw-se-morph-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 9px;
+}
+
+.bw-se-slider-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.bw-se-slider {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.bw-se-morph-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.9fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.bw-se-morph-stage {
+  background-color: var(--g-cream);
+  border: 1px solid var(--border-light);
+  border-radius: var(--r-sm);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bw-se-morph-views {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 10px;
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.bw-se-morph-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bw-se-view-cap {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.bw-se-stack {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: #ffffff;
+}
+
+.bw-se-morph-box--complex .bw-se-stack {
+  aspect-ratio: 380 / 715;
+}
+
+.bw-se-morph-box--zoom .bw-se-stack {
+  aspect-ratio: 4 / 3;
+}
+
+.bw-se-stack img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  margin: 0 !important;
+  border: 0 !important;
+  background-color: #ffffff;
+  transition: opacity 160ms linear;
+}
+
+.bw-se-stack-top {
+  z-index: 2;
+}
+
+.bw-se-morph-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bw-bar-fill--cyan { background-color: #36A2B8; }
+.bw-bar-fill--amber { background-color: #D49A2A; }
+
+.bw-se-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bw-se-modes-img {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 14px 12px;
+}
+
 /* Wet-lab Cohort Dot Matrix */
 .bw-total-pill {
   font-family: var(--font-mono);
@@ -2191,8 +2527,14 @@ button:focus-visible {
   }
 
   .bw-grid,
-  .bw-loop-cols {
+  .bw-loop-cols,
+  .bw-se-grid,
+  .bw-se-morph-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bw-se-deltas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .bw-seq-ribbon {
