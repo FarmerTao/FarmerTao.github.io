@@ -16,12 +16,5 @@
       "en": ["LLM", "protein design", "agents", "OpenDDE"],
       "zh": ["大语言模型", "蛋白质设计", "科研智能体", "OpenDDE"]
     }
-  },
-  {
-    "slug": "hello-world",
-    "title": "Hello, world",
-    "date": "2026-12-03",
-    "summary": "Why I'm starting this blog, and what I plan to write about: AI for biology, LLM-driven protein design, and notes from research.",
-    "tags": ["notes"]
   }
 ]
