@@ -17,39 +17,43 @@
   var PARADIGMS = [
     {
       id: "openai",
-      tab: { en: "OpenAI · Direct LLM", zh: "OpenAI · 直接生成" },
+      tab: { en: "OpenAI · Intrinsic LLM", zh: "OpenAI · 模型内生能力" },
       subtitle: {
-        en: "Intrinsic generation via general reasoning & Python code (GPT-6.2)",
-        zh: "依靠通用推理与 Python 代码直接生成序列与三维结构（GPT-6.2）"
+        en: "GPT-6.2 generates backbones or sequences via reasoning & code, filtered by specialized co-folding models (Nov 2026)",
+        zh: "GPT-6.2 依靠通用推理与 Python 代码直接生成骨架或序列，再经专用协同折叠模型过滤（2026 年 11 月）"
       },
       generator: {
-        en: "Frontier LLM directly outputs sequences & 3D coordinates",
-        zh: "通用大模型直接生成序列与原子坐标，不依赖专用扩散工具"
+        en: "GPT-6.2 writes Python code for 3D backbones (replacing RFdiffusion) OR designs sequences directly (replacing ProteinMPNN/AbMPNN)",
+        zh: "GPT-6.2 编写 Python 代码生成 3D 骨架（替代 RFdiffusion），或在独立实验中直接做序列逆折叠与抗体改造（替代 ProteinMPNN/AbMPNN）"
       },
       verifier: {
-        en: "Internal reasoning + Python scripts; weaker global fold prediction",
-        zh: "模型内生推理与脚本自检；全局蛋白折叠精度仍有短板"
+        en: "Post-hoc specialized ensemble (ESMFold2 + Boltz-2 + OpenDDE; ≥2/3 pass); global monomer folding remains weak (TM-score 0.26–0.38 vs. 0.93)",
+        zh: "后置专用三模型集成筛选（ESMFold2 + Boltz-2 + OpenDDE，≥2/3 通过）；单靠序列的全局单体折叠仍较弱（TM-score 0.26–0.38 vs. 0.93）"
       },
       strength: {
-        en: "Direct natural-language steerability over motifs, hotspots & topologies",
-        zh: "自然语言可控性极强，无需重训即可表达复杂设计意图"
+        en: "Natural-language steerability (exact helix/strand counts, hotspot burial, ~50% CDR divergence) without retraining conditioning heads",
+        zh: "自然语言可控性极强（精确指定螺旋/折叠数、表位包埋或 50% CDR 差异度），无需重训专用条件头"
       },
       bottleneck: {
-        en: "Jagged frontier on whole-protein folding & atomic packing accuracy",
-        zh: "全蛋白全局折叠与原子级堆积精度仍落后于专用折叠网络"
+        en: "Not yet zero-shot end-to-end: de novo backbones still used SolubleMPNN + specialized folding filters outside the generation loop",
+        zh: "尚未零工具端到端闭环：从头骨架实验仍需下游 SolubleMPNN 补序列，且折叠验证位于生成循环之外"
       },
       wetlab: {
-        en: "Reported cohort: 35 / 322 minibinders bound across 5 targets (10.9%, with Onava) + antibody CDR loop redesigns.",
-        zh: "公开湿实验队列：5 个人源靶点 322 个迷你结合蛋白中 35 个结合（10.9%，合作方 Onava），另含抗体 CDR 环改造。"
+        en: "Wet lab (Onava AI, BLI): 35/322 de novo minibinders bound across 5 targets (10.9%, best 1.21 nM on IL-17A); 14/107 (13.1%) on unpublished GPT-6.2 backbones; 128/182 (70.3%) VHH & 179/272 (65.8%) clinical mAb HCDR redesigns.",
+        zh: "湿实验（Onava AI，BLI）：5 靶点从头迷你蛋白 35/322 结合（10.9%，IL-17A 最佳 1.21 nM）；未公开自生成骨架逆折叠 14/107（13.1%）；IL-4Rα VHH 128/182（70.3%）及临床单抗 HCDR 改造 179/272（65.8%）。"
       },
+      sources: [
+        { label: { en: "OpenAI blog (Nov 24, 2026)", zh: "OpenAI 官方博客（2026-11-24）" }, url: "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/" },
+        { label: { en: "Preprint PDF", zh: "预印本 PDF" }, url: "https://cdn.openai.com/pdf/gpt-6-a-universal-foundation-model-for-protein-biology.pdf" }
+      ],
       nodes: [
-        { x: 24, y: 58, w: 136, h: 64, label: { en: "Natural-Language\nPrompt", zh: "自然语言\n设计约束" }, tone: "soft" },
-        { x: 214, y: 44, w: 196, h: 92, label: { en: "Frontier LLM\n(Reasoning + Code)", zh: "通用前沿大模型\n（推理 + 代码）" }, tone: "accent" },
-        { x: 464, y: 58, w: 192, h: 64, label: { en: "Direct 3D Structure\n& Sequence", zh: "直接输出三维结构\n与氨基酸序列" }, tone: "ink" }
+        { x: 16, y: 54, w: 126, h: 72, label: { en: "Prompt &\nConstraints", zh: "自然语言\n设计约束" }, tone: "soft" },
+        { x: 180, y: 40, w: 206, h: 100, label: { en: "GPT-6.2 Reasoning + Code\nIntrinsic Backbone Design\nor Sequence Inverse Folding", zh: "GPT-6.2 推理 + 代码\n内生三维骨架生成 或\n序列逆折叠 / 抗体改造" }, tone: "accent" },
+        { x: 424, y: 44, w: 240, h: 92, label: { en: "Post-Hoc Screening\nESMFold2 · Boltz-2 · OpenDDE\n(+ SolubleMPNN for backbones)", zh: "后置筛选与辅助\nESMFold2 · Boltz-2 · OpenDDE\n（骨架实验配 SolubleMPNN）" }, tone: "ink" }
       ],
       arrows: [
-        { d: "M160 90 H210", accent: false },
-        { d: "M410 90 H460", accent: true }
+        { d: "M142 90 H176", accent: false },
+        { d: "M386 90 H420", accent: true }
       ],
       loopPath: null,
       loopLabel: null
@@ -58,40 +62,45 @@
       id: "anthropic",
       tab: { en: "Anthropic · Tool Orchestrator", zh: "Anthropic · 工具编排" },
       subtitle: {
-        en: "Autonomous agent orchestrating specialized open-source tools (Claude)",
-        zh: "大模型作为自主总控，调度 RFdiffusion、AlphaFold 等专用开源工具（Claude）"
+        en: "Claude Science autonomously builds and runs open-source design & co-folding pipelines (Aug & Sep 2026)",
+        zh: "Claude Science 自主搭建并编排开源蛋白设计与协同折叠工具链（2026 年 8 月与 9 月）"
       },
       generator: {
-        en: "External diffusion & inverse-folding tools (RFdiffusion, ProteinMPNN)",
-        zh: "外部专用骨架扩散与逆折叠工具（RFdiffusion、ProteinMPNN）"
+        en: "10 open-source generators (PXDesign, RFdiffusion3, Genie 3, FreeBindCraft, BoltzGen, RFdiffusion, Proteina-Complexa...) + SolubleMPNN",
+        zh: "自主调度 10 种开源生成器（PXDesign、RFdiffusion3、Genie 3、FreeBindCraft、BoltzGen、RFdiffusion 等）与 SolubleMPNN"
       },
       verifier: {
-        en: "External co-folding & interface filters (AlphaFold/OpenFold, ipSAE)",
-        zh: "外部协同折叠模型与界面指标筛选（AlphaFold/OpenFold、ipSAE）"
+        en: "ESMFold2, ESMFold2-Fast & Protenix v2 ensemble ranked by 4:1 ipSAE_min + sc-DockQ (AF3 weights, Rosetta & ESM3 excluded on license grounds)",
+        zh: "ESMFold2、ESMFold2-Fast 与 Protenix v2 集成（4:1 加权 ipSAE_min 与 sc-DockQ；AF3 权重、Rosetta 与 ESM3 因许可排除）"
       },
       strength: {
-        en: "High physical fidelity & autonomous end-to-end campaign execution",
-        zh: "物理结构精度高，端到端自动完成靶点调研、跑流程与排序"
+        en: "End-to-end autonomy (target research, epitopes, containers, optimization); Sep 2026 FlashPairformer kernels cut GPU hours ~100× (~$150/target)",
+        zh: "端到端高度自主（调研、选表位、建容器与优化）；9 月 FlashPairformer 算子优化将算力压低约 100 倍（每靶点约 150 美元）"
       },
       bottleneck: {
-        en: "Black-box generation; harder to diagnose & edit single-residue causes",
-        zh: "生成过程相对黑盒，较难在单个残基层面做因果级精准修改"
+        en: "Generation is outsourced to external diffusion/MPNN models via prompts; co-folding scores still fail to flag hard targets like MBP (0/90) or BBF-14",
+        zh: "分子生成外包给外部扩散/逆折叠工具且流程封装在提示词内；协同折叠打分仍难以预警 MBP（0/90）等困难靶点"
       },
       wetlab: {
-        en: "Reported cohort: 27% overall (49% top-ranked) across 1,320 designs on 15 targets (14/15 hit, Adaptyv Bio / Twist); 40% & 3.9 nM on RBX1.",
-        zh: "公开湿实验队列：15 个靶点 1,320 个设计整体结合率 27%（头部排名 49%，14/15 靶点阳性，Adaptyv Bio / Twist 盲测）；RBX1 达 40% 与 3.9 nM。"
+        en: "Wet lab (Adaptyv Bio & Twist, blind): 354/1,320 bound across 14/15 targets (26.8% overall; 35.1% single-target Mythos Preview; 49% rank-1); RBX1 hit 40% & 3.9 nM (vs. 3.7% & 45 nM competition winner).",
+        zh: "湿实验（Adaptyv Bio 与 Twist 双盲）：15 靶点 1,320 条中 354 条结合（26.8%，14/15 靶点阳性；单靶点 35.1%；rank-1 达 49%）；RBX1 命中 40% 与 3.9 nM（竞赛冠军 3.7%、45 nM）。"
       },
+      sources: [
+        { label: { en: "Aug 18 blog", zh: "8 月 18 日博客" }, url: "https://www.anthropic.com/research/Claude-accelerates-protein-design" },
+        { label: { en: "Report PDF", zh: "技术报告 PDF" }, url: "https://assets.claude.com/30bf50e22a01388bb29bf077ee3f244531594b7a.pdf" },
+        { label: { en: "Sep 17 uplift blog", zh: "9 月 17 日加速博客" }, url: "https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling" }
+      ],
       nodes: [
-        { x: 20, y: 54, w: 146, h: 72, label: { en: "LLM Orchestrator\n(Plan & Epitope)", zh: "LLM 编排总控\n（调研与选表位）" }, tone: "accent" },
-        { x: 204, y: 22, w: 170, h: 56, label: { en: "RFdiffusion +\nInverse Folding", zh: "RFdiffusion +\n逆折叠工具" }, tone: "soft" },
-        { x: 204, y: 102, w: 170, h: 56, label: { en: "AlphaFold / OpenFold\n+ ipSAE Filters", zh: "AlphaFold / OpenFold\n+ ipSAE 过滤" }, tone: "soft" },
-        { x: 422, y: 54, w: 234, h: 72, label: { en: "Ranked De Novo\nBinders (24–48h)", zh: "排序后的从头结合体\n（24–48 小时自主运行）" }, tone: "ink" }
+        { x: 14, y: 48, w: 150, h: 84, label: { en: "Claude Orchestrator\nProtocol Prompt\n(Research & Epitope)", zh: "Claude 编排总控\n协议提示词驱动\n（靶点调研与选表位）" }, tone: "accent" },
+        { x: 200, y: 14, w: 222, h: 66, label: { en: "10 Open Generators + MPNN\nPXDesign · RFdiff3 · Genie 3 ·\nBoltzGen + SolubleMPNN", zh: "10 种开源生成器 + MPNN\nPXDesign · RFdiff3 · Genie 3 ·\nBoltzGen + SolubleMPNN" }, tone: "soft" },
+        { x: 200, y: 102, w: 222, h: 66, label: { en: "Co-Folding Ensemble\nESMFold2 · ESMFold2-Fast ·\nProtenix v2 (ipSAE + sc-DockQ)", zh: "协同折叠集成筛选\nESMFold2 · ESMFold2-Fast ·\nProtenix v2（ipSAE + sc-DockQ）" }, tone: "soft" },
+        { x: 458, y: 48, w: 208, h: 84, label: { en: "In Silico Optimization\n& 30 Ranked Binders\n(24–48h Cloud GPUs)", zh: "多轮计算优化与排序\n交付 30 条从头结合体\n（24–48h 云端 GPU）" }, tone: "ink" }
       ],
       arrows: [
-        { d: "M166 76 C185 76 185 50 200 50", accent: true },
-        { d: "M166 104 C185 104 185 130 200 130", accent: false },
-        { d: "M289 78 V98", accent: false },
-        { d: "M374 130 C398 130 398 90 418 90", accent: true }
+        { d: "M164 74 C182 74 182 47 196 47", accent: true },
+        { d: "M164 106 C182 106 182 135 196 135", accent: false },
+        { d: "M311 80 V98", accent: false },
+        { d: "M422 135 C440 135 440 90 454 90", accent: true }
       ],
       loopPath: null,
       loopLabel: null
@@ -100,42 +109,47 @@
       id: "harness",
       tab: { en: "OpenDDE-Harness · Reasoning + Oracle", zh: "OpenDDE-Harness · 推理+验证闭环" },
       subtitle: {
-        en: "Fixed-parameter LLM designer coupled to an all-atom oracle & lineage reflection",
-        zh: "固定参数 LLM 直接提出残基级设计，结合全原子折叠 Oracle 与多视角演化反思"
+        en: "Frozen-parameter LLM designer inside a typed, auditable control loop with OpenDDE structural reflection",
+        zh: "固定参数 LLM 设计师嵌入类型化、可审计控制闭环，以 OpenDDE 作为逐轮交互的结构老师"
       },
       generator: {
-        en: "Frozen LLM directly proposes hypothesis-driven CDR mutations",
-        zh: "冻结权重的 LLM 直接基于生物物理假设提出受控 CDR 序列改造"
+        en: "Frozen LLM directly proposes typed CDR edits (full CDR redesign & local mutation) with biophysical rationales under locked frameworks",
+        zh: "冻结权重的 LLM 直接在锁定骨架约束下提出类型化 CDR 修改（全 CDR 重设计与局部突变），附带生物物理假设"
       },
       verifier: {
-        en: "OpenDDE all-atom folding with seed rotation & held-out post_refold",
-        zh: "OpenDDE 全原子折叠 + 轮换随机种子与隔离复验门控（防刷分）"
+        en: "OpenDDE all-atom complex folding (now 1B OpenDDE-v2) with per-cycle seed rotation & disjoint held-out post_refold gates",
+        zh: "OpenDDE 全原子复合物折叠（现已升级 10 亿参数 OpenDDE-v2），配合轮换随机种子与隔离 post_refold 复验防刷分"
       },
       strength: {
-        en: "Residue-level reasoning + 3D structural feedback + failure-aware lineage tree",
-        zh: "兼具残基级可解释推理、高精度 3D 物理反馈与保留失败记录的演化谱系"
+        en: "Residue-level reasoning + 3D structural reflection + failure-aware lineage graph usable for long-horizon agent training",
+        zh: "兼具残基级因果推理、多视角三维反思与保留失败记录的谱系图谱，轨迹可直接用于长程智能体训练"
       },
       bottleneck: {
-        en: "Still bounded by oracle fidelity & text-summarized 3D diagnostics",
-        zh: "上限仍受限于折叠 Oracle 精度及三维结构文本诊断的信息压缩"
+        en: "Bounded by folding oracle fidelity & text-summarized 3D diagnostics; experimental validation still needed beyond surrogate scores",
+        zh: "上限仍受限于折叠 Oracle 代理精度及三维结构文本诊断的信息压缩，最终仍需湿实验确认"
       },
       wetlab: {
-        en: "Reported cohort: 38 / 80 synthesized antibodies bound by Carterra SPR/BLI (47.5%) across RAGE, TfR1, CXCR4 mAb & CXCR4 VHH.",
-        zh: "公开湿实验队列：Carterra SPR / BLI 实测 80 条合成抗体中 38 条结合（47.5%），覆盖 RAGE、TfR1、CXCR4 mAb 与 CXCR4 VHH。"
+        en: "Wet lab (Carterra SPR / BLI): 38/80 synthesized antibodies bound (47.5%) across RAGE (17/20, 540 pM), TfR1 (11/20, 380 nM), CXCR4 VHH (6/20, 4.5 nM) & CXCR4 mAb (4/20, 68 nM).",
+        zh: "湿实验（Carterra SPR / BLI）：80 条合成抗体中 38 条结合（47.5%），覆盖 RAGE（17/20，540 pM）、TfR1（11/20，380 nM）、CXCR4 VHH（6/20，4.5 nM）与 CXCR4 mAb（4/20，68 nM）。"
       },
+      sources: [
+        { label: { en: "alphaXiv report", zh: "alphaXiv 技术报告" }, url: "https://www.alphaxiv.org/abs/2611.llm-reasoning-antibody-design-opendde" },
+        { label: { en: "PDF", zh: "报告 PDF" }, url: "https://github.com/aurekaresearch/OpenDDE-Harness/blob/main/docs/assets/OpenDDE_harness_tech_report.pdf" },
+        { label: { en: "GitHub", zh: "GitHub 仓库" }, url: "https://github.com/aurekaresearch/OpenDDE-Harness" }
+      ],
       nodes: [
-        { x: 20, y: 24, w: 174, h: 68, label: { en: "LLM Designer\n(CDR Reasoning)", zh: "LLM 设计师\n（残基级假设）" }, tone: "accent" },
-        { x: 248, y: 24, w: 184, h: 68, label: { en: "OpenDDE Oracle\n(3D Fold + Gates)", zh: "OpenDDE Oracle\n（3D 折叠 + 门控）" }, tone: "ink" },
-        { x: 486, y: 24, w: 174, h: 68, label: { en: "Multi-Perspective\nReflector", zh: "多视角反思器\n（互作 / 演化 / 成药）" }, tone: "soft" }
+        { x: 18, y: 22, w: 178, h: 72, label: { en: "LLM Designer\nTyped CDR Proposals\n(Redesign / Mutate)", zh: "LLM 设计师\n类型化 CDR 提案\n（重设计 / 局部突变）" }, tone: "accent" },
+        { x: 248, y: 22, w: 184, h: 72, label: { en: "OpenDDE Oracle\nAll-Atom 3D Fold\n+ Seed-Rotated Gates", zh: "OpenDDE Oracle\n全原子 3D 复合物折叠\n+ 轮换种子门控" }, tone: "ink" },
+        { x: 484, y: 22, w: 178, h: 72, label: { en: "Multi-Perspective\nReflector\n(Interact / Evol / Dev)", zh: "多视角反思器\n结构互作 / 演化谱系\n/ 成药性诊断" }, tone: "soft" }
       ],
       arrows: [
-        { d: "M194 58 H244", accent: true },
-        { d: "M432 58 H482", accent: true }
+        { d: "M196 58 H244", accent: true },
+        { d: "M432 58 H480", accent: true }
       ],
-      loopPath: "M573 92 V146 C573 156 565 162 555 162 H125 C115 162 107 156 107 146 V96",
+      loopPath: "M573 94 V146 C573 156 565 162 555 162 H125 C115 162 107 156 107 146 V98",
       loopLabel: {
-        en: "Population Database · Evolutionary Tree · Evidence Memory (No Weight Updates)",
-        zh: "种群演化树 · 成功与失败谱系 · 持久化证据记忆（无需微调权重）"
+        en: "Population Graph · Lineage Tree · Persistent Memory (No Weight Updates)",
+        zh: "种群图谱 · 演化谱系树 · 持久化证据记忆（无需微调权重）"
       }
     }
   ];
@@ -171,8 +185,8 @@
         '<path d="' +
         item.loopPath +
         '" fill="none" stroke="#B85636" stroke-width="2" stroke-dasharray="5 5" class="bw-loop-line" marker-end="url(#bw-arr-acc)"/>' +
-        '<rect x="164" y="147" width="352" height="28" rx="14" fill="#FAF8F2" stroke="#E4DCCB" stroke-width="1"/>' +
-        '<text x="340" y="165" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6B655B">' +
+        '<rect x="152" y="147" width="376" height="28" rx="14" fill="#FAF8F2" stroke="#E4DCCB" stroke-width="1"/>' +
+        '<text x="340" y="165" text-anchor="middle" font-size="11.2" font-weight="600" fill="#6B655B">' +
         esc(item.loopLabel[lang] || item.loopLabel.en) +
         "</text>";
     }
@@ -185,15 +199,18 @@
         var textColor = n.tone === "ink" ? "#FAF8F2" : "#1F1D1A";
         var lines = String(n.label[lang] || n.label.en).split("\n");
         var cx = n.x + n.w / 2;
-        var baseY = n.y + n.h / 2 - (lines.length - 1) * 8 + 4;
+        var stepY = lines.length >= 3 ? 15.5 : 17;
+        var baseY = n.y + n.h / 2 - ((lines.length - 1) * stepY) / 2 + 4;
         var tspans = lines
           .map(function (line, idx) {
             return (
               '<text x="' +
               cx +
               '" y="' +
-              (baseY + idx * 17) +
-              '" text-anchor="middle" font-size="12.5" font-weight="' +
+              (baseY + idx * stepY).toFixed(1) +
+              '" text-anchor="middle" font-size="' +
+              (idx === 0 ? "12.2" : "10.8") +
+              '" font-weight="' +
               (idx === 0 ? "600" : "500") +
               '" fill="' +
               (idx === 0 ? textColor : n.tone === "ink" ? "#D9D2C5" : "#6B655B") +
@@ -243,19 +260,21 @@
       lang === "zh"
         ? {
             kicker: "交互对比 · 三条技术路线架构",
-            gen: "序列生成来源",
+            gen: "分子生成机制",
             ver: "三维结构验证",
             str: "核心优势",
             lim: "主要瓶颈",
-            caveat: "注：三项研究的靶点、分子形式与实验阈值不同，湿实验命中率仅用于展示各自可行性，不可作横向排名。"
+            src: "原始出处：",
+            caveat: "注：三项研究的靶点、分子形式（从头迷你结合蛋白 vs. 固定骨架抗体）与实验阈值不同，湿实验命中率不可作横向排名。"
           }
         : {
             kicker: "Interactive Architecture Comparator",
-            gen: "Sequence generator",
+            gen: "Molecular generator",
             ver: "3D verification",
             str: "Core strength",
             lim: "Primary bottleneck",
-            caveat: "Note: Target sets, molecule formats, and assay thresholds differ across studies; hit rates are not apples-to-apples leaderboard rankings."
+            src: "Primary sources: ",
+            caveat: "Note: Target sets, molecular formats (de novo minibinders vs. framework-constrained antibodies), and assay thresholds differ; hit rates are not leaderboard rankings."
           };
 
     function render() {
@@ -276,6 +295,25 @@
           "</button>"
         );
       }).join("");
+
+      var sourcesHtml = "";
+      if (item.sources && item.sources.length) {
+        sourcesHtml =
+          '<p class="bw-sources">' +
+          esc(labels.src) +
+          item.sources
+            .map(function (s) {
+              return (
+                '<a href="' +
+                esc(s.url) +
+                '" target="_blank" rel="noopener noreferrer">' +
+                esc(s.label[lang] || s.label.en) +
+                "</a>"
+              );
+            })
+            .join(" · ") +
+          "</p>";
+      }
 
       container.innerHTML =
         '<div class="bw-card">' +
@@ -319,6 +357,7 @@
         '<p class="bw-wetlab">' +
         esc(item.wetlab[lang] || item.wetlab.en) +
         "</p>" +
+        sourcesHtml +
         '<p class="bw-caveat">' +
         esc(labels.caveat) +
         "</p>" +
@@ -797,45 +836,45 @@
     {
       id: "rage",
       name: { en: "RAGE", zh: "RAGE" },
-      format: { en: "Soluble ectodomain", zh: "可溶性胞外域靶点" },
+      format: { en: "Soluble ectodomain · 540 pM", zh: "可溶性胞外域 · 540 pM" },
       hits: 17,
       total: 20,
       insight: {
-        en: "Accessible surface patches on the RAGE ectodomain give the LLM Designer clean electrostatic and hydrophobic anchors, yielding 17 / 20 confirmed SPR/BLI binders (85%).",
-        zh: "RAGE 胞外域表面表位暴露充分，LLM 设计师容易建立清晰的静电与疏水锚点，20 条合成抗体中 17 条获得 SPR/BLI 结合确认（85%）。"
+        en: "Accessible surface patches on the RAGE ectodomain give the LLM Designer clean electrostatic and hydrophobic anchors, yielding 17 / 20 confirmed SPR/BLI binders (85%, representative affinity 540 pM).",
+        zh: "RAGE 胞外域表面表位暴露充分，LLM 设计师容易建立清晰的静电与疏水锚点，20 条合成抗体中 17 条获得 SPR/BLI 结合确认（85%，代表性结合体亲和力 540 pM）。"
       }
     },
     {
       id: "tfr1",
       name: { en: "TfR1", zh: "TfR1" },
-      format: { en: "Receptor ectodomain", zh: "跨膜受体胞外域" },
+      format: { en: "Receptor ectodomain · 380 nM", zh: "跨膜受体胞外域 · 380 nM" },
       hits: 11,
       total: 20,
       insight: {
-        en: "Transferrin receptor 1 is a clinically valuable blood-brain-barrier shuttle target; iterative structural reflection prioritized 11 / 20 validated binders (55%).",
-        zh: "转铁蛋白受体 TfR1 是极具临床价值的血脑屏障递送靶点，经多轮结构反思筛选后获得 11 / 20 阳性结合体（55%）。"
+        en: "Transferrin receptor 1 is a clinically valuable blood-brain-barrier shuttle target; iterative structural reflection prioritized 11 / 20 validated binders (55%, representative affinity 380 nM).",
+        zh: "转铁蛋白受体 TfR1 是极具临床价值的血脑屏障递送靶点，经多轮结构反思筛选后获得 11 / 20 阳性结合体（55%，代表性结合体亲和力 380 nM）。"
       }
     },
     {
       id: "cxcr4-vhh",
       name: { en: "CXCR4 (VHH)", zh: "CXCR4（VHH 纳米抗体）" },
-      format: { en: "Multi-pass GPCR", zh: "七次跨膜 GPCR" },
+      format: { en: "Multi-pass GPCR · 4.5 nM", zh: "七次跨膜 GPCR · 4.5 nM" },
       hits: 6,
       total: 20,
       insight: {
-        en: "Multi-pass GPCRs expose small, flexible extracellular loops. Single-domain VHH loops penetrate recessed pockets more easily than full IgG arms, yielding 6 / 20 binders (30%).",
-        zh: "多次跨膜 GPCR 的胞外环区狭小且柔性高；单域 VHH 纳米抗体凭借细长 CDR-H3 更容易探入凹陷口袋，取得 6 / 20 结合（30%）。"
+        en: "Multi-pass GPCRs expose small, flexible extracellular loops. Single-domain VHH loops penetrate recessed pockets more easily than full IgG arms, yielding 6 / 20 binders (30%, representative affinity 4.5 nM).",
+        zh: "多次跨膜 GPCR 的胞外环区狭小且柔性高；单域 VHH 纳米抗体凭借细长 CDR-H3 更容易探入凹陷口袋，取得 6 / 20 结合（30%，代表性结合体亲和力 4.5 nM）。"
       }
     },
     {
       id: "cxcr4-mab",
       name: { en: "CXCR4 (mAb)", zh: "CXCR4（mAb 单抗）" },
-      format: { en: "Multi-pass GPCR", zh: "七次跨膜 GPCR" },
+      format: { en: "Multi-pass GPCR · 68 nM", zh: "七次跨膜 GPCR · 68 nM" },
       hits: 4,
       total: 20,
       insight: {
-        en: "Paired VH/VL conventional antibodies face tighter steric constraints on GPCR extracellular surfaces, making 4 / 20 confirmed binders (20%) a strong signal for zero-weight-update LLM guidance.",
-        zh: "传统双链单抗在 GPCR 胞外表面面临更严苛的空间位阻；不微调大模型权重即获得 4 / 20 确认结合（20%），验证了结构反馈闭环在难成药靶点上的潜力。"
+        en: "Paired VH/VL conventional antibodies face tighter steric constraints on GPCR extracellular surfaces, making 4 / 20 confirmed binders (20%, representative affinity 68 nM) a strong signal for zero-weight-update LLM guidance.",
+        zh: "传统双链单抗在 GPCR 胞外表面面临更严苛的空间位阻；不微调大模型权重即获得 4 / 20 确认结合（20%，代表性结合体亲和力 68 nM），验证了结构反馈闭环在难成药靶点上的潜力。"
       }
     }
   ];

@@ -186,7 +186,7 @@
     loadedWidgets[widgetName] = true;
 
     var script = document.createElement("script");
-    script.src = "widgets/" + widgetName + ".js?v=20261205b";
+    script.src = "widgets/" + widgetName + ".js?v=20261205c";
     script.defer = true;
     script.onload = runMount;
     document.head.appendChild(script);

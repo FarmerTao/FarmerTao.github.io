@@ -9,8 +9,8 @@
     },
     "date": "2026-12-05",
     "summary": {
-      "en": "Comparing OpenAI's direct LLM route and Anthropic's tool-orchestration route, how OpenDDE-Harness turns structural folding into an interactive teacher for fixed-parameter LLMs, and where the field goes next.",
-      "zh": "以 OpenAI 直接生成与 Anthropic 工具编排两条路线为切入点，拆解 OpenDDE-Harness 如何让通用大模型在结构验证与反思闭环中设计抗体，并展望未来演进方向。"
+      "en": "Reading Anthropic's tool-orchestration reports and OpenAI's intrinsic GPT-6 study side by side, how OpenDDE-Harness turns structural folding into an interactive teacher for frozen-parameter LLMs, and where the field goes next.",
+      "zh": "基于 Anthropic 工具编排报告与 OpenAI GPT-6 内生蛋白能力预印本原文，拆解两条路线与 OpenDDE-Harness 反思闭环架构，并展望未来演进方向。"
     },
     "tags": {
       "en": ["LLM", "protein design", "agents", "OpenDDE"],
