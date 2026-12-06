@@ -132,7 +132,8 @@ window.SITE_DATA = {
       software: {
         heading: "Other projects",
         lead: "Open-source tools, benchmarks, and independent projects beyond published papers.",
-        repoLink: "View repository"
+        repoLink: "View repository",
+        demoLink: "Live site"
       },
       visitors: {
         heading: "Visitor statistics",
@@ -250,7 +251,8 @@ window.SITE_DATA = {
       software: {
         heading: "其他项目",
         lead: "论文之外独立维护的开源工具、评测基准与其他项目。",
-        repoLink: "访问仓库"
+        repoLink: "访问仓库",
+        demoLink: "在线体验"
       },
       visitors: {
         heading: "访客统计与来源分布",
@@ -582,6 +584,17 @@ window.SITE_DATA = {
     }
   ],
   software: [
+    {
+      name: "EyeLevel",
+      url: "https://github.com/FarmerTao/EyeLevel",
+      demo: "https://farmertao.github.io/EyeLevel/",
+      stack: "Python, FastAPI, Web",
+      logo: "assets/software/eyelevel-logo.svg",
+      description: {
+        en: "Audits whether AI shopping agents can fetch, read, and recommend a product page across robots.txt, raw HTML, and structured data.",
+        zh: "面向 AI 购物代理的商品页诊断工具，从抓取权限、原始 HTML 与结构化数据检查页面能否被 AI 抓到、读懂并推荐。"
+      }
+    },
     {
       name: "Protea",
       url: "https://github.com/FarmerTao/protea",

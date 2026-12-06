@@ -993,7 +993,7 @@
               : "") +
             '<div class="software-top">' +
             '<h3 class="software-name"><a href="' +
-            escapeHtml(sw.url) +
+            escapeHtml(sw.demo || sw.url) +
             '" target="_blank" rel="noopener noreferrer">' +
             escapeHtml(sw.name) +
             "</a></h3>" +
@@ -1005,11 +1005,20 @@
             escapeHtml(sw.description[state.lang]) +
             "</p>" +
             '<div class="software-foot">' +
+            '<div class="software-links">' +
+            (sw.demo
+              ? '<a class="software-link" href="' +
+                escapeHtml(sw.demo) +
+                '" target="_blank" rel="noopener noreferrer">' +
+                escapeHtml(t.software.demoLink || "Live site") +
+                "</a>"
+              : "") +
             '<a class="software-link" href="' +
             escapeHtml(sw.url) +
             '" target="_blank" rel="noopener noreferrer">' +
             escapeHtml(t.software.repoLink) +
             "</a>" +
+            "</div>" +
             starBadgeHtml(githubRepoFromUrl(sw.url)) +
             "</div>" +
             "</article>"

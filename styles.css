@@ -850,6 +850,13 @@ button:focus-visible {
   gap: 12px;
 }
 
+.software-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
 .software-foot .gh-stars {
   padding: 3px 10px;
   background-color: var(--g-paper);
