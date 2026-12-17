@@ -931,14 +931,44 @@
             "</a>"
         );
       }
-      if (data.profile.cvUrl) {
-        btns.push(
-          '<a class="btn btn--secondary" href="' +
-            escapeHtml(data.profile.cvUrl) +
-            '" target="_blank" rel="noopener noreferrer">' +
-            escapeHtml(t.hero.cvAction) +
-            "</a>"
-        );
+      if (state.lang === "zh") {
+        if (data.profile.cvUrlZh) {
+          btns.push(
+            '<a class="btn btn--secondary" href="' +
+              escapeHtml(data.profile.cvUrlZh) +
+              '" target="_blank" rel="noopener noreferrer">' +
+              escapeHtml(t.hero.cvZhAction || "中文简历") +
+              "</a>"
+          );
+        }
+        if (data.profile.cvUrl) {
+          btns.push(
+            '<a class="btn btn--secondary" href="' +
+              escapeHtml(data.profile.cvUrl) +
+              '" target="_blank" rel="noopener noreferrer">' +
+              escapeHtml(t.hero.cvAction || "英文简历") +
+              "</a>"
+          );
+        }
+      } else {
+        if (data.profile.cvUrl) {
+          btns.push(
+            '<a class="btn btn--secondary" href="' +
+              escapeHtml(data.profile.cvUrl) +
+              '" target="_blank" rel="noopener noreferrer">' +
+              escapeHtml(t.hero.cvAction || "CV (EN)") +
+              "</a>"
+          );
+        }
+        if (data.profile.cvUrlZh) {
+          btns.push(
+            '<a class="btn btn--secondary" href="' +
+              escapeHtml(data.profile.cvUrlZh) +
+              '" target="_blank" rel="noopener noreferrer">' +
+              escapeHtml(t.hero.cvZhAction || "CV (中文)") +
+              "</a>"
+          );
+        }
       }
       actionsEl.innerHTML = btns.join("");
     }

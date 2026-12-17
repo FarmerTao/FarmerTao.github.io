@@ -28,7 +28,8 @@ window.SITE_DATA = {
     // Optional: fill in a string when ready to display Email or CV buttons on the page.
     // Example: email: "yourname@fudan.edu.cn", cvUrl: "/files/Yuyang_Tao_CV.pdf"
     email: "26110890018@m.fudan.edu.cn",
-    cvUrl: "",
+    cvUrl: "files/Yuyang_Tao_CV.pdf",
+    cvUrlZh: "files/Yuyang_Tao_CV_zh.pdf",
     updatedYear: "2026"
   },
   copy: {
@@ -55,7 +56,8 @@ window.SITE_DATA = {
         primaryAction: "Google Scholar",
         secondaryAction: "GitHub",
         emailAction: "Email",
-        cvAction: "Curriculum Vitae",
+        cvAction: "CV (EN)",
+        cvZhAction: "CV (中文)",
         topics: [
           "AI for biology",
           "LLM-driven protein design",
@@ -174,7 +176,8 @@ window.SITE_DATA = {
         primaryAction: "Google Scholar",
         secondaryAction: "GitHub",
         emailAction: "邮箱",
-        cvAction: "个人简历",
+        cvAction: "英文简历",
+        cvZhAction: "中文简历",
         topics: [
           "AI for Biology",
           "大语言模型蛋白质设计",
