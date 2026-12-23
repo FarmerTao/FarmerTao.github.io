@@ -27,7 +27,7 @@ window.SITE_DATA = {
     scholarUrl: "https://scholar.google.com/citations?hl=en&user=_KxVAq4AAAAJ",
     // Optional: fill in a string when ready to display Email or CV buttons on the page.
     // Example: email: "yourname@fudan.edu.cn", cvUrl: "/files/Yuyang_Tao_CV.pdf"
-    email: "26110890018@m.fudan.edu.cn",
+    email: "yytao26@m.fudan.edu.cn",
     cvUrl: "files/Yuyang_Tao_CV.pdf",
     cvUrlZh: "files/Yuyang_Tao_CV_zh.pdf",
     updatedYear: "2026"
